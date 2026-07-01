@@ -132,7 +132,7 @@ def _stop_server() -> None:
         _server_process.terminate()
         try:
             _server_process.wait(timeout=5)
-        except subprocess.TimeoutExpired:
+        except subprocess.TimeoutExpired:  # noqa: S110
             _server_process.kill()
         _server_process = None
 
@@ -180,7 +180,7 @@ def _parse_json_with_repair(raw: str) -> dict:
     # Pass 1: try raw parse first
     try:
         return json.loads(raw)
-    except json.JSONDecodeError:
+    except json.JSONDecodeError:  # noqa: SIM105
         pass
 
     repaired = raw
@@ -195,7 +195,7 @@ def _parse_json_with_repair(raw: str) -> dict:
         result = json.loads(repaired)
         logger.debug("[llama_backend] JSON repaired via pass 2 (paren→bracket normalize [)→[] })→}])")
         return result
-    except json.JSONDecodeError:
+    except json.JSONDecodeError:  # noqa: SIM105
         pass
 
     # Pass 3: replace `}}+]` → `}]`  (one or more extra closing braces before array close)
@@ -204,7 +204,7 @@ def _parse_json_with_repair(raw: str) -> dict:
         result = json.loads(repaired)
         logger.debug("[llama_backend] JSON repaired via pass 3 (}}] → }])")
         return result
-    except json.JSONDecodeError:
+    except json.JSONDecodeError:  # noqa: SIM105
         pass
 
     # Pass 4: missing `]` — model emits `}}}` instead of `}]}`.
@@ -214,7 +214,7 @@ def _parse_json_with_repair(raw: str) -> dict:
         result = json.loads(repaired4)
         logger.debug("[llama_backend] JSON repaired via pass 4 (}}+ → }]})")
         return result
-    except json.JSONDecodeError:
+    except json.JSONDecodeError:  # noqa: SIM105
         pass
 
     # Pass 5: truncated — missing closing `}` after array; append it
@@ -225,7 +225,7 @@ def _parse_json_with_repair(raw: str) -> dict:
             result = json.loads(candidate)
             logger.debug("[llama_backend] JSON repaired via pass 5 (appended outer })")
             return result
-        except json.JSONDecodeError:
+        except json.JSONDecodeError:  # noqa: SIM105
             pass
 
     # Pass 6: strip junk after the last valid `}` and retry
@@ -242,7 +242,7 @@ def _parse_json_with_repair(raw: str) -> dict:
                 "[llama_backend] JSON repaired via pass 6 (truncated at last })"
             )
             return result
-        except json.JSONDecodeError:
+        except json.JSONDecodeError:  # noqa: SIM105
             pass
 
     # All passes failed — let the caller handle it
@@ -280,7 +280,7 @@ def correct(text: str, context_hint: Optional[str] = None) -> List[Correction]:
             {"role": "user", "content": user_content},
         ],
         "temperature": 0.0,
-        "max_tokens": 1024,
+        "max_tokens": 4096,
         "response_format": {"type": "json_object"},
     }
 
@@ -301,6 +301,13 @@ def correct(text: str, context_hint: Optional[str] = None) -> List[Correction]:
 
     try:
         body = resp.json()
+        # Defensive: check for truncation due to token limit
+        finish_reason = body.get("choices", [{}])[0].get("finish_reason")
+        if finish_reason == "length":
+            logger.warn(
+                "llama-server response truncated (finish_reason: length); max_tokens may be insufficient. Returning empty results.",
+            )
+            return []
         raw = body["choices"][0]["message"]["content"]
         data = _parse_json_with_repair(raw)
     except (KeyError, IndexError, json.JSONDecodeError, ValueError) as e:
@@ -341,7 +348,7 @@ def correct(text: str, context_hint: Optional[str] = None) -> List[Correction]:
                     type="grammar",
                 )
             )
-        except (KeyError, TypeError, ValueError):
+        except (KeyError, TypeError, ValueError):  # noqa: SIM105
             continue
 
     return corrections

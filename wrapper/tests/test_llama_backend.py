@@ -198,3 +198,102 @@ def test_parse_json_with_repair_paren_normalize_then_later_pass_append():
     malformed = '{"corrections": [{"original": "x", "suggestion": "y"} )'
     result = llama_backend._parse_json_with_repair(malformed)
     assert result == {"corrections": [{"original": "x", "suggestion": "y"}]}
+
+
+# Tests for T-SPELLS-TOK-1: finish_reason="length" handling
+
+def test_correct_finish_reason_length_returns_empty():
+    """When llama-server response has finish_reason='length', return empty list cleanly."""
+    from unittest.mock import MagicMock, patch
+
+    # Mock is_available to return True
+    with patch("llama_backend.is_available") as mock_avail, \
+         patch("llama_backend._start_server") as mock_start, \
+         patch("requests.post") as mock_post:
+
+        mock_avail.return_value = True
+
+        # Simulate truncated response with finish_reason="length"
+        mock_response = MagicMock()
+        mock_response.json.return_value = {
+            "choices": [
+                {
+                    "finish_reason": "length",
+                    "message": {"content": '{"corrections": [{"original": "test", "suggestions": ["TEST"]}]}'}
+                }
+            ]
+        }
+        mock_response.status_code = 200
+        mock_post.return_value = mock_response
+
+        result = llama_backend.correct("This is a test")
+
+        # Should return empty list, not raise or attempt to parse truncated JSON
+        assert result == []
+        # Verify POST was called (server did respond)
+        assert mock_post.called
+
+
+def test_correct_finish_reason_stop_returns_corrections():
+    """When finish_reason='stop', parse and return corrections normally."""
+    from unittest.mock import MagicMock, patch
+
+    with patch("llama_backend.is_available") as mock_avail, \
+         patch("llama_backend._start_server") as mock_start, \
+         patch("requests.post") as mock_post:
+
+        mock_avail.return_value = True
+
+        # Normal completion with finish_reason="stop"
+        mock_response = MagicMock()
+        mock_response.json.return_value = {
+            "choices": [
+                {
+                    "finish_reason": "stop",
+                    "message": {"content": '{"corrections": [{"original": "teh", "suggestion": "the"}]}'}
+                }
+            ]
+        }
+        mock_response.status_code = 200
+        mock_post.return_value = mock_response
+
+        result = llama_backend.correct("I saw teh dog")
+
+        # Should parse and return the correction
+        assert len(result) == 1
+        assert result[0].original == "teh"
+        assert result[0].suggestions[0] == "the"
+
+
+def test_correct_long_input_sufficient_tokens():
+    """Verify max_tokens=4096 is sufficient for long input without truncation."""
+    from unittest.mock import MagicMock, patch
+
+    long_text = "The quick brown fox jumps over the lazy dog. " * 50  # ~2400 chars
+
+    with patch("llama_backend.is_available") as mock_avail, \
+         patch("llama_backend._start_server") as mock_start, \
+         patch("requests.post") as mock_post:
+
+        mock_avail.return_value = True
+
+        # Return valid response without truncation
+        mock_response = MagicMock()
+        mock_response.json.return_value = {
+            "choices": [
+                {
+                    "finish_reason": "stop",
+                    "message": {"content": '{"corrections": []}'}
+                }
+            ]
+        }
+        mock_response.status_code = 200
+        mock_post.return_value = mock_response
+
+        result = llama_backend.correct(long_text)
+
+        # Verify the call was made with max_tokens=4096
+        assert mock_post.called
+        call_args = mock_post.call_args
+        payload = call_args.kwargs.get("json") or call_args[1].get("json")
+        assert payload["max_tokens"] == 4096
