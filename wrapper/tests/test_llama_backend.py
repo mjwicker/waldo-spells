@@ -297,3 +297,357 @@ def test_correct_long_input_sufficient_tokens():
         call_args = mock_post.call_args
         payload = call_args.kwargs.get("json") or call_args[1].get("json")
         assert payload["max_tokens"] == 4096
+
+
+# ============================================================================
+# Tests for T-SPELLS-HW-1: Hardware-aware smart-tier model selection
+# ============================================================================
+# Verify constrained-tier detection, model selection for N6000 vs i5, and
+# context window sizing.
+
+def test_detect_constrained_low_ram_returns_true():
+    """Constrained tier: machine with RAM < 6 GB should return True."""
+    from unittest.mock import patch
+
+    # Reset the cache to test fresh detection
+    llama_backend._constrained_tier_cache = None
+
+    with patch("os.cpu_count") as mock_cpu, \
+         patch("builtins.open", create=True) as mock_open_builtin:
+
+        # Mock /proc/meminfo with 3.6 GB (Mini PC spec)
+        mock_cpu.return_value = 4
+        mock_open_builtin.return_value.__enter__.return_value.read.return_value = ""
+        mock_open_builtin.return_value.__enter__.return_value.__iter__.return_value = [
+            "MemTotal:        3763444 kB\n"  # 3.6 GB in KB
+        ]
+
+        result = llama_backend._detect_constrained()
+        assert result is True
+
+
+def test_detect_constrained_low_cpu_returns_true():
+    """Constrained tier: machine with CPU ≤ 4 cores should return True."""
+    from unittest.mock import patch
+
+    # Reset the cache
+    llama_backend._constrained_tier_cache = None
+
+    with patch("os.cpu_count") as mock_cpu, \
+         patch("builtins.open", create=True) as mock_open_builtin:
+
+        # Mock /proc/meminfo with 8 GB (sufficient RAM)
+        mock_cpu.return_value = 4  # Exactly 4 cores → constrained
+        mock_open_builtin.return_value.__enter__.return_value.__iter__.return_value = [
+            "MemTotal:        8388608 kB\n"  # 8 GB in KB
+        ]
+
+        result = llama_backend._detect_constrained()
+        assert result is True
+
+
+def test_detect_constrained_standard_hardware_returns_false():
+    """Standard tier: machine with RAM ≥ 6 GB AND CPU > 4 cores should return False."""
+    from unittest.mock import patch
+
+    # Reset the cache
+    llama_backend._constrained_tier_cache = None
+
+    with patch("os.cpu_count") as mock_cpu, \
+         patch("builtins.open", create=True) as mock_open_builtin:
+
+        # Mock /proc/meminfo with 11.5 GB (i5-8400 Tower spec)
+        mock_cpu.return_value = 6  # 6 cores > 4
+        mock_open_builtin.return_value.__enter__.return_value.__iter__.return_value = [
+            "MemTotal:        12058624 kB\n"  # 11.5 GB in KB
+        ]
+
+        result = llama_backend._detect_constrained()
+        assert result is False
+
+
+def test_detect_constrained_caching_behavior():
+    """Hardware detection result is cached after first call."""
+    from unittest.mock import patch
+
+    # Reset the cache
+    llama_backend._constrained_tier_cache = None
+
+    with patch("os.cpu_count") as mock_cpu, \
+         patch("builtins.open", create=True) as mock_open_builtin:
+
+        mock_cpu.return_value = 4
+        mock_open_builtin.return_value.__enter__.return_value.__iter__.return_value = [
+            "MemTotal:        3763444 kB\n"
+        ]
+
+        # First call
+        result1 = llama_backend._detect_constrained()
+        assert result1 is True
+
+        # Second call should return cached value without re-executing mocks
+        result2 = llama_backend._detect_constrained()
+        assert result2 is True
+        assert llama_backend._constrained_tier_cache is True
+
+
+def test_model_path_constrained_tier_selects_lite():
+    """Constrained tier should select SMART_MODEL_LITE when available."""
+    from unittest.mock import patch
+    import tempfile
+
+    # Reset cache
+    llama_backend._constrained_tier_cache = None
+
+    # Create temporary model files
+    with tempfile.NamedTemporaryFile(suffix="_lite.gguf", delete=False) as lite_f, \
+         tempfile.NamedTemporaryFile(suffix="_full.gguf", delete=False) as full_f, \
+         tempfile.NamedTemporaryFile(suffix=".gguf", delete=False) as legacy_f:
+
+        lite_path = lite_f.name
+        full_path = full_f.name
+        legacy_path = legacy_f.name
+        lite_f.write(b"lite model")
+        full_f.write(b"full model")
+        legacy_f.write(b"legacy model")
+
+    try:
+        with patch("os.cpu_count") as mock_cpu, \
+             patch("builtins.open", create=True) as mock_open_builtin, \
+             patch.dict(os.environ, {
+                 "SMART_MODEL_LITE": lite_path,
+                 "SMART_MODEL_FULL": full_path,
+                 "LLAMA_MODEL_PATH": legacy_path,
+             }):
+
+            mock_cpu.return_value = 4  # Constrained
+            mock_open_builtin.return_value.__enter__.return_value.__iter__.return_value = [
+                "MemTotal:        3763444 kB\n"  # 3.6 GB
+            ]
+
+            result = llama_backend._model_path()
+            assert result == lite_path
+    finally:
+        pathlib.Path(lite_path).unlink(missing_ok=True)
+        pathlib.Path(full_path).unlink(missing_ok=True)
+        pathlib.Path(legacy_path).unlink(missing_ok=True)
+
+
+def test_model_path_standard_tier_selects_full():
+    """Standard tier should select SMART_MODEL_FULL when available."""
+    from unittest.mock import patch
+    import tempfile
+
+    # Reset cache
+    llama_backend._constrained_tier_cache = None
+
+    # Create temporary model files
+    with tempfile.NamedTemporaryFile(suffix="_lite.gguf", delete=False) as lite_f, \
+         tempfile.NamedTemporaryFile(suffix="_full.gguf", delete=False) as full_f, \
+         tempfile.NamedTemporaryFile(suffix=".gguf", delete=False) as legacy_f:
+
+        lite_path = lite_f.name
+        full_path = full_f.name
+        legacy_path = legacy_f.name
+        lite_f.write(b"lite")
+        full_f.write(b"full")
+        legacy_f.write(b"legacy")
+
+    try:
+        with patch("os.cpu_count") as mock_cpu, \
+             patch("builtins.open", create=True) as mock_open_builtin, \
+             patch.dict(os.environ, {
+                 "SMART_MODEL_LITE": lite_path,
+                 "SMART_MODEL_FULL": full_path,
+                 "LLAMA_MODEL_PATH": legacy_path,
+             }):
+
+            mock_cpu.return_value = 6  # Standard (> 4 cores)
+            mock_open_builtin.return_value.__enter__.return_value.__iter__.return_value = [
+                "MemTotal:        12058624 kB\n"  # 11.5 GB
+            ]
+
+            result = llama_backend._model_path()
+            assert result == full_path
+    finally:
+        pathlib.Path(lite_path).unlink(missing_ok=True)
+        pathlib.Path(full_path).unlink(missing_ok=True)
+        pathlib.Path(legacy_path).unlink(missing_ok=True)
+
+
+def test_model_path_fallback_to_legacy():
+    """When smart models unavailable, fall back to LLAMA_MODEL_PATH."""
+    from unittest.mock import patch
+    import tempfile
+
+    # Reset cache
+    llama_backend._constrained_tier_cache = None
+
+    with tempfile.NamedTemporaryFile(suffix=".gguf", delete=False) as legacy_f:
+        legacy_path = legacy_f.name
+        legacy_f.write(b"legacy")
+
+    try:
+        with patch("os.cpu_count") as mock_cpu, \
+             patch("builtins.open", create=True) as mock_open_builtin, \
+             patch.dict(os.environ, {
+                 "SMART_MODEL_LITE": "/nonexistent/lite.gguf",
+                 "SMART_MODEL_FULL": "/nonexistent/full.gguf",
+                 "LLAMA_MODEL_PATH": legacy_path,
+             }):
+
+            mock_cpu.return_value = 4
+            mock_open_builtin.return_value.__enter__.return_value.__iter__.return_value = [
+                "MemTotal:        3763444 kB\n"
+            ]
+
+            result = llama_backend._model_path()
+            assert result == legacy_path
+    finally:
+        pathlib.Path(legacy_path).unlink(missing_ok=True)
+
+
+def test_get_hardware_tier_label_constrained():
+    """Hardware tier label should return 'constrained' for low-resource machines."""
+    from unittest.mock import patch
+
+    # Reset cache
+    llama_backend._constrained_tier_cache = None
+
+    with patch("os.cpu_count") as mock_cpu, \
+         patch("builtins.open", create=True) as mock_open_builtin:
+
+        mock_cpu.return_value = 4
+        mock_open_builtin.return_value.__enter__.return_value.__iter__.return_value = [
+            "MemTotal:        3763444 kB\n"
+        ]
+
+        label = llama_backend.get_hardware_tier_label()
+        assert label == "constrained"
+
+
+def test_get_hardware_tier_label_standard():
+    """Hardware tier label should return 'standard' for standard hardware."""
+    from unittest.mock import patch
+
+    # Reset cache
+    llama_backend._constrained_tier_cache = None
+
+    with patch("os.cpu_count") as mock_cpu, \
+         patch("builtins.open", create=True) as mock_open_builtin:
+
+        mock_cpu.return_value = 6
+        mock_open_builtin.return_value.__enter__.return_value.__iter__.return_value = [
+            "MemTotal:        12058624 kB\n"
+        ]
+
+        label = llama_backend.get_hardware_tier_label()
+        assert label == "standard"
+
+
+def test_ctx_size_constrained_is_1024():
+    """Constrained tier context window should be set to 1024 tokens."""
+    assert llama_backend._CTX_SIZE_CONSTRAINED == "1024"
+
+
+def test_ctx_size_standard_is_2048():
+    """Standard tier context window should be set to 2048 tokens."""
+    assert llama_backend._CTX_SIZE_STANDARD == "2048"
+
+
+def test_constrained_tier_uses_reduced_context_window():
+    """Start server should use 1024 context for constrained tier."""
+    from unittest.mock import patch, MagicMock
+    import tempfile
+
+    # Reset cache
+    llama_backend._constrained_tier_cache = None
+    llama_backend._server_process = None
+
+    with tempfile.NamedTemporaryFile(suffix=".gguf", delete=False) as model_f:
+        model_path = model_f.name
+        model_f.write(b"model")
+
+    try:
+        with patch("os.cpu_count") as mock_cpu, \
+             patch("builtins.open", create=True) as mock_open_builtin, \
+             patch.dict(os.environ, {"LLAMA_MODEL_PATH": model_path}), \
+             patch("llama_backend._server_bin") as mock_bin, \
+             patch("subprocess.Popen") as mock_popen, \
+             patch("time.monotonic") as mock_time, \
+             patch("requests.get") as mock_get:
+
+            # Setup: constrained tier
+            mock_cpu.return_value = 4
+            mock_open_builtin.return_value.__enter__.return_value.__iter__.return_value = [
+                "MemTotal:        3763444 kB\n"
+            ]
+            mock_bin.return_value = "/usr/bin/llama-server"
+
+            # Mock health check to succeed immediately
+            mock_time.side_effect = [0, 1]  # First call: 0, second: 1 (past deadline)
+            mock_response = MagicMock()
+            mock_response.status_code = 200
+            mock_get.return_value = mock_response
+            mock_popen.return_value.poll.return_value = None
+
+            llama_backend._start_server()
+
+            # Verify Popen was called with context window 1024
+            assert mock_popen.called
+            cmd = mock_popen.call_args[0][0]
+            assert "-c" in cmd
+            ctx_idx = cmd.index("-c") + 1
+            assert cmd[ctx_idx] == "1024"
+    finally:
+        pathlib.Path(model_path).unlink(missing_ok=True)
+        llama_backend._server_process = None
+
+
+def test_standard_tier_uses_full_context_window():
+    """Start server should use 2048 context for standard tier."""
+    from unittest.mock import patch, MagicMock
+    import tempfile
+
+    # Reset cache
+    llama_backend._constrained_tier_cache = None
+    llama_backend._server_process = None
+
+    with tempfile.NamedTemporaryFile(suffix=".gguf", delete=False) as model_f:
+        model_path = model_f.name
+        model_f.write(b"model")
+
+    try:
+        with patch("os.cpu_count") as mock_cpu, \
+             patch("builtins.open", create=True) as mock_open_builtin, \
+             patch.dict(os.environ, {"LLAMA_MODEL_PATH": model_path}), \
+             patch("llama_backend._server_bin") as mock_bin, \
+             patch("subprocess.Popen") as mock_popen, \
+             patch("time.monotonic") as mock_time, \
+             patch("requests.get") as mock_get:
+
+            # Setup: standard tier
+            mock_cpu.return_value = 6
+            mock_open_builtin.return_value.__enter__.return_value.__iter__.return_value = [
+                "MemTotal:        12058624 kB\n"
+            ]
+            mock_bin.return_value = "/usr/bin/llama-server"
+
+            # Mock health check
+            mock_time.side_effect = [0, 1]
+            mock_response = MagicMock()
+            mock_response.status_code = 200
+            mock_get.return_value = mock_response
+            mock_popen.return_value.poll.return_value = None
+
+            llama_backend._start_server()
+
+            # Verify Popen was called with context window 2048
+            assert mock_popen.called
+            cmd = mock_popen.call_args[0][0]
+            assert "-c" in cmd
+            ctx_idx = cmd.index("-c") + 1
+            assert cmd[ctx_idx] == "2048"
+    finally:
+        pathlib.Path(model_path).unlink(missing_ok=True)
+        llama_backend._server_process = None

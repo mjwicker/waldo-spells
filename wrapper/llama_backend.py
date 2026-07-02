@@ -1,17 +1,33 @@
-"""Smart tier: Qwen2.5-3B-Instruct via llama-server (llama.cpp).
+"""Smart tier: Qwen2.5-3B-Instruct (standard) or a lighter GGUF (constrained) via llama-server.
+
+Hardware-aware model selection
+-------------------------------
+The backend detects hardware tier at startup (cached after first call) and selects a model:
+
+  Constrained tier (RAM < 6 GB  OR  logical CPU count ≤ 4 — covers the Pentium N6000 / Mini PC):
+    → SMART_MODEL_LITE path (lighter GGUF; must complete inference within the 120 s timeout)
+    Recommended GGUF: Qwen2.5-1.5B-Instruct-Q4_K_M
+    Download: huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct-GGUF \
+                  Qwen2.5-1.5B-Instruct-Q4_K_M.gguf --local-dir ~/models/
+    Context window used: 1024 tokens (reduced to fit in ~3.6 GB RAM)
+
+  Standard tier and above (RAM ≥ 6 GB, CPU > 4 cores — covers the i5-8400 / MW Tower):
+    → SMART_MODEL_FULL path (full 3B GGUF), falling back to LLAMA_MODEL_PATH
+    Recommended GGUF: Qwen2.5-3B-Instruct-Q4_K_M (current default)
+    Download: huggingface-cli download Qwen/Qwen2.5-3B-Instruct-GGUF \
+                  Qwen2.5-3B-Instruct-Q4_K_M.gguf --local-dir ~/models/
+    Context window used: 2048 tokens
 
 Setup:
   1. Build llama.cpp and place llama-server in PATH (or set LLAMA_SERVER_BIN).
-  2. Download Qwen2.5-3B-Instruct-Q4_K_M.gguf from HuggingFace and set LLAMA_MODEL_PATH.
-     e.g.: huggingface-cli download Qwen/Qwen2.5-3B-Instruct-GGUF \
-               Qwen2.5-3B-Instruct-Q4_K_M.gguf --local-dir ~/models/
-  3. Expected latency on Pentium N6000 (CPU-only): 30–90 seconds per sentence.
-     Expected RAM: ~2.5–3 GB resident.
+  2. Set the env vars below and place the appropriate GGUFs on disk.
 
 Environment variables:
-  LLAMA_MODEL_PATH   — absolute path to .gguf file (required)
+  SMART_MODEL_LITE   — absolute path to the lighter GGUF for constrained tier (N6000 / <6 GB RAM)
+  SMART_MODEL_FULL   — absolute path to the full GGUF for standard tier (falls back to LLAMA_MODEL_PATH)
+  LLAMA_MODEL_PATH   — legacy fallback: used when neither SMART_MODEL_LITE/FULL is set or readable
   LLAMA_SERVER_BIN   — path to llama-server binary (default: search PATH)
-  LLAMA_SERVER_PORT  — port for llama-server (default: 8080)
+  LLAMA_SERVER_PORT  — port for llama-server (default: 8081)
   LLAMA_SERVER_HOST  — host for llama-server (default: 127.0.0.1)
 """
 
@@ -33,6 +49,78 @@ logger = WaldoSpellsLogger("llama_backend")
 
 _server_process: Optional[subprocess.Popen] = None
 
+# Cached hardware-tier detection result (set once, reused every call).
+_constrained_tier_cache: Optional[bool] = None
+
+# Context window sizes per tier — constrained uses 1024 to fit within ~3.6 GB RAM.
+_CTX_SIZE_CONSTRAINED = "1024"
+_CTX_SIZE_STANDARD = "2048"
+
+# RAM threshold (GB) below which the machine is classified as constrained.
+_CONSTRAINED_RAM_GB = 6.0
+# CPU count at-or-below which the machine is classified as constrained (N6000 has 4 cores).
+_CONSTRAINED_CPU_COUNT = 4
+
+
+def _detect_constrained() -> bool:
+    """Return True when the current machine is constrained-tier (N6000 / <6 GB RAM / ≤4 CPUs).
+
+    Result is cached after the first call so hardware detection runs at most once per process.
+    Uses psutil when installed; falls back to /proc/meminfo on Linux if psutil is absent.
+    """
+    global _constrained_tier_cache
+    if _constrained_tier_cache is not None:
+        return _constrained_tier_cache
+
+    cpu_count: int = os.cpu_count() or 1
+    total_gb: Optional[float] = None
+
+    try:
+        import psutil  # optional; not required for non-smart tiers
+
+        total_gb = psutil.virtual_memory().total / (1024 ** 3)
+        cpu_count = psutil.cpu_count(logical=True) or cpu_count
+    except ImportError:
+        # psutil not installed — try /proc/meminfo (Linux only)
+        try:
+            with open("/proc/meminfo") as fh:
+                for line in fh:
+                    if line.startswith("MemTotal:"):
+                        kb = int(line.split()[1])
+                        total_gb = kb / (1024 ** 2)
+                        break
+        except (OSError, ValueError):
+            logger.error(
+                "[hardware] RAM detection via /proc/meminfo failed — assuming standard tier",
+                exc_info=True,
+            )
+    except Exception:
+        logger.error("[hardware] Unexpected error during hardware detection", exc_info=True)
+
+    if total_gb is not None and total_gb < _CONSTRAINED_RAM_GB:
+        logger.info(
+            f"[hardware] Constrained tier: {total_gb:.1f} GB RAM < {_CONSTRAINED_RAM_GB} GB threshold"
+        )
+        _constrained_tier_cache = True
+        return True
+
+    if cpu_count <= _CONSTRAINED_CPU_COUNT:
+        logger.info(
+            f"[hardware] Constrained tier: {cpu_count} logical CPUs ≤ {_CONSTRAINED_CPU_COUNT} threshold"
+        )
+        _constrained_tier_cache = True
+        return True
+
+    ram_label = f"{total_gb:.1f} GB" if total_gb is not None else "unknown"
+    logger.info(f"[hardware] Standard tier: {ram_label} RAM, {cpu_count} CPUs")
+    _constrained_tier_cache = False
+    return False
+
+
+def get_hardware_tier_label() -> str:
+    """Return 'constrained' or 'standard' for logging and harness reporting."""
+    return "constrained" if _detect_constrained() else "standard"
+
 
 def _server_bin() -> Optional[str]:
     custom = os.environ.get("LLAMA_SERVER_BIN")
@@ -42,9 +130,39 @@ def _server_bin() -> Optional[str]:
 
 
 def _model_path() -> Optional[str]:
-    path = os.environ.get("LLAMA_MODEL_PATH")
-    if path and os.path.isfile(path) and os.access(path, os.R_OK):
-        return path
+    """Return the path to the appropriate GGUF for the detected hardware tier.
+
+    Selection order:
+      Constrained (RAM < 6 GB or CPU ≤ 4):  SMART_MODEL_LITE → LLAMA_MODEL_PATH
+      Standard and above:                    SMART_MODEL_FULL → LLAMA_MODEL_PATH
+    """
+    is_constrained = _detect_constrained()
+
+    if is_constrained:
+        tier_label = "constrained"
+        candidates = [
+            ("SMART_MODEL_LITE", os.environ.get("SMART_MODEL_LITE")),
+            ("LLAMA_MODEL_PATH", os.environ.get("LLAMA_MODEL_PATH")),
+        ]
+    else:
+        tier_label = "standard"
+        candidates = [
+            ("SMART_MODEL_FULL", os.environ.get("SMART_MODEL_FULL")),
+            ("LLAMA_MODEL_PATH", os.environ.get("LLAMA_MODEL_PATH")),
+        ]
+
+    for env_var, path in candidates:
+        if path and os.path.isfile(path) and os.access(path, os.R_OK):
+            logger.info(f"[hardware] {tier_label} tier → {env_var}={path}")
+            return path
+
+    # Nothing usable found — caller logs the specific failure.
+    logger.warn(
+        f"[hardware] No readable model found for {tier_label} tier. "
+        f"SMART_MODEL_LITE={os.environ.get('SMART_MODEL_LITE', '(not set)')}, "
+        f"SMART_MODEL_FULL={os.environ.get('SMART_MODEL_FULL', '(not set)')}, "
+        f"LLAMA_MODEL_PATH={os.environ.get('LLAMA_MODEL_PATH', '(not set)')}"
+    )
     return None
 
 
@@ -87,6 +205,10 @@ def _start_server() -> None:
     host = _host()
     port = _port()
 
+    # Constrained tier uses a reduced context window (1024) to stay within ~3.6 GB RAM;
+    # standard tier uses the full 2048-token context.
+    ctx_size = _CTX_SIZE_CONSTRAINED if _detect_constrained() else _CTX_SIZE_STANDARD
+
     cmd = [
         binary,
         "-m",
@@ -96,7 +218,7 @@ def _start_server() -> None:
         "--port",
         str(port),
         "-c",
-        "2048",
+        ctx_size,
         "--n-gpu-layers",
         "0",
     ]

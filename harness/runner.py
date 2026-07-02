@@ -26,6 +26,10 @@ TIER_BACKENDS = {
     "edge": onnx_backend,
 }
 
+# Logged once at import time so harness reports show which device is running.
+_HW_TIER = llama_backend.get_hardware_tier_label()
+print(f"[runner] hardware tier: {_HW_TIER}", flush=True)
+
 
 @dataclass
 class RunResult:
