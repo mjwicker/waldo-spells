@@ -38,19 +38,18 @@ import re
 import shutil
 import subprocess
 import time
-from typing import List, Optional
 
 import requests
+from protocol import Correction
 
 from logging_utils import WaldoSpellsLogger
-from protocol import Correction
 
 logger = WaldoSpellsLogger("llama_backend")
 
-_server_process: Optional[subprocess.Popen] = None
+_server_process: subprocess.Popen | None = None
 
 # Cached hardware-tier detection result (set once, reused every call).
-_constrained_tier_cache: Optional[bool] = None
+_constrained_tier_cache: bool | None = None
 
 # Context window sizes per tier — constrained uses 1024 to fit within ~3.6 GB RAM.
 _CTX_SIZE_CONSTRAINED = "1024"
@@ -60,6 +59,11 @@ _CTX_SIZE_STANDARD = "2048"
 _CONSTRAINED_RAM_GB = 6.0
 # CPU count at-or-below which the machine is classified as constrained (N6000 has 4 cores).
 _CONSTRAINED_CPU_COUNT = 4
+
+# Available RAM minimum (GB) for the Smart tier hard gate.
+# Checked against psutil.virtual_memory().available so presently running processes
+# are accounted for — total RAM alone is not sufficient on loaded machines.
+_SMART_AVAIL_RAM_FLOOR_GB = 8.0
 
 
 def _detect_constrained() -> bool:
@@ -73,7 +77,7 @@ def _detect_constrained() -> bool:
         return _constrained_tier_cache
 
     cpu_count: int = os.cpu_count() or 1
-    total_gb: Optional[float] = None
+    total_gb: float | None = None
 
     try:
         import psutil  # optional; not required for non-smart tiers
@@ -122,14 +126,59 @@ def get_hardware_tier_label() -> str:
     return "constrained" if _detect_constrained() else "standard"
 
 
-def _server_bin() -> Optional[str]:
+def is_smart_hardware_ok() -> bool:
+    """Return True when available system RAM meets the Smart-tier minimum (8 GB).
+
+    Uses psutil.virtual_memory().available so the check accounts for memory
+    already in use by other processes — total RAM alone is not sufficient on
+    loaded machines.  Falls back to /proc/meminfo MemAvailable on Linux when
+    psutil is absent.  On detection failure, logs an error and returns True
+    (fail-open: model / binary checks in is_available() still gate the tier).
+    """
+    available_gb: float | None = None
+
+    try:
+        import psutil  # optional; not required for non-smart tiers
+        available_gb = psutil.virtual_memory().available / (1024 ** 3)
+    except ImportError:
+        try:
+            with open("/proc/meminfo", encoding="utf-8") as fh:
+                for line in fh:
+                    if line.startswith("MemAvailable:"):
+                        kb = int(line.split()[1])
+                        available_gb = kb / (1024 ** 2)
+                        break
+        except (OSError, ValueError):
+            logger.error(
+                "[hardware] Available RAM detection via /proc/meminfo failed",
+                exc_info=True,
+            )
+    except Exception:
+        logger.error("[hardware] Unexpected error during available RAM detection", exc_info=True)
+
+    if available_gb is None:
+        logger.warning(
+            "[hardware] Could not detect available RAM — assuming Smart tier hardware OK"
+        )
+        return True
+
+    ok = available_gb >= _SMART_AVAIL_RAM_FLOOR_GB
+    if not ok:
+        logger.info(
+            f"[hardware] Smart tier hardware gate: {available_gb:.1f} GB available "
+            f"< {_SMART_AVAIL_RAM_FLOOR_GB} GB minimum — routing to Mid tier"
+        )
+    return ok
+
+
+def _server_bin() -> str | None:
     custom = os.environ.get("LLAMA_SERVER_BIN")
     if custom:
         return custom if os.path.isfile(custom) else None
     return shutil.which("llama-server")
 
 
-def _model_path() -> Optional[str]:
+def _model_path() -> str | None:
     """Return the path to the appropriate GGUF for the detected hardware tier.
 
     Selection order:
@@ -371,7 +420,7 @@ def _parse_json_with_repair(raw: str) -> dict:
     raise json.JSONDecodeError("All repair passes failed", raw, 0)
 
 
-def correct(text: str, context_hint: Optional[str] = None) -> List[Correction]:
+def correct(text: str, context_hint: str | None = None) -> list[Correction]:
     """
     Grammar correction via Qwen2.5-3B-Instruct through llama-server.
 
@@ -439,7 +488,7 @@ def correct(text: str, context_hint: Optional[str] = None) -> List[Correction]:
         )
         return []
 
-    corrections: List[Correction] = []
+    corrections: list[Correction] = []
     seen_starts: set = set()
     for item in data.get("corrections", []):
         try:

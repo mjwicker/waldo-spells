@@ -11,9 +11,11 @@ from pathlib import Path
 import requests as _requests
 
 sys.path.insert(0, str(Path(__file__).parent))
+import llama_backend
 import tier_router
-from logging_utils import WaldoSpellsLogger
 from protocol import Request
+
+from logging_utils import WaldoSpellsLogger
 
 logger = WaldoSpellsLogger("server")
 
@@ -42,8 +44,14 @@ def _system_ram_bytes() -> int:
 
 
 def _smart_hardware_ok() -> bool:
-    """True when the host has enough RAM to run the Smart tier."""
-    return _system_ram_bytes() >= _SMART_RAM_FLOOR_BYTES
+    """True when available RAM meets the Smart tier minimum (8 GB).
+
+    Delegates to llama_backend.is_smart_hardware_ok() which uses
+    psutil.virtual_memory().available so in-use memory is accounted for.
+    _system_ram_bytes() and _SMART_RAM_FLOOR_BYTES are retained for
+    backward compatibility with existing tests.
+    """
+    return llama_backend.is_smart_hardware_ok()
 
 
 def _llama_server_reachable() -> bool:

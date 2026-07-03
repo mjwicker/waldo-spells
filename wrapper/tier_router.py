@@ -1,17 +1,24 @@
 """Route requests to the appropriate backend tier."""
 
 import time
-from typing import Callable
 
-from protocol import Request, Response, Correction
+import llama_backend
 import nuspell_backend
 import t5_backend
-import llama_backend
+from protocol import Request, Response
 
+from logging_utils import WaldoSpellsLogger
 
-# Map tier names to backend modules
+logger = WaldoSpellsLogger("tier_router")
+
+# Map tier names to backend modules.
+# "mid" is an alias for t5_backend — used as the Smart-tier degradation target
+# when hardware is constrained.  It is intentionally separate from "better" so
+# callers can express "I want the mid-level tier" without knowing about the
+# internal tier rename history.
 TIER_MAP = {
     "fast": nuspell_backend,
+    "mid": t5_backend,
     "better": t5_backend,
     "smart": llama_backend,
 }
@@ -21,6 +28,10 @@ def route(request: Request) -> Response:
     """
     Route a request to the appropriate backend.
 
+    Includes a hardware gate for the Smart tier: if available RAM is below
+    8 GB, the request is silently redirected to Mid tier so callers never
+    have to handle constrained-hardware detection themselves.
+
     Args:
         request: The incoming request.
 
@@ -29,6 +40,16 @@ def route(request: Request) -> Response:
     """
     tier = request.tier.lower()
     start_time = time.perf_counter()
+
+    # Hardware gate: redirect Smart → Mid on constrained hardware.
+    # Checked before the tier-validity check so "smart" never reaches
+    # llama_backend on a machine that cannot support it.
+    if tier == "smart" and not llama_backend.is_smart_hardware_ok():
+        logger.info(
+            "Smart tier requires 8 GB available RAM — "
+            "routing to Mid tier (Smart tier requires 8GB RAM — using Mid tier)"
+        )
+        tier = "mid"
 
     # Check if tier is valid
     if tier not in TIER_MAP:
