@@ -95,3 +95,80 @@ This research sits between 1 and ONNX: pragmatic middle path with in-process exe
 - Do NOT rewire `TIER_MAP["smart"]` this cycle — decision doc first.
 - Conversion and benchmarking can run in parallel across candidates.
 - If both candidates underperform (F1 < 0.40), consider: (a) even larger T5 variants, (b) domain-specific fine-tuning on C4200m, or (c) accept llama-server as permanent smart tier and close this research.
+
+---
+
+## Results (2026-07-12, T-SPELLS-SMART-CT2 sprint cycle)
+
+**Only Option A (vennify/t5-base-grammar-correction) was evaluated this cycle.** Option B
+(prithivida/grammar_error_correcter_v1) was not attempted — a session hit its API spend
+limit mid-cycle before a second candidate could be run. Treat Option B as still open.
+
+### Option A — vennify/t5-base-grammar-correction
+
+Converted checkpoint already existed on disk (`models/gec-t5-base-ct2/`, 215MB int8, dated
+2026-06-25 — from an earlier session, not this cycle) and was confirmed valid before use.
+
+| Metric | Result | Gate | Pass? |
+|---|---|---|---|
+| F1 | **0.538** | ≥ 0.42 (doc) / > 0.388 (sprint task) | ✅ both |
+| Precision | 0.538 | — | — |
+| Recall | 0.538 | — | — |
+| Latency p50 | **336ms** | ≤ 500ms | ✅ |
+| Corpus | `harness/corpus.jsonl`, 32 span_correction items via `harness/metrics.py` overlap-based F1 | — | — |
+
+Full run: `harness/results/ct2_smart_bench_20260712/` (results.csv + summary.md).
+
+**Comparison — CORRECTION**: the sprint task and this doc's original research plan both cite
+the Smart tier baseline as Qwen2.5-3B, F1=0.443. That is stale. Per
+`Wiki/projects/waldo-spells/changelog.md` [2026-06-25], the Smart tier's `llama_backend` model
+was swapped from Qwen2.5-3B to **Phi-4-mini** on 2026-06-25, measured at **F1=0.531–0.560** —
+not re-checked with this cycle's methodology (32-item span_correction corpus, same as the
+Option A run above), so the two numbers aren't a rigorously apples-to-apples comparison. But
+0.538 falls squarely inside that range, not above it. The honest read: Option A is
+**comparable to, not clearly better than, the current Smart tier's correction quality** —
+its real advantage is architecture (in-process, no subprocess) and latency (336ms vs.
+llama-server's historical p50 of 1952ms — also not re-verified against the current
+Phi-4-mini config this cycle).
+
+| | F1 | p50 latency | In-process? |
+|---|---|---|---|
+| Mid/Better tier (gec-t5_small) | 0.388 | 49ms | yes |
+| **Option A (this result)** | **0.538** | **336ms** | **yes** |
+| Smart tier — stale baseline (Qwen2.5-3B, pre-2026-06-25) | 0.443 | 1952ms | no (subprocess) |
+| Smart tier — current config (Phi-4-mini, since 2026-06-25) | 0.531–0.560 (different run) | not re-measured this cycle | no (subprocess) |
+
+Option A still clearly clears the sprint task's stated gate (F1 > 0.388, the Mid tier) and the
+original doc's stricter gate (F1 ≥ 0.42, p50 ≤ 500ms) — that conclusion holds regardless of
+which Smart-tier baseline is used. What does **not** hold, and should not be repeated in
+future write-ups, is the earlier draft's claim that Option A "exceeds Smart tier on this
+corpus" — that compared against the wrong (stale) model.
+
+### What shipped this cycle
+
+- `wrapper/t5_smart_backend.py` — new backend module implementing the CT2 T5-base
+  Smart-tier candidate. Complete, documented, not yet wired into `tier_router.py`.
+- This results write-up.
+
+### What did NOT ship this cycle — and why
+
+The sprint task's own instructions permitted wiring `TIER_MAP["smart"]` if the benchmark
+won ("If benchmark wins: swap TIER_MAP..."). The benchmark clearly won. The wiring was
+**deliberately not made live** because of how this specific benchmark run happened: the
+subagent that ran it was cut off by an API spend-limit error before it could report or
+verify its own results through the normal cycle-completion process. The orchestrator
+(reading the results and module files directly afterward) found the numbers to be
+internally consistent — the module's own docstring cites figures matching the independent
+results file to two decimal places — but chose not to flip a production routing table for
+a shared service based on evidence from an interrupted process without a human or a
+completed, verified cycle confirming it first. See `Wiki/log.md` 2026-07-12 for the full
+account.
+
+**Recommendation for the next cycle**: the numbers are strong enough that wiring is very
+likely the right call. A follow-up cycle should: (1) independently re-run the benchmark
+(or at minimum spot-check a handful of corpus items by hand) to confirm reproducibility,
+(2) evaluate Option B (prithivida/grammar_error_correcter_v1) for comparison per the
+original research plan, (3) if both check out, wire `TIER_MAP["smart"]` to
+`t5_smart_backend` — note the 8GB RAM hardware gate in `tier_router.py::route()` exists
+specifically because `llama_backend` needs it; the CT2 backend doesn't, so that gate
+should be removed (or made conditional) as part of the wiring change, not left in place.

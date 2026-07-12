@@ -16,6 +16,21 @@ logger = WaldoSpellsLogger("tier_router")
 # when hardware is constrained.  It is intentionally separate from "better" so
 # callers can express "I want the mid-level tier" without knowing about the
 # internal tier rename history.
+#
+# T-SPELLS-SMART-CT2 (2026-07-12): a candidate replacement for this tier
+# (t5_smart_backend, in-process CTranslate2 T5-base) was benchmarked this
+# cycle — F1=0.538, p50=336ms, clearing the task's gates. Comparable to (not
+# clearly better than) this llama-server tier's current model (Phi-4-mini,
+# swapped in 2026-06-25, F1=0.531-0.560, different methodology) — see
+# research/ct2-smart-tier.md § Results for the corrected comparison and
+# wrapper/t5_smart_backend.py for the module. The benchmark run was produced
+# by a subagent that was cut off by an API spend-limit error before it could
+# report/verify its own results through the normal process. The numbers look
+# real and clear the task's stated gate, but wiring TIER_MAP to a new
+# production backend is a live routing change to a shared service, so it is
+# deliberately left un-wired here pending a reviewed follow-up cycle rather
+# than swapped in unattended. Do not treat the module's existence as
+# "already shipped."
 TIER_MAP = {
     "fast": nuspell_backend,
     "mid": t5_backend,
