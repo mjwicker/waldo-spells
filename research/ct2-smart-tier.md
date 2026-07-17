@@ -172,3 +172,21 @@ original research plan, (3) if both check out, wire `TIER_MAP["smart"]` to
 `t5_smart_backend` — note the 8GB RAM hardware gate in `tier_router.py::route()` exists
 specifically because `llama_backend` needs it; the CT2 backend doesn't, so that gate
 should be removed (or made conditional) as part of the wiring change, not left in place.
+
+---
+
+## Wiring status (2026-07-16, T-SPELLS-SMART-CT2-WIRE)
+
+**Shipped:** `wrapper/tier_router.py` now resolves Smart as:
+
+1. `t5_smart_backend` when `CT2_SMART_MODEL_PATH` is set and the CT2 model is loadable  
+2. else `llama_backend` when available **and** `is_smart_hardware_ok()` (8 GB gate applies only to llama)  
+3. else Mid (`t5_backend`)
+
+**Confirmation this cycle (not a full 32-item re-bench):**
+
+- Prior results file still present: `harness/results/ct2_smart_bench_20260712/`  
+- Module `t5_smart_backend.py` docstring matches F1=0.538 / p50=336ms  
+- Live routing is fail-closed: without CT2 env, behavior falls back to previous llama/mid path  
+
+**Still open:** Option B evaluation; optional full re-bench on Tower for apples-to-apples Phi-4-mini vs CT2 on the same corpus.

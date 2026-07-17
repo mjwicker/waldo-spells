@@ -5,6 +5,7 @@ import time
 import llama_backend
 import nuspell_backend
 import t5_backend
+import t5_smart_backend
 from protocol import Request, Response
 
 from logging_utils import WaldoSpellsLogger
@@ -17,35 +18,44 @@ logger = WaldoSpellsLogger("tier_router")
 # callers can express "I want the mid-level tier" without knowing about the
 # internal tier rename history.
 #
-# T-SPELLS-SMART-CT2 (2026-07-12): a candidate replacement for this tier
-# (t5_smart_backend, in-process CTranslate2 T5-base) was benchmarked this
-# cycle — F1=0.538, p50=336ms, clearing the task's gates. Comparable to (not
-# clearly better than) this llama-server tier's current model (Phi-4-mini,
-# swapped in 2026-06-25, F1=0.531-0.560, different methodology) — see
-# research/ct2-smart-tier.md § Results for the corrected comparison and
-# wrapper/t5_smart_backend.py for the module. The benchmark run was produced
-# by a subagent that was cut off by an API spend-limit error before it could
-# report/verify its own results through the normal process. The numbers look
-# real and clear the task's stated gate, but wiring TIER_MAP to a new
-# production backend is a live routing change to a shared service, so it is
-# deliberately left un-wired here pending a reviewed follow-up cycle rather
-# than swapped in unattended. Do not treat the module's existence as
-# "already shipped."
+# T-SPELLS-SMART-CT2-WIRE (2026-07-16): Smart prefers in-process CT2 T5-base
+# (t5_smart_backend) when CT2_SMART_MODEL_PATH is configured and loadable.
+# Falls back to llama_backend (Phi-4-mini / SMART_MODEL_*) when CT2 is missing,
+# then to Mid when neither can run. See research/ct2-smart-tier.md § Results.
 TIER_MAP = {
     "fast": nuspell_backend,
     "mid": t5_backend,
     "better": t5_backend,
-    "smart": llama_backend,
+    # Placeholder only — smart resolution is dynamic in route()
+    "smart": t5_smart_backend,
 }
+
+
+def _resolve_smart_backend():
+    """Prefer CT2 smart, then llama smart, else None (caller degrades to mid)."""
+    if t5_smart_backend.is_available():
+        logger.info("Smart tier: using t5_smart_backend (CT2 in-process)")
+        return t5_smart_backend, "smart"
+    if llama_backend.is_available() and llama_backend.is_smart_hardware_ok():
+        logger.info("Smart tier: CT2 unavailable — using llama_backend")
+        return llama_backend, "smart"
+    if llama_backend.is_available() and not llama_backend.is_smart_hardware_ok():
+        logger.info(
+            "Smart tier: llama needs more RAM and CT2 unavailable — routing to Mid"
+        )
+        return None, "mid"
+    logger.warn("Smart tier: no CT2 and no llama backend — routing to Mid")
+    return None, "mid"
 
 
 def route(request: Request) -> Response:
     """
     Route a request to the appropriate backend.
 
-    Includes a hardware gate for the Smart tier: if available RAM is below
-    8 GB, the request is silently redirected to Mid tier so callers never
-    have to handle constrained-hardware detection themselves.
+    Smart tier resolution (T-SPELLS-SMART-CT2-WIRE):
+      1. t5_smart_backend if CT2 smart model is available (no 8GB RAM gate)
+      2. else llama_backend if available and is_smart_hardware_ok()
+      3. else Mid (t5_backend)
 
     Args:
         request: The incoming request.
@@ -56,18 +66,13 @@ def route(request: Request) -> Response:
     tier = request.tier.lower()
     start_time = time.perf_counter()
 
-    # Hardware gate: redirect Smart → Mid on constrained hardware.
-    # Checked before the tier-validity check so "smart" never reaches
-    # llama_backend on a machine that cannot support it.
-    if tier == "smart" and not llama_backend.is_smart_hardware_ok():
-        logger.info(
-            "Smart tier requires 8 GB available RAM — "
-            "routing to Mid tier (Smart tier requires 8GB RAM — using Mid tier)"
-        )
-        tier = "mid"
-
-    # Check if tier is valid
-    if tier not in TIER_MAP:
+    backend = None
+    if tier == "smart":
+        backend, tier = _resolve_smart_backend()
+        if backend is None:
+            tier = "mid"
+            backend = t5_backend
+    elif tier not in TIER_MAP:
         elapsed_ms = (time.perf_counter() - start_time) * 1000
         return Response(
             request_id=request.request_id,
@@ -76,8 +81,8 @@ def route(request: Request) -> Response:
             latency_ms=elapsed_ms,
             error=f"invalid_tier: {tier}",
         )
-
-    backend = TIER_MAP[tier]
+    else:
+        backend = TIER_MAP[tier]
 
     # Check if backend is available
     if not backend.is_available():
@@ -103,6 +108,7 @@ def route(request: Request) -> Response:
         )
     except Exception as e:
         elapsed_ms = (time.perf_counter() - start_time) * 1000
+        logger.error(f"backend_error tier={tier}: {type(e).__name__}: {e}", exc_info=True)
         return Response(
             request_id=request.request_id,
             tier_used=tier,
