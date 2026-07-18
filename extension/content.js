@@ -268,8 +268,84 @@
     ].join(";");
 
     overlay.appendChild(buildFastOverlayText(text, corrections));
+    overlay._waldoSourceEl = el;
     document.body.appendChild(overlay);
     fastOverlayMap.set(el, overlay);
+  }
+
+  /**
+   * Resolve the real input under a mouse event. Waldo overlays sit on top of
+   * textareas (flags have pointer-events:auto), so e.target is often a flag
+   * span — never the field. Walk overlays → elementFromPoint → last focused.
+   */
+  function resolveWaldoField(e) {
+    const FIELD_SEL = "textarea, input:not([type=hidden]):not([type=submit]):not([type=button]), [contenteditable='true'], [contenteditable='']";
+
+    if (e?.target?.closest) {
+      const direct = e.target.closest(FIELD_SEL);
+      if (direct && !shouldSkip(direct)) return direct;
+
+      const flagOrOverlay = e.target.closest(
+        ".waldo-fast-flag, .waldo-edge-flag, [data-waldo-fast-overlay], [data-waldo-edge-overlay], [data-waldo-tone]",
+      );
+      if (flagOrOverlay) {
+        const overlay =
+          flagOrOverlay.closest?.("[data-waldo-fast-overlay], [data-waldo-edge-overlay]") ||
+          flagOrOverlay;
+        if (overlay._waldoSourceEl && !shouldSkip(overlay._waldoSourceEl)) {
+          return overlay._waldoSourceEl;
+        }
+        // Grammar badge maps via toneBadgeMap reverse-lookup
+        if (flagOrOverlay.getAttribute("data-waldo-tone") && _lastWaldoEl) {
+          return _lastWaldoEl;
+        }
+      }
+    }
+
+    // Peek under Waldo chrome at cursor
+    if (e && typeof e.clientX === "number") {
+      const blockers = document.querySelectorAll(
+        "[data-waldo-fast-overlay],[data-waldo-edge-overlay],[data-waldo-tone],#waldo-ctx-panel,[data-waldo-menu]",
+      );
+      const saved = [];
+      blockers.forEach((n) => {
+        saved.push([n, n.style.pointerEvents]);
+        n.style.pointerEvents = "none";
+      });
+      let under = null;
+      try {
+        under = document.elementFromPoint(e.clientX, e.clientY);
+      } finally {
+        saved.forEach(([n, pe]) => {
+          n.style.pointerEvents = pe;
+        });
+      }
+      const hit = under?.closest?.(FIELD_SEL);
+      if (hit && !shouldSkip(hit)) return hit;
+    }
+
+    if (_lastWaldoEl && document.contains(_lastWaldoEl) && !shouldSkip(_lastWaldoEl)) {
+      return _lastWaldoEl;
+    }
+    return null;
+  }
+
+  function snapshotFieldContext(el) {
+    if (!el) return null;
+    const text = el.value ?? el.innerText ?? "";
+    const corrections = correctionsCache.get(el) ?? [];
+    const edge = edgeSentencesCache.get(el) ?? [];
+    return {
+      text: text.slice(0, 2000),
+      has_edge: edge.length > 0,
+      edge_count: edge.length,
+      corrections: corrections.map((c) => ({
+        original: c.original,
+        suggestions: (c.suggestions ?? []).slice(0, 5),
+        start: c.start,
+        end: c.end,
+      })),
+    };
   }
 
   // ── Edge tier overlay (per-sentence yellow underlines) ────────────────────
@@ -548,6 +624,7 @@
 
     const menu = document.createElement("div");
     menu.className = "waldo-ctx-menu";
+    menu.setAttribute("data-waldo-menu", "1");
     _ctxMenu = menu;
 
     const header = document.createElement("div");
@@ -951,33 +1028,18 @@
     showEdgeMenu(span, e.clientX, e.clientY);
   }, true);
 
-  // Right-click: store field text + Fast corrections so background "Fix with Waldo…"
-  // can run Smart even when there are only Edge grammar flags (no spelling hits).
+  // Right-click: resolve field even when the click lands on a Waldo underline overlay.
   document.addEventListener("mousedown", (e) => {
     if (e.button !== 2) return; // right-click only
-    const el = e.target.closest("textarea, input, [contenteditable]");
-    if (el && !shouldSkip(el)) {
+    const el = resolveWaldoField(e);
+    if (el) {
       _lastWaldoEl = el;
-      const corrections = correctionsCache.get(el) ?? [];
-      const edge = edgeSentencesCache.get(el) ?? [];
-      const text = el.value ?? el.innerText ?? "";
-      browser.storage.local.set({
-        waldo_ctx_data: JSON.stringify({
-          text: text.slice(0, 500),
-          has_edge: edge.length > 0,
-          edge_count: edge.length,
-          // Fast spelling cache (may be empty for pure grammar issues)
-          corrections: corrections.map(c => ({
-            original: c.original,
-            suggestions: (c.suggestions ?? []).slice(0, 5),
-            start: c.start,
-            end: c.end,
-          })),
-        }),
-      });
-    } else {
-      browser.storage.local.remove("waldo_ctx_data");
+      const snap = snapshotFieldContext(el);
+      if (snap) {
+        browser.storage.local.set({ waldo_ctx_data: JSON.stringify(snap) });
+      }
     }
+    // Do NOT clear storage when missing — background will re-query via get_fix_context
   }, true);
 
   // ── Event handlers ────────────────────────────────────────────────────────
@@ -1018,7 +1080,35 @@
 
   // ── On-demand Smart trigger ───────────────────────────────────────────────
 
-  browser.runtime.onMessage.addListener((msg) => {
+  browser.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+    if (msg.action === "get_fix_context") {
+      // Live snapshot for context menu (avoids storage race + overlay miss).
+      let el = _lastWaldoEl;
+      if (!el || !document.contains(el)) {
+        el = document.activeElement;
+        if (el && shouldSkip(el)) el = null;
+        if (el && !el.matches?.("textarea, input, [contenteditable], [contenteditable='true']")) {
+          el = el.closest?.("textarea, input, [contenteditable], [contenteditable='true']");
+        }
+      }
+      // Prefer field under last known point if still empty
+      if ((!el || !(el.value ?? el.innerText ?? "").trim()) && msg.clientX != null) {
+        el = resolveWaldoField({
+          clientX: msg.clientX,
+          clientY: msg.clientY,
+          target: document.elementFromPoint(msg.clientX, msg.clientY),
+        }) || el;
+      }
+      const snap = snapshotFieldContext(el);
+      const sel = (window.getSelection && window.getSelection().toString()) || "";
+      sendResponse({
+        ok: !!(snap && snap.text && snap.text.trim()),
+        ...snap,
+        selection: sel.slice(0, 500),
+        field_found: !!el,
+      });
+      return true;
+    }
     if (msg.action === "set_browser_spellcheck") {
       _suppressBrowserSpellcheck = msg.suppress;
       applySpellcheckToAll(msg.suppress);

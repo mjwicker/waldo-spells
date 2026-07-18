@@ -47,27 +47,52 @@ browser.contextMenus.onClicked.addListener(async (info, tab) => {
   if (info.menuItemId !== "waldo-fix-suggestion") return;
   if (!tab?.id) return;
 
-  // waldo_ctx_data = { text, corrections (Fast cache, may be empty), has_edge }
+  // 1) Live query content script (handles overlay clicks + avoids storage race)
+  let live = null;
+  try {
+    live = await browser.tabs.sendMessage(tab.id, {
+      action: "get_fix_context",
+      clientX: info?.pageX, // may be undefined on some platforms
+      clientY: info?.pageY,
+    });
+  } catch (err) {
+    console.warn("[WaldoSpells][ctx-menu] get_fix_context failed", err);
+  }
+
+  // 2) Fallback: storage snapshot from mousedown
   const stored = await browser.storage.local.get("waldo_ctx_data");
   let ctxData = null;
   try { ctxData = stored.waldo_ctx_data ? JSON.parse(stored.waldo_ctx_data) : null; } catch (_) {}
 
-  const text = (ctxData?.text || info.selectionText || "").trim();
+  const text = (
+    live?.text ||
+    ctxData?.text ||
+    info.selectionText ||
+    live?.selection ||
+    ""
+  ).trim();
+
   if (!text) {
-    console.log("[WaldoSpells][ctx-menu] no field text cached — right-click inside the input first");
+    console.log("[WaldoSpells][ctx-menu] no field text — live=", live, "stored=", !!ctxData);
     browser.tabs.sendMessage(tab.id, {
       action: "suggest_fix",
       sentence: "(no text)",
-      explanation: "Right-click inside the text field (not empty page chrome), then try Fix with Waldo again.",
+      explanation:
+        "Couldn't read the field. Click once inside the description box so it has focus, " +
+        "then right-click (on the text or yellow underline) → Fix with Waldo. " +
+        "Or left-click the yellow underline / grammar badge for Smart rewrites.",
       corrections: [],
       offline: true,
     }).catch(() => {});
     return;
   }
 
-  const fastCorrections = Array.isArray(ctxData?.corrections) ? ctxData.corrections : [];
+  const fastCorrections = Array.isArray(live?.corrections)
+    ? live.corrections
+    : (Array.isArray(ctxData?.corrections) ? ctxData.corrections : []);
   console.log(
-    `[WaldoSpells][ctx-menu] text=${text.length}ch fast=${fastCorrections.length} edge=${!!ctxData?.has_edge}`,
+    `[WaldoSpells][ctx-menu] text=${text.length}ch fast=${fastCorrections.length} ` +
+    `edge=${!!(live?.has_edge || ctxData?.has_edge)} via=${live?.ok ? "live" : "storage"}`,
   );
 
   // Always try Smart on full field text (grammar rewrites). Prefer Smart results

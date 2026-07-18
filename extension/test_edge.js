@@ -132,8 +132,8 @@ async function runAllTests() {
   }
 
   if (manifest) {
-    test("version is 0.4.0", () => {
-      assert.equal(manifest.version, "0.4.0");
+    test("version is 0.4.2", () => {
+      assert.equal(manifest.version, "0.4.2");
     });
 
     test("manifest_version is 3", () => {
