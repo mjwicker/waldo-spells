@@ -15,6 +15,7 @@
 
 import { analyzeEdge, warmUp } from "./edge_worker.js";
 import { analyzeSmart, checkSmartStatus } from "./smart_worker.js";
+import { mergeFixSuggestions } from "./merge_fixes.js";
 
 const ANALYZE_URL = "http://127.0.0.1:8765/analyze";
 const HEALTH_URL  = "http://127.0.0.1:8765/health";
@@ -95,47 +96,56 @@ browser.contextMenus.onClicked.addListener(async (info, tab) => {
     `edge=${!!(live?.has_edge || ctxData?.has_edge)} via=${live?.ok ? "live" : "storage"}`,
   );
 
-  // Always try Smart on full field text (grammar rewrites). Prefer Smart results
-  // when present; fall back to Fast spelling cache so pure misspellings still work.
-  let corrections = fastCorrections;
-  let explanation = fastCorrections.length
-    ? "Spelling suggestions (Fast)"
-    : "Smart grammar rewrite";
-  let offline = false;
-
+  // Always try Smart, then **merge** with Fast (never drop spelling because Smart returned spans).
+  let smartResult = null;
+  let smartAvailable = false;
+  let smartMessage = "";
   try {
-    const smartResult = await analyzeSmart(text, "context_menu");
-    if (smartResult?.available) {
-      if ((smartResult.corrections ?? []).length > 0) {
-        corrections = smartResult.corrections;
-        explanation = smartResult.message || "Smart tier rewrite";
-      } else if (!fastCorrections.length) {
-        explanation = "Smart ran but found no specific rewrite for this text";
-      }
-    } else {
-      offline = !fastCorrections.length;
-      explanation = smartResult?.message
-        || "Smart offline — open Waldo popup → Start backend (or ensure CT2 model path)";
-      if (fastCorrections.length) {
-        explanation = `Smart offline — showing Fast spelling only. (${smartResult?.message || ""})`;
-        offline = false;
-      }
-    }
+    smartResult = await analyzeSmart(text, "context_menu");
+    smartAvailable = !!smartResult?.available;
+    smartMessage = smartResult?.message || smartResult?.hint || "";
   } catch (err) {
     console.warn("[WaldoSpells][ctx-menu] smart error", err);
-    if (!fastCorrections.length) {
-      offline = true;
-      explanation = "Smart request failed — is wrapper.server on :8765 running?";
-    }
+    smartMessage = "Smart request failed — is wrapper.server on :8765 running?";
   }
+
+  const merge = mergeFixSuggestions({
+    text,
+    fast: fastCorrections,
+    smart: smartResult?.corrections ?? [],
+    smartAvailable,
+    smartMessage,
+    rewrittenText: smartResult?.rewritten_text || null,
+  });
+
+  let explanation = "Spelling + Smart";
+  if (merge.offlineNote) {
+    explanation = merge.offlineNote;
+  } else if (!merge.grammar.length && merge.spelling.length) {
+    explanation = "Spelling suggestions (Fast)";
+  } else if (merge.grammar.length && !merge.spelling.length) {
+    explanation = smartResult?.message || "Smart grammar rewrite";
+  }
+
+  const offline =
+    !!merge.offlineNote &&
+    !merge.spelling.length &&
+    !merge.grammar.length &&
+    !merge.fullSentence;
 
   browser.tabs.sendMessage(tab.id, {
     action: "suggest_fix",
     sentence: text.slice(0, 120),
+    text,
     explanation,
-    corrections,
-    suggestions: corrections[0]?.suggestions ?? [],
+    merge,
     offline,
+    // legacy fields for older content scripts
+    corrections: [
+      ...merge.spelling,
+      ...merge.grammar,
+    ],
+    suggestions: (merge.spelling[0] || merge.grammar[0])?.suggestions ?? [],
   }).catch((err) => {
     console.warn(`[WaldoSpells][ctx-menu] ✗ could not relay to tab:`, String(err));
   });

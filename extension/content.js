@@ -1,3 +1,5 @@
+import { mergeFixSuggestions } from "./merge_fixes.js";
+
 (() => {
   const DEBOUNCE_MS       = 600;
   const EDGE_DEBOUNCE_MS  = 600;
@@ -734,13 +736,48 @@
     if (!top && !others.length) m.setStatus("no suggestions");
   }
 
+  function applyMergedRow(targetEl, scopeText, c, sug) {
+    if (!targetEl || !sug) {
+      navigator.clipboard.writeText(sug || "").catch(() => {});
+      return;
+    }
+    const full = targetEl.value ?? targetEl.innerText ?? "";
+    const base = scopeText ? full.indexOf(scopeText) : 0;
+    if (
+      base >= 0 &&
+      typeof c.start === "number" &&
+      typeof c.end === "number" &&
+      c.end > c.start
+    ) {
+      applyReplacement(targetEl, base + c.start, base + c.end, sug);
+      analyze(targetEl);
+      analyzeEdge(targetEl);
+      return;
+    }
+    if (c.original) {
+      const i = full.indexOf(c.original);
+      if (i >= 0) {
+        applyReplacement(targetEl, i, i + c.original.length, sug);
+        analyze(targetEl);
+        analyzeEdge(targetEl);
+        return;
+      }
+    }
+    navigator.clipboard.writeText(sug).catch(() => {});
+  }
+
   // Edge / Smart: open rewrite menu for a sentence (or full field text).
-  // targetEl is the textarea/input for apply-in-place; may be null (copy only).
+  // Merges Fast spelling + Smart grammar (T-SPELLS-UI-MERGE-1).
   function showEdgeMenuForText(targetEl, sentence, clientX, clientY, reason) {
     const text = (sentence || "").trim();
     if (!text) return;
     const why = reason ?? "Grammar / tone issue";
     const label = text.length > 38 ? `"${text.slice(0, 36)}…"` : `"${text}"`;
+    const fast = targetEl ? (correctionsCache.get(targetEl) ?? []) : [];
+    // Prefer full field for Fast offsets; Smart on the clicked sentence
+    const fullField = targetEl
+      ? (targetEl.value ?? targetEl.innerText ?? text)
+      : text;
 
     const m = createWaldoMenu(clientX, clientY, `${label} — Waldo`, "#f59e0b");
     m.setStatus("Checking Smart tier…");
@@ -748,56 +785,90 @@
     browser.runtime.sendMessage({ action: "smart_analyze", text })
       .then((resp) => {
         m.clearBody();
-        if (!resp || !resp.available) {
-          const hint = resp?.message || resp?.hint || "start backend (popup → Start backend)";
-          m.setStatus(`Smart offline — ${hint}`);
+        const smartAvailable = !!(resp && resp.available);
+        const smart = resp?.corrections ?? [];
+        const merge = mergeFixSuggestions({
+          text: fullField,
+          fast,
+          smart,
+          smartAvailable,
+          smartMessage: resp?.message || resp?.hint || "",
+          rewrittenText: resp?.rewritten_text || null,
+        });
+
+        if (merge.offlineNote && !merge.spelling.length && !merge.grammar.length) {
+          m.setStatus(merge.offlineNote);
           return;
         }
-        const corrections = resp.corrections ?? [];
-        if (!corrections.length) {
-          m.setStatus(`${why} — no specific rewrite found (Smart ran, empty)`);
+        if (!merge.spelling.length && !merge.grammar.length && !merge.fullSentence) {
+          m.setStatus(
+            smartAvailable
+              ? `${why} — no specific rewrite found`
+              : (merge.offlineNote || "No suggestions"),
+          );
           return;
         }
-        m.addLabel(why);
-        for (const c of corrections.slice(0, 5)) {
-          for (const sug of (c.suggestions ?? []).slice(0, 2)) {
-            m.addPrimary(`${c.original} → ${sug}`, () => {
-              if (
-                targetEl &&
-                typeof c.start === "number" &&
-                typeof c.end === "number" &&
-                c.end > c.start
-              ) {
-                // Offsets are relative to the Smart request text (sentence).
-                // Map into full field when the sentence is a substring.
-                const full = targetEl.value ?? targetEl.innerText ?? "";
-                const base = full.indexOf(text);
-                if (base >= 0) {
-                  applyReplacement(targetEl, base + c.start, base + c.end, sug);
-                  analyze(targetEl);
-                  analyzeEdge(targetEl);
-                  return;
-                }
-              }
-              // Fallback: replace first occurrence of original in field
-              if (targetEl && c.original) {
-                const full = targetEl.value ?? targetEl.innerText ?? "";
-                const i = full.indexOf(c.original);
-                if (i >= 0) {
-                  applyReplacement(targetEl, i, i + c.original.length, sug);
-                  analyze(targetEl);
-                  analyzeEdge(targetEl);
-                  return;
-                }
-              }
-              navigator.clipboard.writeText(sug).catch(() => {});
-            });
+
+        if (merge.offlineNote) m.addLabel(merge.offlineNote);
+        if (merge.fullSentence) {
+          m.addPrimary(`Full: ${merge.fullSentence.slice(0, 48)}${merge.fullSentence.length > 48 ? "…" : ""}`, () => {
+            if (!targetEl) {
+              navigator.clipboard.writeText(merge.fullSentence).catch(() => {});
+              return;
+            }
+            const full = targetEl.value ?? targetEl.innerText ?? "";
+            const idx = full.indexOf(text);
+            if (idx >= 0 && text.length > 0) {
+              applyReplacement(targetEl, idx, idx + text.length, merge.fullSentence);
+            } else {
+              applyReplacement(targetEl, 0, full.length, merge.fullSentence);
+            }
+            analyze(targetEl);
+            analyzeEdge(targetEl);
+          });
+        }
+        if (merge.spelling.length) {
+          m.addLabel("Spelling");
+          for (const c of merge.spelling.slice(0, 5)) {
+            for (const sug of (c.suggestions ?? []).slice(0, 2)) {
+              m.addPrimary(`${c.original} → ${sug}`, () =>
+                applyMergedRow(targetEl, fullField, c, sug),
+              );
+            }
+          }
+        }
+        if (merge.grammar.length) {
+          m.addLabel(why || "Grammar / Smart");
+          for (const c of merge.grammar.slice(0, 5)) {
+            for (const sug of (c.suggestions ?? []).slice(0, 2)) {
+              m.addPrimary(`${c.original} → ${sug}`, () =>
+                applyMergedRow(targetEl, text, c, sug),
+              );
+            }
           }
         }
       })
       .catch((err) => {
         m.clearBody();
-        m.setStatus(`${why} — Smart unavailable (${String(err?.message || err)})`);
+        const fastOnly = mergeFixSuggestions({
+          text: fullField,
+          fast,
+          smart: [],
+          smartAvailable: false,
+          smartMessage: String(err?.message || err),
+        });
+        if (fastOnly.spelling.length) {
+          m.addLabel("Smart unavailable — spelling only");
+          for (const c of fastOnly.spelling.slice(0, 5)) {
+            for (const sug of (c.suggestions ?? []).slice(0, 2)) {
+              m.addPrimary(`${c.original} → ${sug}`, () =>
+                applyMergedRow(targetEl, fullField, c, sug),
+              );
+            }
+          }
+        } else {
+          m.setStatus(`${why} — Smart unavailable (${String(err?.message || err)})`);
+        }
       });
   }
 
@@ -898,7 +969,37 @@
     if (existing) existing.remove();
   }
 
-  function showSuggestionPanel(sentence, explanation, suggestions, anchorEl) {
+  /**
+   * Unified Fix panel — supports legacy flat suggestions OR mergeResult sections.
+   * @param {object} opts
+   * @param {string} opts.sentence - flagged text preview
+   * @param {string} [opts.explanation]
+   * @param {string[]} [opts.suggestions] - legacy flat list
+   * @param {object} [opts.mergeResult] - from mergeFixSuggestions
+   * @param {Element} [opts.anchorEl]
+   * @param {Element} [opts.targetEl]
+   * @param {string} [opts.scopeText] - text Smart spans are relative to
+   */
+  function showSuggestionPanel(opts) {
+    // Back-compat: showSuggestionPanel(sentence, explanation, suggestions, anchorEl)
+    if (typeof opts === "string") {
+      opts = {
+        sentence: arguments[0],
+        explanation: arguments[1],
+        suggestions: arguments[2],
+        anchorEl: arguments[3],
+      };
+    }
+    const {
+      sentence = "",
+      explanation = "",
+      suggestions = null,
+      mergeResult = null,
+      anchorEl = null,
+      targetEl = null,
+      scopeText = null,
+    } = opts || {};
+
     removeSuggestionPanel();
 
     const panel = document.createElement("div");
@@ -922,7 +1023,7 @@
     header.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:6px";
     const title = document.createElement("span");
     title.style.cssText = "color:#f59e0b;font-weight:700;font-size:12px;letter-spacing:.04em";
-    title.textContent = "WALDO FIX SUGGESTION";
+    title.textContent = "WALDO FIX";
     const closeBtn = document.createElement("button");
     closeBtn.textContent = "✕";
     closeBtn.style.cssText = [
@@ -952,28 +1053,102 @@
     origLabel.textContent = "Flagged: ";
     const origText = document.createElement("span");
     origText.style.cssText = "color:#f9a8d4;font-weight:600";
-    origText.textContent = sentence.length > 80 ? sentence.slice(0, 77) + "…" : sentence;
+    const sent = sentence || "";
+    origText.textContent = sent.length > 80 ? sent.slice(0, 77) + "…" : sent;
     origDiv.append(origLabel, origText);
     panel.appendChild(origDiv);
 
-    if (suggestions && suggestions.length) {
+    const rowStyle = [
+      "background:#0f172a",
+      "border:1px solid #334155",
+      "border-radius:4px",
+      "padding:4px 8px",
+      "margin-bottom:4px",
+      "color:#a5f3fc",
+      "font-size:12px",
+      "cursor:pointer",
+    ].join(";");
+
+    function addSection(label, rows, onPick) {
+      if (!rows?.length) return;
+      const sugLabel = document.createElement("div");
+      sugLabel.style.cssText = "color:#9ca3af;font-size:11px;margin:6px 0 3px";
+      sugLabel.textContent = label;
+      panel.appendChild(sugLabel);
+      for (const row of rows) {
+        const sugDiv = document.createElement("div");
+        sugDiv.style.cssText = rowStyle;
+        sugDiv.textContent = row.label;
+        sugDiv.title = "Click to apply";
+        sugDiv.addEventListener("click", () => {
+          onPick(row);
+          removeSuggestionPanel();
+        });
+        panel.appendChild(sugDiv);
+      }
+    }
+
+    if (mergeResult) {
+      if (mergeResult.offlineNote) {
+        const n = document.createElement("div");
+        n.style.cssText = "color:#fbbf24;font-size:11px;margin-bottom:6px";
+        n.textContent = mergeResult.offlineNote;
+        panel.appendChild(n);
+      }
+      if (mergeResult.fullSentence) {
+        addSection("Full rewrite", [{ label: mergeResult.fullSentence, kind: "full" }], (row) => {
+          if (!targetEl) {
+            navigator.clipboard.writeText(row.label).catch(() => {});
+            return;
+          }
+          const full = targetEl.value ?? targetEl.innerText ?? "";
+          const scope = scopeText || sentence || full;
+          const idx = full.indexOf(scope);
+          if (idx >= 0 && scope.length) {
+            applyReplacement(targetEl, idx, idx + scope.length, row.label);
+          } else {
+            applyReplacement(targetEl, 0, full.length, row.label);
+          }
+          analyze(targetEl);
+          analyzeEdge(targetEl);
+        });
+      }
+      const spellRows = [];
+      for (const c of mergeResult.spelling || []) {
+        for (const sug of (c.suggestions || []).slice(0, 2)) {
+          spellRows.push({ label: `${c.original} → ${sug}`, c, sug, kind: "spell" });
+        }
+      }
+      addSection("Spelling", spellRows, (row) =>
+        applyMergedRow(targetEl, scopeText || sentence || "", row.c, row.sug),
+      );
+      const gramRows = [];
+      for (const c of mergeResult.grammar || []) {
+        for (const sug of (c.suggestions || []).slice(0, 2)) {
+          gramRows.push({ label: `${c.original} → ${sug}`, c, sug, kind: "gram" });
+        }
+      }
+      addSection("Grammar / Smart", gramRows, (row) =>
+        applyMergedRow(targetEl, scopeText || sentence || "", row.c, row.sug),
+      );
+      if (
+        !mergeResult.fullSentence &&
+        !spellRows.length &&
+        !gramRows.length
+      ) {
+        const noSug = document.createElement("div");
+        noSug.style.cssText = "color:#6b7280;font-size:12px;font-style:italic";
+        noSug.textContent = "No specific rewrite available — see explanation above.";
+        panel.appendChild(noSug);
+      }
+    } else if (suggestions && suggestions.length) {
       const sugLabel = document.createElement("div");
       sugLabel.style.cssText = "color:#9ca3af;font-size:11px;margin-bottom:3px";
       sugLabel.textContent = suggestions.length === 1 ? "Suggestion:" : "Suggestions:";
       panel.appendChild(sugLabel);
-
-      for (const sug of suggestions.slice(0, 2)) {
+      for (const sug of suggestions.slice(0, 6)) {
         const sugDiv = document.createElement("div");
-        sugDiv.style.cssText = [
-          "background:#0f172a",
-          "border:1px solid #334155",
-          "border-radius:4px",
-          "padding:4px 8px",
-          "margin-bottom:4px",
-          "color:#a5f3fc",
-          "font-size:12px",
-          "cursor:pointer",
-        ].join(";");
+        sugDiv.style.cssText = rowStyle;
         sugDiv.textContent = sug;
         sugDiv.title = "Click to copy";
         sugDiv.addEventListener("click", () => {
@@ -996,7 +1171,7 @@
     const vw = document.documentElement.clientWidth;
     const vh = document.documentElement.clientHeight;
     const panelW = 380;
-    const panelH = 200;
+    const panelH = 240;
     let top  = rect.bottom + 6;
     let left = rect.left;
     if (left + panelW > vw) left = vw - panelW - 8;
@@ -1115,28 +1290,53 @@
       return;
     }
     if (msg.action === "suggest_fix") {
-      const { explanation, corrections, sentence, offline } = msg;
+      const {
+        explanation,
+        corrections,
+        sentence,
+        offline,
+        merge,
+        text: fullText,
+      } = msg;
       const anchorEl = _lastWaldoEl || document.activeElement;
+      const targetEl = _lastWaldoEl || null;
       const flagged = sentence || explanation || "Suggestions";
-      // Build a flat suggestion list: "recieved → received"
+
+      if (merge) {
+        showSuggestionPanel({
+          sentence: flagged,
+          explanation: explanation || "",
+          mergeResult: merge,
+          anchorEl,
+          targetEl,
+          scopeText: fullText || sentence || "",
+        });
+        return;
+      }
+
+      // Legacy flat list
       const allSuggestions = (corrections ?? []).flatMap(c =>
         (c.suggestions ?? []).slice(0, 2).map(s => `${c.original} → ${s}`)
       );
       if (offline && !allSuggestions.length) {
-        showSuggestionPanel(
-          flagged,
-          explanation || "Smart tier offline — open popup → Start backend",
-          [],
+        showSuggestionPanel({
+          sentence: flagged,
+          explanation: explanation || "Smart tier offline — open popup → Start backend",
+          suggestions: [],
           anchorEl,
-        );
+          targetEl,
+        });
         return;
       }
-      showSuggestionPanel(
-        flagged,
-        explanation || (allSuggestions.length ? "Smart / spelling suggestions" : "No rewrite found"),
-        allSuggestions,
+      showSuggestionPanel({
+        sentence: flagged,
+        explanation:
+          explanation ||
+          (allSuggestions.length ? "Smart / spelling suggestions" : "No rewrite found"),
+        suggestions: allSuggestions,
         anchorEl,
-      );
+        targetEl,
+      });
       return;
     }
     if (msg.action !== "smart_demand") return;
