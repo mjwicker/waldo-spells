@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec "/home/michaelwicker/Documents/Waldo/WaldoSpells/venv/bin/python" "/home/michaelwicker/Documents/Waldo/WaldoSpells/native_host/waldo_spells_host.py" "$@"

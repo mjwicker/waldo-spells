@@ -8,13 +8,16 @@
   const edgeOverlayMap  = new WeakMap(); // per-sentence yellow underlines (Edge/grammar tier)
   const smartOverlayMap = new WeakMap(); // Smart tier correction badge
   const toneBadgeMap    = new WeakMap(); // tone indicator (bottom-right of element)
-  const correctionsCache = new WeakMap(); // el → [{start,end,original,suggestions}] for context menu + click-replace
+  const correctionsCache = new WeakMap(); // el → Fast-tier [{start,end,original,suggestions}]
+  const edgeSentencesCache = new WeakMap(); // el → Edge flagged sentences [{sentence,score}]
 
   let debounceTimer      = null;
   let edgeDebounceTimer  = null;
   let smartDebounceTimer = null;
 
   let _smartAvailable = null; // null=unknown; true/false=known
+  /** Last focused Waldo-managed field (for badge / context-menu Smart rewrites). */
+  let _lastWaldoEl = null;
 
   // ── Injected stylesheet ───────────────────────────────────────────────────
 
@@ -295,6 +298,7 @@
       span.className = "waldo-edge-flag";
       const pct = Math.round(score * 100);
       span.setAttribute("data-waldo-reason", `Grammar issue (${pct}% confidence)`);
+      span.setAttribute("title", "Click for Smart rewrite suggestions");
       span.textContent = sentence;
       fragment.appendChild(span);
 
@@ -344,8 +348,10 @@
     ].join(";");
 
     overlay.appendChild(buildEdgeOverlayText(text, flaggedSentences));
+    overlay._waldoSourceEl = el;
     document.body.appendChild(overlay);
     edgeOverlayMap.set(el, overlay);
+    edgeSentencesCache.set(el, flaggedSentences);
   }
 
   // ── Tone badge (bottom-right corner of textarea) ──────────────────────────
@@ -376,8 +382,19 @@
     const badge = document.createElement("div");
     badge.setAttribute("data-waldo-tone", "1");
     badge.className = "waldo-tone-badge";
-    badge.title = `Edge tier: ${count} sentence(s) flagged, avg ${pct}% grammar issue confidence`;
+    badge.title = `Click for Smart rewrites — Edge: ${count} sentence(s), avg ${pct}% grammar-issue confidence`;
     badge.textContent = `${emoji} ${count} grammar issue${count !== 1 ? "s" : ""}`;
+    badge.style.cursor = "pointer";
+    badge.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      _lastWaldoEl = el;
+      const rect = el.getBoundingClientRect();
+      // Prefer first flagged sentence; fall back to full field text
+      const flagged = edgeSentencesCache.get(el) ?? [];
+      const sentence = flagged[0]?.sentence || (el.value ?? el.innerText ?? "");
+      showEdgeMenuForText(el, sentence, rect.left + 20, rect.bottom - 10);
+    });
     document.body.appendChild(badge);
     toneBadgeMap.set(el, badge);
 
@@ -640,40 +657,80 @@
     if (!top && !others.length) m.setStatus("no suggestions");
   }
 
-  // Edge tier: left-click on a yellow-underlined sentence → Smart tier rewrite
-  function showEdgeMenu(span, clientX, clientY) {
-    const sentence = span.textContent;
-    const reason   = span.getAttribute("data-waldo-reason") ?? "Grammar / tone issue";
-    const label    = sentence.length > 38 ? `"${sentence.slice(0, 36)}…"` : `"${sentence}"`;
+  // Edge / Smart: open rewrite menu for a sentence (or full field text).
+  // targetEl is the textarea/input for apply-in-place; may be null (copy only).
+  function showEdgeMenuForText(targetEl, sentence, clientX, clientY, reason) {
+    const text = (sentence || "").trim();
+    if (!text) return;
+    const why = reason ?? "Grammar / tone issue";
+    const label = text.length > 38 ? `"${text.slice(0, 36)}…"` : `"${text}"`;
 
     const m = createWaldoMenu(clientX, clientY, `${label} — Waldo`, "#f59e0b");
     m.setStatus("Checking Smart tier…");
 
-    browser.runtime.sendMessage({ action: "smart_analyze", text: sentence })
+    browser.runtime.sendMessage({ action: "smart_analyze", text })
       .then((resp) => {
         m.clearBody();
         if (!resp || !resp.available) {
-          m.setStatus("Smart tier offline — start Waldo server for rewrites");
+          const hint = resp?.message || resp?.hint || "start backend (popup → Start backend)";
+          m.setStatus(`Smart offline — ${hint}`);
           return;
         }
         const corrections = resp.corrections ?? [];
         if (!corrections.length) {
-          m.setStatus(`${reason} — no specific rewrite found`);
+          m.setStatus(`${why} — no specific rewrite found (Smart ran, empty)`);
           return;
         }
-        m.addLabel(reason);
-        for (const c of corrections.slice(0, 3)) {
+        m.addLabel(why);
+        for (const c of corrections.slice(0, 5)) {
           for (const sug of (c.suggestions ?? []).slice(0, 2)) {
             m.addPrimary(`${c.original} → ${sug}`, () => {
+              if (
+                targetEl &&
+                typeof c.start === "number" &&
+                typeof c.end === "number" &&
+                c.end > c.start
+              ) {
+                // Offsets are relative to the Smart request text (sentence).
+                // Map into full field when the sentence is a substring.
+                const full = targetEl.value ?? targetEl.innerText ?? "";
+                const base = full.indexOf(text);
+                if (base >= 0) {
+                  applyReplacement(targetEl, base + c.start, base + c.end, sug);
+                  analyze(targetEl);
+                  analyzeEdge(targetEl);
+                  return;
+                }
+              }
+              // Fallback: replace first occurrence of original in field
+              if (targetEl && c.original) {
+                const full = targetEl.value ?? targetEl.innerText ?? "";
+                const i = full.indexOf(c.original);
+                if (i >= 0) {
+                  applyReplacement(targetEl, i, i + c.original.length, sug);
+                  analyze(targetEl);
+                  analyzeEdge(targetEl);
+                  return;
+                }
+              }
               navigator.clipboard.writeText(sug).catch(() => {});
             });
           }
         }
       })
-      .catch(() => {
+      .catch((err) => {
         m.clearBody();
-        m.setStatus(`${reason} — Smart tier unavailable`);
+        m.setStatus(`${why} — Smart unavailable (${String(err?.message || err)})`);
       });
+  }
+
+  // Edge tier: left-click on a yellow-underlined sentence → Smart tier rewrite
+  function showEdgeMenu(span, clientX, clientY) {
+    const sentence = span.textContent;
+    const reason   = span.getAttribute("data-waldo-reason") ?? "Grammar / tone issue";
+    const overlay  = span.closest("[data-waldo-edge-overlay]");
+    const targetEl = overlay?._waldoSourceEl || _lastWaldoEl;
+    showEdgeMenuForText(targetEl, sentence, clientX, clientY, reason);
   }
 
   // ── Analysis ──────────────────────────────────────────────────────────────
@@ -894,20 +951,27 @@
     showEdgeMenu(span, e.clientX, e.clientY);
   }, true);
 
-  // Right-click: store active element's corrections in extension storage so the
-  // context menu handler in background.js can use them without needing to hit a span.
+  // Right-click: store field text + Fast corrections so background "Fix with Waldo…"
+  // can run Smart even when there are only Edge grammar flags (no spelling hits).
   document.addEventListener("mousedown", (e) => {
     if (e.button !== 2) return; // right-click only
     const el = e.target.closest("textarea, input, [contenteditable]");
     if (el && !shouldSkip(el)) {
+      _lastWaldoEl = el;
       const corrections = correctionsCache.get(el) ?? [];
+      const edge = edgeSentencesCache.get(el) ?? [];
       const text = el.value ?? el.innerText ?? "";
       browser.storage.local.set({
         waldo_ctx_data: JSON.stringify({
-          text: text.slice(0, 200), // enough context for Smart tier
+          text: text.slice(0, 500),
+          has_edge: edge.length > 0,
+          edge_count: edge.length,
+          // Fast spelling cache (may be empty for pure grammar issues)
           corrections: corrections.map(c => ({
             original: c.original,
             suggestions: (c.suggestions ?? []).slice(0, 5),
+            start: c.start,
+            end: c.end,
           })),
         }),
       });
@@ -945,10 +1009,11 @@
     analyzeEdge(e.target);
   }
 
-  function onFocus(_e) {
+  function onFocus(e) {
     // Intentionally do NOT clear overlays on focus — they remain valid until
     // the user starts typing (onInput clears them).  Clearing here caused
     // underlines to disappear when switching windows or taking screenshots.
+    if (e?.target && !shouldSkip(e.target)) _lastWaldoEl = e.target;
   }
 
   // ── On-demand Smart trigger ───────────────────────────────────────────────
@@ -960,13 +1025,28 @@
       return;
     }
     if (msg.action === "suggest_fix") {
-      const { explanation, corrections } = msg;
-      const anchorEl = document.activeElement;
-      // Build a flat suggestion list from all corrections: "recieved → received, relieved"
+      const { explanation, corrections, sentence, offline } = msg;
+      const anchorEl = _lastWaldoEl || document.activeElement;
+      const flagged = sentence || explanation || "Suggestions";
+      // Build a flat suggestion list: "recieved → received"
       const allSuggestions = (corrections ?? []).flatMap(c =>
         (c.suggestions ?? []).slice(0, 2).map(s => `${c.original} → ${s}`)
       );
-      showSuggestionPanel(explanation || "Spelling suggestions:", explanation, allSuggestions, anchorEl);
+      if (offline && !allSuggestions.length) {
+        showSuggestionPanel(
+          flagged,
+          explanation || "Smart tier offline — open popup → Start backend",
+          [],
+          anchorEl,
+        );
+        return;
+      }
+      showSuggestionPanel(
+        flagged,
+        explanation || (allSuggestions.length ? "Smart / spelling suggestions" : "No rewrite found"),
+        allSuggestions,
+        anchorEl,
+      );
       return;
     }
     if (msg.action !== "smart_demand") return;

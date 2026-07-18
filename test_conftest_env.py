@@ -92,6 +92,8 @@ class TestEnvVarPresenceAfterCollection:
         )
 
     def test_llama_model_path_present(self):
+        # New research candidates (Phi-3 ONNX, Moonshine etc.) should be in models/ for Edge/Spells benchmarking.
+        # See scripts/download_research_candidates.py and models/phi-3-mini-onnx-int4/
         assert "LLAMA_MODEL_PATH" in os.environ, (
             "LLAMA_MODEL_PATH missing — check WaldoSpells/.env or shell export"
         )

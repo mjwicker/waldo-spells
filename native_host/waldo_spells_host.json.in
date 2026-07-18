@@ -1,0 +1,7 @@
+{
+  "name": "waldo_spells_host",
+  "description": "Waldo Spells local backend lifecycle (ensure wrapper.server on :8765)",
+  "path": "@HOST_PATH@",
+  "type": "stdio",
+  "allowed_extensions": ["waldo-spells@waldo.local"]
+}

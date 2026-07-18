@@ -3,7 +3,7 @@
 Context-aware spelling and word-choice checker. Runs locally — no text leaves your machine.
 Firefox extension + 3-tier local backend.
 
-> **Status: v0.4.0 alpha** — Fast tier (spell-check) and Edge tier (ONNX classification) end-to-end and working.
+> **Status: v0.4.1 alpha** — Fast tier (spell-check), Edge tier (ONNX classification), and Smart tier (CT2 GEC) end-to-end and working.
 > Smart tier (Qwen2.5-3B) is wired but requires model downloads (see below).
 
 ---
@@ -34,18 +34,35 @@ sudo apt install hunspell hunspell-en-us
 pip install pyenchant
 ```
 
-**Start the server:**
+**One-time: install the Firefox native-messaging host** (recommended — starts the backend
+on demand when the extension needs it):
+
+```bash
+./scripts/install_native_host.sh
+```
+
+This writes `~/.mozilla/native-messaging-hosts/waldo_spells_host.json` (macOS: under
+`~/Library/Application Support/Mozilla/NativeMessagingHosts/`) and points it at
+`native_host/waldo_spells_host`. Reload the extension after installing.
+
+**Start the server manually** (still works without the native host):
 
 ```bash
 python3 -m wrapper.server
 # Listening on http://127.0.0.1:8765
 ```
 
+> With the native host installed, the extension calls `ensure_up` on startup and when
+> Fast tier hits `server_unreachable`, and the popup has a **Start backend** button.
+> Without the host, install it once or start the server manually — otherwise Fast/Smart
+> tiers stay offline (Edge ONNX can still run in-browser).
+
 **Load the extension in Firefox:**
 
 1. Open `about:debugging`
 2. Click **This Firefox** → **Load Temporary Add-on**
 3. Select `extension/manifest.json`
+4. If you installed the native host, confirm popup → Server shows **connected** (or click **Start backend**)
 
 **Test it:**
 
@@ -85,7 +102,7 @@ research/     Model research notes and T5/GGUF investigation reports
 
 ## Test Results
 
-Test suite: **293 passing** (Cycle 24: 293/312, 19 skipped, 0 failed)
+Test suite: **340 passing** (Cycle 24: 340/347, 7 skipped, 0 failed)
 
 Run with:
 ```bash

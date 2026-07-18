@@ -1,0 +1,277 @@
+item_id,tier,input_type,task,source,latency_ms,n_corrections,n_expected,tp,fp,fn,string_match_rate,detected_input_type,expected_label,predicted_label,error_type,error,available
+email_001,fast,email,span_correction,builtin,18.70,2,2,1,1,1,0.000,,,,,,True
+email_001,harper,email,span_correction,builtin,569.99,2,2,1,1,1,0.000,,,,,,True
+email_001,edge,email,span_correction,builtin,0.00,0,2,0,0,2,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+email_002,fast,email,span_correction,builtin,1.98,0,0,0,0,0,0.000,,,,,,True
+email_002,harper,email,span_correction,builtin,551.11,0,0,0,0,0,0.000,,,,,,True
+email_002,edge,email,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+email_003,fast,email,span_correction,builtin,1.96,0,0,0,0,0,0.000,,,,,,True
+email_003,harper,email,span_correction,builtin,548.76,0,0,0,0,0,0.000,,,,,,True
+email_003,edge,email,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+email_004,fast,email,span_correction,builtin,0.00,0,3,0,0,3,0.000,,,,,tier_not_applicable: fast,False
+email_004,harper,email,span_correction,builtin,564.44,3,3,2,1,1,0.000,,,,,,True
+email_004,edge,email,span_correction,builtin,0.00,0,3,0,0,3,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+email_005,fast,email,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+email_005,harper,email,span_correction,builtin,545.17,0,1,0,0,1,0.000,,,,,,True
+email_005,edge,email,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+email_006,fast,email,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+email_006,harper,email,span_correction,builtin,563.64,1,1,1,0,0,0.000,,,,,,True
+email_006,edge,email,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+email_007,fast,email,span_correction,builtin,1.88,0,0,0,0,0,0.000,,,,,,True
+email_007,harper,email,span_correction,builtin,544.89,0,0,0,0,0,0.000,,,,,,True
+email_007,edge,email,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+email_008,fast,email,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+email_008,harper,email,span_correction,builtin,547.67,1,1,1,0,0,0.000,,,,,,True
+email_008,edge,email,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+github_001,fast,github,span_correction,builtin,2.37,1,1,1,0,0,0.000,,,,,,True
+github_001,harper,github,span_correction,builtin,570.19,2,1,1,1,0,0.000,,,,,,True
+github_001,edge,github,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+github_002,fast,github,span_correction,builtin,2.45,1,0,0,1,0,0.000,,,,,,True
+github_002,harper,github,span_correction,builtin,553.18,0,0,0,0,0,0.000,,,,,,True
+github_002,edge,github,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+github_003,fast,github,span_correction,builtin,1.83,0,0,0,0,0,0.000,,,,,,True
+github_003,harper,github,span_correction,builtin,549.45,0,0,0,0,0,0.000,,,,,,True
+github_003,edge,github,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+github_004,fast,github,span_correction,builtin,2.40,1,1,1,0,0,0.000,,,,,,True
+github_004,harper,github,span_correction,builtin,568.29,1,1,1,0,0,0.000,,,,,,True
+github_004,edge,github,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+github_005,fast,github,span_correction,builtin,2.61,1,1,1,0,0,0.000,,,,,,True
+github_005,harper,github,span_correction,builtin,572.33,1,1,1,0,0,0.000,,,,,,True
+github_005,edge,github,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+github_006,fast,github,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+github_006,harper,github,span_correction,builtin,546.04,1,1,1,0,0,0.000,,,,,,True
+github_006,edge,github,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+github_007,fast,github,span_correction,builtin,2.55,1,1,0,1,1,0.000,,,,,,True
+github_007,harper,github,span_correction,builtin,567.39,1,1,0,1,1,0.000,,,,,,True
+github_007,edge,github,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+github_008,fast,github,span_correction,builtin,1.82,0,0,0,0,0,0.000,,,,,,True
+github_008,harper,github,span_correction,builtin,545.34,0,0,0,0,0,0.000,,,,,,True
+github_008,edge,github,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+slack_001,fast,slack,span_correction,builtin,3.39,2,1,2,0,0,0.000,,,,,,True
+slack_001,harper,slack,span_correction,builtin,573.04,2,1,1,1,0,0.000,,,,,,True
+slack_001,edge,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+slack_002,fast,slack,span_correction,builtin,1.73,0,0,0,0,0,0.000,,,,,,True
+slack_002,harper,slack,span_correction,builtin,549.04,0,0,0,0,0,0.000,,,,,,True
+slack_002,edge,slack,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+slack_003,fast,slack,span_correction,builtin,2.45,1,1,1,0,0,0.000,,,,,,True
+slack_003,harper,slack,span_correction,builtin,576.70,1,1,1,0,0,0.000,,,,,,True
+slack_003,edge,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+slack_004,fast,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+slack_004,harper,slack,span_correction,builtin,549.69,1,1,0,1,1,0.000,,,,,,True
+slack_004,edge,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+slack_005,fast,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+slack_005,harper,slack,span_correction,builtin,551.29,0,1,0,0,1,0.000,,,,,,True
+slack_005,edge,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+slack_006,fast,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+slack_006,harper,slack,span_correction,builtin,548.51,0,1,0,0,1,0.000,,,,,,True
+slack_006,edge,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+slack_007,fast,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+slack_007,harper,slack,span_correction,builtin,552.12,0,1,0,0,1,0.000,,,,,,True
+slack_007,edge,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+slack_008,fast,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+slack_008,harper,slack,span_correction,builtin,547.72,1,1,0,1,1,0.000,,,,,,True
+slack_008,edge,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+ai_chat_001,fast,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+ai_chat_001,harper,ai_chat,span_correction,builtin,548.53,1,1,0,1,1,0.000,,,,,,True
+ai_chat_001,edge,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+ai_chat_002,fast,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+ai_chat_002,harper,ai_chat,span_correction,builtin,548.52,1,1,1,0,0,0.000,,,,,,True
+ai_chat_002,edge,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+ai_chat_003,fast,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+ai_chat_003,harper,ai_chat,span_correction,builtin,554.94,0,1,0,0,1,0.000,,,,,,True
+ai_chat_003,edge,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+ai_chat_004,fast,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+ai_chat_004,harper,ai_chat,span_correction,builtin,550.06,0,1,0,0,1,0.000,,,,,,True
+ai_chat_004,edge,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+ai_chat_005,fast,ai_chat,span_correction,builtin,1.85,0,0,0,0,0,0.000,,,,,,True
+ai_chat_005,harper,ai_chat,span_correction,builtin,546.83,0,0,0,0,0,0.000,,,,,,True
+ai_chat_005,edge,ai_chat,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+ai_chat_006,fast,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+ai_chat_006,harper,ai_chat,span_correction,builtin,550.84,1,1,0,1,1,0.000,,,,,,True
+ai_chat_006,edge,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+ai_chat_007,fast,ai_chat,span_correction,builtin,1.89,0,0,0,0,0,0.000,,,,,,True
+ai_chat_007,harper,ai_chat,span_correction,builtin,548.46,0,0,0,0,0,0.000,,,,,,True
+ai_chat_007,edge,ai_chat,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+ai_chat_008,fast,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+ai_chat_008,harper,ai_chat,span_correction,builtin,552.63,0,1,0,0,1,0.000,,,,,,True
+ai_chat_008,edge,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+kaggle_00000,fast,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_not_applicable: fast,False
+kaggle_00000,harper,general,span_correction,kaggle_gec,550.73,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00000,edge,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+kaggle_00001,fast,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_not_applicable: fast,False
+kaggle_00001,harper,general,span_correction,kaggle_gec,547.89,1,2,1,0,1,0.000,,,,Verb Tense,,True
+kaggle_00001,edge,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+kaggle_00002,fast,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_not_applicable: fast,False
+kaggle_00002,harper,general,span_correction,kaggle_gec,549.35,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00002,edge,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+kaggle_00003,fast,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Preposition,tier_not_applicable: fast,False
+kaggle_00003,harper,general,span_correction,kaggle_gec,553.65,0,1,0,0,1,0.000,,,,Preposition,,True
+kaggle_00003,edge,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Preposition,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+kaggle_00004,fast,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_not_applicable: fast,False
+kaggle_00004,harper,general,span_correction,kaggle_gec,550.03,1,2,1,0,1,0.000,,,,Verb Tense,,True
+kaggle_00004,edge,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+kaggle_00005,fast,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_not_applicable: fast,False
+kaggle_00005,harper,general,span_correction,kaggle_gec,549.72,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00005,edge,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+kaggle_00006,fast,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_not_applicable: fast,False
+kaggle_00006,harper,general,span_correction,kaggle_gec,552.59,1,2,1,0,1,0.000,,,,Verb Tense,,True
+kaggle_00006,edge,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+kaggle_00007,fast,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Preposition,tier_not_applicable: fast,False
+kaggle_00007,harper,general,span_correction,kaggle_gec,552.11,0,1,0,0,1,0.000,,,,Preposition,,True
+kaggle_00007,edge,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Preposition,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+kaggle_00008,fast,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Noun Form,tier_not_applicable: fast,False
+kaggle_00008,harper,general,span_correction,kaggle_gec,545.04,0,1,0,0,1,0.000,,,,Noun Form,,True
+kaggle_00008,edge,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Noun Form,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+kaggle_00009,fast,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Preposition,tier_not_applicable: fast,False
+kaggle_00009,harper,general,span_correction,kaggle_gec,544.51,0,1,0,0,1,0.000,,,,Preposition,,True
+kaggle_00009,edge,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Preposition,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+kaggle_00010,fast,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_not_applicable: fast,False
+kaggle_00010,harper,general,span_correction,kaggle_gec,552.79,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00010,edge,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+kaggle_00011,fast,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_not_applicable: fast,False
+kaggle_00011,harper,general,span_correction,kaggle_gec,548.39,1,1,1,0,0,1.000,,,,Article,,True
+kaggle_00011,edge,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+kaggle_00012,fast,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_not_applicable: fast,False
+kaggle_00012,harper,general,span_correction,kaggle_gec,549.24,1,2,1,0,1,0.000,,,,Verb Tense,,True
+kaggle_00012,edge,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+kaggle_00013,fast,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_not_applicable: fast,False
+kaggle_00013,harper,general,span_correction,kaggle_gec,552.31,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00013,edge,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+kaggle_00014,fast,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_not_applicable: fast,False
+kaggle_00014,harper,general,span_correction,kaggle_gec,551.08,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00014,edge,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+kaggle_00015,fast,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Preposition,tier_not_applicable: fast,False
+kaggle_00015,harper,general,span_correction,kaggle_gec,550.26,0,1,0,0,1,0.000,,,,Preposition,,True
+kaggle_00015,edge,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Preposition,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+kaggle_00016,fast,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_not_applicable: fast,False
+kaggle_00016,harper,general,span_correction,kaggle_gec,546.78,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00016,edge,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+kaggle_00017,fast,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_not_applicable: fast,False
+kaggle_00017,harper,general,span_correction,kaggle_gec,548.32,1,1,1,0,0,1.000,,,,Article,,True
+kaggle_00017,edge,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+kaggle_00018,fast,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_not_applicable: fast,False
+kaggle_00018,harper,general,span_correction,kaggle_gec,544.84,1,2,1,0,1,0.000,,,,Verb Tense,,True
+kaggle_00018,edge,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+kaggle_00019,fast,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_not_applicable: fast,False
+kaggle_00019,harper,general,span_correction,kaggle_gec,548.40,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00019,edge,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+uci_00000,fast,general,tone,uci_sentiment,1.89,0,0,0,0,0,0.000,,negative,,,,True
+uci_00000,harper,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_not_applicable: harper (not a tone/sentiment model),False
+uci_00000,edge,general,tone,uci_sentiment,305.08,0,0,0,0,0,0.000,,negative,negative,,,True
+uci_00001,fast,general,tone,uci_sentiment,1.72,0,0,0,0,0,0.000,,negative,,,,True
+uci_00001,harper,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_not_applicable: harper (not a tone/sentiment model),False
+uci_00001,edge,general,tone,uci_sentiment,4.26,0,0,0,0,0,0.000,,negative,negative,,,True
+uci_00002,fast,general,tone,uci_sentiment,1.80,0,0,0,0,0,0.000,,positive,,,,True
+uci_00002,harper,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_not_applicable: harper (not a tone/sentiment model),False
+uci_00002,edge,general,tone,uci_sentiment,3.46,0,0,0,0,0,0.000,,positive,positive,,,True
+uci_00003,fast,general,tone,uci_sentiment,1.80,0,0,0,0,0,0.000,,positive,,,,True
+uci_00003,harper,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_not_applicable: harper (not a tone/sentiment model),False
+uci_00003,edge,general,tone,uci_sentiment,7.68,0,0,0,0,0,0.000,,positive,positive,,,True
+uci_00004,fast,general,tone,uci_sentiment,1.74,0,0,0,0,0,0.000,,positive,,,,True
+uci_00004,harper,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_not_applicable: harper (not a tone/sentiment model),False
+uci_00004,edge,general,tone,uci_sentiment,3.65,0,0,0,0,0,0.000,,positive,positive,,,True
+uci_00005,fast,general,tone,uci_sentiment,1.79,0,0,0,0,0,0.000,,negative,,,,True
+uci_00005,harper,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_not_applicable: harper (not a tone/sentiment model),False
+uci_00005,edge,general,tone,uci_sentiment,5.15,0,0,0,0,0,0.000,,negative,negative,,,True
+uci_00006,fast,general,tone,uci_sentiment,1.76,0,0,0,0,0,0.000,,positive,,,,True
+uci_00006,harper,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_not_applicable: harper (not a tone/sentiment model),False
+uci_00006,edge,general,tone,uci_sentiment,4.12,0,0,0,0,0,0.000,,positive,positive,,,True
+uci_00007,fast,general,tone,uci_sentiment,2.35,1,0,0,1,0,0.000,,positive,,,,True
+uci_00007,harper,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_not_applicable: harper (not a tone/sentiment model),False
+uci_00007,edge,general,tone,uci_sentiment,6.41,0,0,0,0,0,0.000,,positive,positive,,,True
+uci_00008,fast,general,tone,uci_sentiment,1.91,0,0,0,0,0,0.000,,negative,,,,True
+uci_00008,harper,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_not_applicable: harper (not a tone/sentiment model),False
+uci_00008,edge,general,tone,uci_sentiment,9.76,0,0,0,0,0,0.000,,negative,negative,,,True
+uci_00009,fast,general,tone,uci_sentiment,1.97,0,0,0,0,0,0.000,,negative,,,,True
+uci_00009,harper,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_not_applicable: harper (not a tone/sentiment model),False
+uci_00009,edge,general,tone,uci_sentiment,10.39,0,0,0,0,0,0.000,,negative,negative,,,True
+uci_00010,fast,general,tone,uci_sentiment,1.86,0,0,0,0,0,0.000,,positive,,,,True
+uci_00010,harper,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_not_applicable: harper (not a tone/sentiment model),False
+uci_00010,edge,general,tone,uci_sentiment,5.60,0,0,0,0,0,0.000,,positive,positive,,,True
+uci_00011,fast,general,tone,uci_sentiment,2.07,0,0,0,0,0,0.000,,positive,,,,True
+uci_00011,harper,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_not_applicable: harper (not a tone/sentiment model),False
+uci_00011,edge,general,tone,uci_sentiment,11.91,0,0,0,0,0,0.000,,positive,positive,,,True
+uci_00012,fast,general,tone,uci_sentiment,2.08,0,0,0,0,0,0.000,,negative,,,,True
+uci_00012,harper,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_not_applicable: harper (not a tone/sentiment model),False
+uci_00012,edge,general,tone,uci_sentiment,13.55,0,0,0,0,0,0.000,,negative,negative,,,True
+uci_00013,fast,general,tone,uci_sentiment,1.78,0,0,0,0,0,0.000,,positive,,,,True
+uci_00013,harper,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_not_applicable: harper (not a tone/sentiment model),False
+uci_00013,edge,general,tone,uci_sentiment,4.08,0,0,0,0,0,0.000,,positive,positive,,,True
+uci_00014,fast,general,tone,uci_sentiment,1.86,0,0,0,0,0,0.000,,positive,,,,True
+uci_00014,harper,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_not_applicable: harper (not a tone/sentiment model),False
+uci_00014,edge,general,tone,uci_sentiment,9.29,0,0,0,0,0,0.000,,positive,positive,,,True
+uci_00015,fast,general,tone,uci_sentiment,1.73,0,0,0,0,0,0.000,,positive,,,,True
+uci_00015,harper,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_not_applicable: harper (not a tone/sentiment model),False
+uci_00015,edge,general,tone,uci_sentiment,4.25,0,0,0,0,0,0.000,,positive,positive,,,True
+uci_00016,fast,general,tone,uci_sentiment,1.70,0,0,0,0,0,0.000,,positive,,,,True
+uci_00016,harper,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_not_applicable: harper (not a tone/sentiment model),False
+uci_00016,edge,general,tone,uci_sentiment,4.71,0,0,0,0,0,0.000,,positive,positive,,,True
+uci_00017,fast,general,tone,uci_sentiment,1.86,0,0,0,0,0,0.000,,positive,,,,True
+uci_00017,harper,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_not_applicable: harper (not a tone/sentiment model),False
+uci_00017,edge,general,tone,uci_sentiment,6.33,0,0,0,0,0,0.000,,positive,positive,,,True
+uci_00018,fast,general,tone,uci_sentiment,1.78,0,0,0,0,0,0.000,,positive,,,,True
+uci_00018,harper,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_not_applicable: harper (not a tone/sentiment model),False
+uci_00018,edge,general,tone,uci_sentiment,4.83,0,0,0,0,0,0.000,,positive,positive,,,True
+uci_00019,fast,general,tone,uci_sentiment,1.89,0,0,0,0,0,0.000,,positive,,,,True
+uci_00019,harper,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_not_applicable: harper (not a tone/sentiment model),False
+uci_00019,edge,general,tone,uci_sentiment,7.73,0,0,0,0,0,0.000,,positive,positive,,,True
+c4_00000,fast,general,span_correction,c4_200m,1.80,0,1,0,0,1,0.000,,,,,,True
+c4_00000,harper,general,span_correction,c4_200m,559.88,1,1,1,0,0,0.000,,,,,,True
+c4_00000,edge,general,span_correction,c4_200m,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+c4_00001,fast,general,span_correction,c4_200m,6.92,0,1,0,0,1,0.000,,,,,,True
+c4_00001,harper,general,span_correction,c4_200m,583.55,0,1,0,0,1,0.000,,,,,,True
+c4_00001,edge,general,span_correction,c4_200m,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+c4_00002,fast,general,span_correction,c4_200m,2.80,1,1,1,0,0,0.000,,,,,,True
+c4_00002,harper,general,span_correction,c4_200m,597.39,1,1,1,0,0,0.000,,,,,,True
+c4_00002,edge,general,span_correction,c4_200m,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+c4_00003,fast,general,span_correction,c4_200m,1.91,0,1,0,0,1,0.000,,,,,,True
+c4_00003,harper,general,span_correction,c4_200m,555.99,0,1,0,0,1,0.000,,,,,,True
+c4_00003,edge,general,span_correction,c4_200m,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+c4_00004,fast,general,span_correction,c4_200m,2.64,1,1,1,0,0,0.000,,,,,,True
+c4_00004,harper,general,span_correction,c4_200m,579.25,1,1,1,0,0,0.000,,,,,,True
+c4_00004,edge,general,span_correction,c4_200m,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+c4_00005,fast,general,span_correction,c4_200m,1.86,0,1,0,0,1,0.000,,,,,,True
+c4_00005,harper,general,span_correction,c4_200m,554.38,0,1,0,0,1,0.000,,,,,,True
+c4_00005,edge,general,span_correction,c4_200m,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+c4_00006,fast,general,span_correction,c4_200m,1.89,0,1,0,0,1,0.000,,,,,,True
+c4_00006,harper,general,span_correction,c4_200m,556.25,0,1,0,0,1,0.000,,,,,,True
+c4_00006,edge,general,span_correction,c4_200m,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+c4_00007,fast,general,span_correction,c4_200m,1.86,0,2,0,0,2,0.000,,,,,,True
+c4_00007,harper,general,span_correction,c4_200m,557.26,0,2,0,0,2,0.000,,,,,,True
+c4_00007,edge,general,span_correction,c4_200m,0.00,0,2,0,0,2,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+c4_00008,fast,general,span_correction,c4_200m,1.94,0,1,0,0,1,0.000,,,,,,True
+c4_00008,harper,general,span_correction,c4_200m,550.44,0,1,0,0,1,0.000,,,,,,True
+c4_00008,edge,general,span_correction,c4_200m,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+c4_00009,fast,general,span_correction,c4_200m,1.87,0,1,0,0,1,0.000,,,,,,True
+c4_00009,harper,general,span_correction,c4_200m,551.81,0,1,0,0,1,0.000,,,,,,True
+c4_00009,edge,general,span_correction,c4_200m,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+c4_00010,fast,general,span_correction,c4_200m,1.77,0,2,0,0,2,0.000,,,,,,True
+c4_00010,harper,general,span_correction,c4_200m,547.18,0,2,0,0,2,0.000,,,,,,True
+c4_00010,edge,general,span_correction,c4_200m,0.00,0,2,0,0,2,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+c4_00011,fast,general,span_correction,c4_200m,1.87,0,1,0,0,1,0.000,,,,,,True
+c4_00011,harper,general,span_correction,c4_200m,551.48,1,1,1,0,0,0.000,,,,,,True
+c4_00011,edge,general,span_correction,c4_200m,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+c4_00012,fast,general,span_correction,c4_200m,1.82,0,1,0,0,1,0.000,,,,,,True
+c4_00012,harper,general,span_correction,c4_200m,550.88,0,1,0,0,1,0.000,,,,,,True
+c4_00012,edge,general,span_correction,c4_200m,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+c4_00013,fast,general,span_correction,c4_200m,1.90,0,1,0,0,1,0.000,,,,,,True
+c4_00013,harper,general,span_correction,c4_200m,551.84,0,1,0,0,1,0.000,,,,,,True
+c4_00013,edge,general,span_correction,c4_200m,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+c4_00014,fast,general,span_correction,c4_200m,1.78,0,1,0,0,1,0.000,,,,,,True
+c4_00014,harper,general,span_correction,c4_200m,556.37,0,1,0,0,1,0.000,,,,,,True
+c4_00014,edge,general,span_correction,c4_200m,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+c4_00015,fast,general,span_correction,c4_200m,1.85,0,3,0,0,3,0.000,,,,,,True
+c4_00015,harper,general,span_correction,c4_200m,554.03,0,3,0,0,3,0.000,,,,,,True
+c4_00015,edge,general,span_correction,c4_200m,0.00,0,3,0,0,3,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+c4_00016,fast,general,span_correction,c4_200m,1.81,0,1,0,0,1,0.000,,,,,,True
+c4_00016,harper,general,span_correction,c4_200m,553.66,0,1,0,0,1,0.000,,,,,,True
+c4_00016,edge,general,span_correction,c4_200m,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+c4_00017,fast,general,span_correction,c4_200m,1.88,0,1,0,0,1,0.000,,,,,,True
+c4_00017,harper,general,span_correction,c4_200m,552.65,1,1,1,0,0,0.000,,,,,,True
+c4_00017,edge,general,span_correction,c4_200m,0.00,0,1,0,0,1,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+c4_00018,fast,general,span_correction,c4_200m,2.39,1,2,1,0,1,0.000,,,,,,True
+c4_00018,harper,general,span_correction,c4_200m,578.26,1,2,1,0,1,0.000,,,,,,True
+c4_00018,edge,general,span_correction,c4_200m,0.00,0,2,0,0,2,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False
+c4_00019,fast,general,span_correction,c4_200m,1.86,0,2,0,0,2,0.000,,,,,,True
+c4_00019,harper,general,span_correction,c4_200m,558.10,1,2,0,1,2,0.000,,,,,,True
+c4_00019,edge,general,span_correction,c4_200m,0.00,0,2,0,0,2,0.000,,,,,"tier_not_applicable: edge (grammar and tone tasks only, got 'span_correction')",False

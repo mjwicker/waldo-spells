@@ -125,12 +125,39 @@ class TestTierRouterSmartHardwareGate:
                     assert response.tier_used == "smart"
 
     def test_route_smart_on_constrained_hardware_redirects_to_mid(self):
-        """route('smart') on constrained hardware redirects to 'mid'."""
-        # Mock is_smart_hardware_ok to return False
-        with patch("tier_router.llama_backend.is_smart_hardware_ok", return_value=False):
-            # Mock mid tier (t5_backend) as available
-            with patch("tier_router.t5_backend.is_available", return_value=True):
-                with patch("tier_router.t5_backend.correct", return_value=[]):
+        """route('smart') on constrained hardware redirects to 'mid'.
+
+        T-SPELLS-SMART-CT2-WIRE (2026-07-16): CT2 in-process has no 8GB RAM
+        gate — it's checked FIRST in _resolve_smart_backend(). This test is
+        specifically about the llama_backend fallback gate, so CT2 must be
+        mocked unavailable to reach that code path at all.
+        """
+        with patch("tier_router.t5_smart_backend.is_available", return_value=False):
+            # Mock is_smart_hardware_ok to return False
+            with patch("tier_router.llama_backend.is_smart_hardware_ok", return_value=False):
+                with patch("tier_router.llama_backend.is_available", return_value=True):
+                    # Mock mid tier (t5_backend) as available
+                    with patch("tier_router.t5_backend.is_available", return_value=True):
+                        with patch("tier_router.t5_backend.correct", return_value=[]):
+                            request = Request(
+                                tier="smart",
+                                text="This is a test.",
+                                context_hint=None,
+                                request_id="test-123",
+                            )
+                            response = tier_router.route(request)
+                            # Should redirect to mid tier
+                            assert response.tier_used == "mid"
+
+    def test_route_smart_redirect_does_not_error_when_mid_unavailable(self):
+        """route('smart') gracefully handles mid tier unavailable after redirect."""
+        # This tests graceful degradation: if hardware gate triggers but mid tier
+        # is also unavailable (shouldn't happen, but test anyway).
+        # CT2 mocked unavailable so this exercises the llama_backend fallback gate
+        # (see test_route_smart_on_constrained_hardware_redirects_to_mid docstring).
+        with patch("tier_router.t5_smart_backend.is_available", return_value=False):
+            with patch("tier_router.llama_backend.is_smart_hardware_ok", return_value=False):
+                with patch("tier_router.t5_backend.is_available", return_value=False):
                     request = Request(
                         tier="smart",
                         text="This is a test.",
@@ -138,26 +165,10 @@ class TestTierRouterSmartHardwareGate:
                         request_id="test-123",
                     )
                     response = tier_router.route(request)
-                    # Should redirect to mid tier
-                    assert response.tier_used == "mid"
-
-    def test_route_smart_redirect_does_not_error_when_mid_unavailable(self):
-        """route('smart') gracefully handles mid tier unavailable after redirect."""
-        # This tests graceful degradation: if hardware gate triggers but mid tier
-        # is also unavailable (shouldn't happen, but test anyway).
-        with patch("tier_router.llama_backend.is_smart_hardware_ok", return_value=False):
-            with patch("tier_router.t5_backend.is_available", return_value=False):
-                request = Request(
-                    tier="smart",
-                    text="This is a test.",
-                    context_hint=None,
-                    request_id="test-123",
-                )
-                response = tier_router.route(request)
-                # Should report the error, not crash
-                assert response.error is not None
-                assert "unavailable" in response.error or "invalid" in response.error
-                assert isinstance(response.latency_ms, float)
+                    # Should report the error, not crash
+                    assert response.error is not None
+                    assert "unavailable" in response.error or "invalid" in response.error
+                    assert isinstance(response.latency_ms, float)
 
     def test_route_logs_message_when_smart_redirected_to_mid(self, caplog):
         """route('smart') logs a message when hardware gate redirects to mid."""
@@ -249,18 +260,22 @@ class TestSmartTierGracefulDegradation:
 
     def test_route_smart_degradation_no_crash_when_backend_unavailable(self):
         """route('smart') reports error gracefully when smart backend unavailable."""
-        with patch("tier_router.llama_backend.is_smart_hardware_ok", return_value=True):
-            with patch("tier_router.llama_backend.is_available", return_value=False):
-                request = Request(
-                    tier="smart",
-                    text="test",
-                    context_hint=None,
-                    request_id="test-123",
-                )
-                response = tier_router.route(request)
-                # Should not crash; should report unavailability
-                assert response.error is not None
-                assert response.corrections == []
+        # CT2 mocked unavailable too, and t5_backend (mid, the degrade target)
+        # also unavailable, so this genuinely exercises "nothing can serve smart".
+        with patch("tier_router.t5_smart_backend.is_available", return_value=False):
+            with patch("tier_router.llama_backend.is_smart_hardware_ok", return_value=True):
+                with patch("tier_router.llama_backend.is_available", return_value=False):
+                    with patch("tier_router.t5_backend.is_available", return_value=False):
+                        request = Request(
+                            tier="smart",
+                            text="test",
+                            context_hint=None,
+                            request_id="test-123",
+                        )
+                        response = tier_router.route(request)
+                        # Should not crash; should report unavailability
+                        assert response.error is not None
+                        assert response.corrections == []
 
     def test_smart_backend_unavailable_error_message_clear(self):
         """Error message when smart backend unavailable mentions missing pieces."""
@@ -276,9 +291,15 @@ class TestSmartTierIntegration:
     """Integration tests for Smart tier with hardware gating."""
 
     def test_smart_tier_in_tier_map(self):
-        """Smart tier is registered in TIER_MAP."""
+        """Smart tier is registered in TIER_MAP.
+
+        T-SPELLS-SMART-CT2-WIRE (2026-07-16): TIER_MAP["smart"] is a
+        placeholder pointing at t5_smart_backend (CT2) — actual resolution
+        (CT2 -> llama -> mid) happens dynamically in
+        tier_router._resolve_smart_backend(), not via this static lookup.
+        """
         assert "smart" in tier_router.TIER_MAP
-        assert tier_router.TIER_MAP["smart"] is llama_backend
+        assert tier_router.TIER_MAP["smart"] is tier_router.t5_smart_backend
 
     def test_mid_tier_is_alias_for_t5(self):
         """Mid tier is an alias for t5_backend (for smart degradation)."""

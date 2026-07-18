@@ -1,0 +1,97 @@
+item_id,tier,input_type,task,source,latency_ms,n_corrections,n_expected,tp,fp,fn,string_match_rate,detected_input_type,expected_label,predicted_label,error_type,error,available
+email_001,fast,email,span_correction,builtin,60.44,2,2,1,1,1,0.000,,,,,,True
+email_001,better,email,span_correction,builtin,1307.65,2,2,1,1,1,0.000,,,,,,True
+email_001,smart,email,span_correction,builtin,130685.95,2,2,1,1,1,0.000,,,,,,True
+email_002,fast,email,span_correction,builtin,57.56,0,0,0,0,0,0.000,,,,,,True
+email_002,better,email,span_correction,builtin,274.86,1,0,0,1,0,0.000,,,,,,True
+email_002,smart,email,span_correction,builtin,12053.65,0,0,0,0,0,0.000,,,,,,True
+email_003,fast,email,span_correction,builtin,18.47,0,0,0,0,0,0.000,,,,,,True
+email_003,better,email,span_correction,builtin,181.43,0,0,0,0,0,0.000,,,,,,True
+email_003,smart,email,span_correction,builtin,23220.38,1,0,0,1,0,0.000,,,,,,True
+email_004,fast,email,span_correction,builtin,0.00,0,3,0,0,3,0.000,,,,,tier_not_applicable: fast,False
+email_004,better,email,span_correction,builtin,114.67,2,3,1,1,2,0.000,,,,,,True
+email_004,smart,email,span_correction,builtin,28700.69,2,3,1,1,2,0.000,,,,,,True
+email_005,fast,email,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+email_005,better,email,span_correction,builtin,152.46,1,1,1,0,0,0.000,,,,,,True
+email_005,smart,email,span_correction,builtin,27320.89,1,1,1,0,0,0.000,,,,,,True
+email_006,fast,email,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+email_006,better,email,span_correction,builtin,124.04,1,1,1,0,0,0.000,,,,,,True
+email_006,smart,email,span_correction,builtin,19170.83,1,1,1,0,0,0.000,,,,,,True
+email_007,fast,email,span_correction,builtin,17.13,0,0,0,0,0,0.000,,,,,,True
+email_007,better,email,span_correction,builtin,149.06,0,0,0,0,0,0.000,,,,,,True
+email_007,smart,email,span_correction,builtin,20528.87,1,0,0,1,0,0.000,,,,,,True
+email_008,fast,email,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+email_008,better,email,span_correction,builtin,136.65,1,1,0,1,1,0.000,,,,,,True
+email_008,smart,email,span_correction,builtin,19940.32,1,1,1,0,0,0.000,,,,,,True
+github_001,fast,github,span_correction,builtin,9.49,1,1,1,0,0,0.000,,,,,,True
+github_001,better,github,span_correction,builtin,130.55,1,1,0,1,1,0.000,,,,,,True
+github_001,smart,github,span_correction,builtin,20599.89,1,1,0,1,1,0.000,,,,,,True
+github_002,fast,github,span_correction,builtin,3.28,1,0,0,1,0,0.000,,,,,,True
+github_002,better,github,span_correction,builtin,245.72,1,0,0,1,0,0.000,,,,,,True
+github_002,smart,github,span_correction,builtin,11692.96,0,0,0,0,0,0.000,,,,,,True
+github_003,fast,github,span_correction,builtin,3.13,0,0,0,0,0,0.000,,,,,,True
+github_003,better,github,span_correction,builtin,117.21,0,0,0,0,0,0.000,,,,,,True
+github_003,smart,github,span_correction,builtin,11946.80,0,0,0,0,0,0.000,,,,,,True
+github_004,fast,github,span_correction,builtin,3.76,1,1,1,0,0,0.000,,,,,,True
+github_004,better,github,span_correction,builtin,121.23,1,1,1,0,0,0.000,,,,,,True
+github_004,smart,github,span_correction,builtin,20799.31,1,1,1,0,0,0.000,,,,,,True
+github_005,fast,github,span_correction,builtin,4.50,1,1,1,0,0,0.000,,,,,,True
+github_005,better,github,span_correction,builtin,107.67,0,1,0,0,1,0.000,,,,,,True
+github_005,smart,github,span_correction,builtin,10906.92,0,1,0,0,1,0.000,,,,,,True
+github_006,fast,github,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+github_006,better,github,span_correction,builtin,138.62,0,1,0,0,1,0.000,,,,,,True
+github_006,smart,github,span_correction,builtin,19856.00,1,1,1,0,0,0.000,,,,,,True
+github_007,fast,github,span_correction,builtin,3.97,1,1,0,1,1,0.000,,,,,,True
+github_007,better,github,span_correction,builtin,157.98,1,1,0,1,1,0.000,,,,,,True
+github_007,smart,github,span_correction,builtin,13555.54,0,1,0,0,1,0.000,,,,,,True
+github_008,fast,github,span_correction,builtin,3.27,0,0,0,0,0,0.000,,,,,,True
+github_008,better,github,span_correction,builtin,140.82,0,0,0,0,0,0.000,,,,,,True
+github_008,smart,github,span_correction,builtin,11750.73,0,0,0,0,0,0.000,,,,,,True
+slack_001,fast,slack,span_correction,builtin,6.51,2,1,2,0,0,0.000,,,,,,True
+slack_001,better,slack,span_correction,builtin,129.89,2,1,1,1,0,0.000,,,,,,True
+slack_001,smart,slack,span_correction,builtin,20646.31,1,1,1,0,0,0.000,,,,,,True
+slack_002,fast,slack,span_correction,builtin,5.23,0,0,0,0,0,0.000,,,,,,True
+slack_002,better,slack,span_correction,builtin,76.34,0,0,0,0,0,0.000,,,,,,True
+slack_002,smart,slack,span_correction,builtin,10306.48,0,0,0,0,0,0.000,,,,,,True
+slack_003,fast,slack,span_correction,builtin,3.84,1,1,1,0,0,0.000,,,,,,True
+slack_003,better,slack,span_correction,builtin,98.73,1,1,1,0,0,0.000,,,,,,True
+slack_003,smart,slack,span_correction,builtin,19319.43,1,1,1,0,0,0.000,,,,,,True
+slack_004,fast,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+slack_004,better,slack,span_correction,builtin,119.47,1,1,0,1,1,0.000,,,,,,True
+slack_004,smart,slack,span_correction,builtin,19982.36,1,1,0,1,1,0.000,,,,,,True
+slack_005,fast,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+slack_005,better,slack,span_correction,builtin,202.84,1,1,1,0,0,0.000,,,,,,True
+slack_005,smart,slack,span_correction,builtin,20953.57,1,1,1,0,0,0.000,,,,,,True
+slack_006,fast,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+slack_006,better,slack,span_correction,builtin,146.25,2,1,1,1,0,0.000,,,,,,True
+slack_006,smart,slack,span_correction,builtin,12983.85,0,1,0,0,1,0.000,,,,,,True
+slack_007,fast,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+slack_007,better,slack,span_correction,builtin,208.08,2,1,0,2,1,0.000,,,,,,True
+slack_007,smart,slack,span_correction,builtin,12853.13,0,1,0,0,1,0.000,,,,,,True
+slack_008,fast,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+slack_008,better,slack,span_correction,builtin,155.97,1,1,1,0,0,0.000,,,,,,True
+slack_008,smart,slack,span_correction,builtin,33405.87,2,1,1,1,0,0.000,,,,,,True
+ai_chat_001,fast,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+ai_chat_001,better,ai_chat,span_correction,builtin,129.85,1,1,0,1,1,0.000,,,,,,True
+ai_chat_001,smart,ai_chat,span_correction,builtin,19841.82,1,1,0,1,1,0.000,,,,,,True
+ai_chat_002,fast,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+ai_chat_002,better,ai_chat,span_correction,builtin,358.90,1,1,0,1,1,0.000,,,,,,True
+ai_chat_002,smart,ai_chat,span_correction,builtin,21252.78,1,1,1,0,0,0.000,,,,,,True
+ai_chat_003,fast,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+ai_chat_003,better,ai_chat,span_correction,builtin,122.13,1,1,0,1,1,0.000,,,,,,True
+ai_chat_003,smart,ai_chat,span_correction,builtin,12921.15,0,1,0,0,1,0.000,,,,,,True
+ai_chat_004,fast,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+ai_chat_004,better,ai_chat,span_correction,builtin,114.97,1,1,1,0,0,0.000,,,,,,True
+ai_chat_004,smart,ai_chat,span_correction,builtin,20322.62,0,1,0,0,1,0.000,,,,,,True
+ai_chat_005,fast,ai_chat,span_correction,builtin,5.53,0,0,0,0,0,0.000,,,,,,True
+ai_chat_005,better,ai_chat,span_correction,builtin,114.38,0,0,0,0,0,0.000,,,,,,True
+ai_chat_005,smart,ai_chat,span_correction,builtin,21194.84,1,0,0,1,0,0.000,,,,,,True
+ai_chat_006,fast,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+ai_chat_006,better,ai_chat,span_correction,builtin,363.17,1,1,0,1,1,0.000,,,,,,True
+ai_chat_006,smart,ai_chat,span_correction,builtin,26746.99,1,1,0,1,1,0.000,,,,,,True
+ai_chat_007,fast,ai_chat,span_correction,builtin,34.12,0,0,0,0,0,0.000,,,,,,True
+ai_chat_007,better,ai_chat,span_correction,builtin,158.54,0,0,0,0,0,0.000,,,,,,True
+ai_chat_007,smart,ai_chat,span_correction,builtin,19368.91,0,0,0,0,0,0.000,,,,,,True
+ai_chat_008,fast,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_not_applicable: fast,False
+ai_chat_008,better,ai_chat,span_correction,builtin,116.95,0,1,0,0,1,0.000,,,,,,True
+ai_chat_008,smart,ai_chat,span_correction,builtin,22167.61,1,1,1,0,0,0.000,,,,,,True

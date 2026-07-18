@@ -2,6 +2,8 @@
 # Run the Waldo Spells test harness.
 # Usage: ./run_harness.sh [--full] [--tiers fast,better,smart] [--corpus path] [extra args]
 #   --full  run all four tiers (fast,better,smart,edge) using sources.yaml (default is fast,better,smart)
+#   Harper peer (research): ./run_harness.sh --tiers fast,harper,edge
+#     Requires tools/harper/harper-cli (see research/harper-harness.md)
 
 export CT2_MODEL_PATH=/home/michaelwicker/Documents/Waldo/WaldoSpells/models/gec-t5-base-ct2
 export CT2_TOKENIZER_ID=t5-base

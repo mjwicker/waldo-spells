@@ -8,7 +8,7 @@ Target: GitHub FOSS publish. Portfolio piece demonstrating architecture reuse fo
 (Windows/Mac/Linux/iOS/Android).
 
 ## Planning and Roadmap
-See `~/Documents/Waldo/Wiki/projects/grammar-checker/roadmap.md` for full roadmap, sprint state,
+See `~/Documents/Waldo/Wiki/projects/waldo-spells/roadmap.md` for full roadmap, queue state,
 and architecture decisions. The Wiki is the source of truth for all planning — this file is
 identity + conventions only.
 
@@ -31,15 +31,15 @@ identity + conventions only.
 - Co-authored commits: `Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>`
 
 ### Before Every Commit
-1. Update `Wiki/projects/grammar-checker/changelog.md` — new entry at top (ADDED/FIXED/CHANGED/REMOVED + WHY); explain why changes were made, not just what changed
+1. Update `Wiki/projects/waldo-spells/changelog.md` — new entry at top (ADDED/FIXED/CHANGED/REMOVED + WHY); explain why changes were made, not just what changed
 2. Stage changelog + code in one commit
-3. Append to `Wiki/log.md`: `## [YYYY-MM-DD] claude | commit | waldo-spells — vX.Y.Z description`
-4. Update `Wiki/sprint.md` task status if applicable (🔵 → ✅)
+3. Prepend at the top of `Wiki/log.md` (newest-first / reverse-chronological when reading top to bottom): `## [YYYY-MM-DD] claude | commit | waldo-spells — vX.Y.Z description`
+4. Update `Wiki/task-queue.md` task status if applicable (🔵 → ✅)
 
 Do NOT report a task as complete until the changelog entry is staged.
 
 ## Shared-State Discipline
-See parent `../.claude/CLAUDE.md` for shared-state rules. Also update `Wiki/projects/grammar-checker/roadmap.md` if sprint state changed.
+See parent `../.claude/CLAUDE.md` for shared-state rules. Also update `Wiki/projects/waldo-spells/roadmap.md` if queue state changed.
 
 ## Key Claims
 

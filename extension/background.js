@@ -6,6 +6,7 @@
 //   "smart_analyze" — forward paragraph to Smart tier via wrapper /smart endpoint
 //   "smart_status"  — query /smart_status without sending text (popup badge)
 //   "health"        — ping local server health endpoint
+//   "ensure_backend"— native-messaging ensure_up (start wrapper.server if needed)
 //
 // Logging convention (extension DevTools console):
 //   [WaldoSpells][tier] → Nch [| hint]   — request received from content script
@@ -17,9 +18,16 @@ import { analyzeSmart, checkSmartStatus } from "./smart_worker.js";
 
 const ANALYZE_URL = "http://127.0.0.1:8765/analyze";
 const HEALTH_URL  = "http://127.0.0.1:8765/health";
+const NATIVE_HOST = "waldo_spells_host";
+
+/** @type {boolean|null} null=unknown, true=host missing/broken (don't spam) */
+let nativeHostMissing = null;
+let ensureInFlight = null;
 
 // Warm up the Edge pipeline on service-worker start so the first request is fast.
 warmUp();
+// Try to bring Fast-tier HTTP server up via native host (no-op if host not installed).
+ensureBackend().catch(() => {});
 
 // ── Context menu: "Fix this with Waldo" on orange squiggles ──────────────────
 //
@@ -39,39 +47,70 @@ browser.contextMenus.onClicked.addListener(async (info, tab) => {
   if (info.menuItemId !== "waldo-fix-suggestion") return;
   if (!tab?.id) return;
 
-  // Read corrections stored by the right-click mousedown handler in content.js.
-  // waldo_ctx_data = JSON { text, corrections: [{original, suggestions[]}] }
+  // waldo_ctx_data = { text, corrections (Fast cache, may be empty), has_edge }
   const stored = await browser.storage.local.get("waldo_ctx_data");
   let ctxData = null;
   try { ctxData = stored.waldo_ctx_data ? JSON.parse(stored.waldo_ctx_data) : null; } catch (_) {}
 
-  if (!ctxData || !ctxData.corrections?.length) {
-    console.log("[WaldoSpells][ctx-menu] no active corrections to show");
+  const text = (ctxData?.text || info.selectionText || "").trim();
+  if (!text) {
+    console.log("[WaldoSpells][ctx-menu] no field text cached — right-click inside the input first");
+    browser.tabs.sendMessage(tab.id, {
+      action: "suggest_fix",
+      sentence: "(no text)",
+      explanation: "Right-click inside the text field (not empty page chrome), then try Fix with Waldo again.",
+      corrections: [],
+      offline: true,
+    }).catch(() => {});
     return;
   }
 
-  console.log(`[WaldoSpells][ctx-menu] ${ctxData.corrections.length} correction(s) cached`);
+  const fastCorrections = Array.isArray(ctxData?.corrections) ? ctxData.corrections : [];
+  console.log(
+    `[WaldoSpells][ctx-menu] text=${text.length}ch fast=${fastCorrections.length} edge=${!!ctxData?.has_edge}`,
+  );
 
-  // Use cached Fast-tier corrections directly — no LLM round-trip needed.
-  // If Smart tier is available, enrich with explanation for the first item.
-  let explanation = "";
-  const corrections = ctxData.corrections;
+  // Always try Smart on full field text (grammar rewrites). Prefer Smart results
+  // when present; fall back to Fast spelling cache so pure misspellings still work.
+  let corrections = fastCorrections;
+  let explanation = fastCorrections.length
+    ? "Spelling suggestions (Fast)"
+    : "Smart grammar rewrite";
+  let offline = false;
 
   try {
-    const smartResult = await analyzeSmart(ctxData.text, "context_menu");
-    if (smartResult.available && (smartResult.corrections ?? []).length > 0) {
-      explanation = smartResult.corrections[0].explanation ?? "";
+    const smartResult = await analyzeSmart(text, "context_menu");
+    if (smartResult?.available) {
+      if ((smartResult.corrections ?? []).length > 0) {
+        corrections = smartResult.corrections;
+        explanation = smartResult.message || "Smart tier rewrite";
+      } else if (!fastCorrections.length) {
+        explanation = "Smart ran but found no specific rewrite for this text";
+      }
+    } else {
+      offline = !fastCorrections.length;
+      explanation = smartResult?.message
+        || "Smart offline — open Waldo popup → Start backend (or ensure CT2 model path)";
+      if (fastCorrections.length) {
+        explanation = `Smart offline — showing Fast spelling only. (${smartResult?.message || ""})`;
+        offline = false;
+      }
     }
-  } catch (_) {
-    // Smart tier unavailable — proceed with Fast-tier suggestions only
+  } catch (err) {
+    console.warn("[WaldoSpells][ctx-menu] smart error", err);
+    if (!fastCorrections.length) {
+      offline = true;
+      explanation = "Smart request failed — is wrapper.server on :8765 running?";
+    }
   }
 
   browser.tabs.sendMessage(tab.id, {
     action: "suggest_fix",
-    sentence:    ctxData.text,
+    sentence: text.slice(0, 120),
     explanation,
-    corrections, // full list: [{original, suggestions[]}]
+    corrections,
     suggestions: corrections[0]?.suggestions ?? [],
+    offline,
   }).catch((err) => {
     console.warn(`[WaldoSpells][ctx-menu] ✗ could not relay to tab:`, String(err));
   });
@@ -98,7 +137,89 @@ browser.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     checkHealth().then(sendResponse);
     return true;
   }
+  if (msg.action === "ensure_backend") {
+    ensureBackend().then(sendResponse);
+    return true;
+  }
 });
+
+// ── Native messaging: ensure wrapper.server is up ─────────────────────────────
+
+/**
+ * Ask the native host to start wrapper.server if /health is down.
+ * @returns {Promise<{ok:boolean, status?:string, error?:string, hint?:string, host_missing?:boolean}>}
+ */
+async function ensureBackend() {
+  if (nativeHostMissing === true) {
+    return {
+      ok: false,
+      error: "host_missing",
+      host_missing: true,
+      hint: "Run scripts/install_native_host.sh then reload the extension",
+    };
+  }
+  if (ensureInFlight) return ensureInFlight;
+
+  ensureInFlight = (async () => {
+    // Already healthy — skip native round-trip
+    const health = await checkHealth();
+    if (health.ok) {
+      try {
+        await browser.action.setBadgeText({ text: "" });
+      } catch (_) { /* older builds */ }
+      return { ok: true, status: "already_up" };
+    }
+
+    if (typeof browser.runtime.sendNativeMessage !== "function") {
+      nativeHostMissing = true;
+      return {
+        ok: false,
+        error: "native_messaging_unavailable",
+        host_missing: true,
+        hint: "nativeMessaging permission missing or browser unsupported",
+      };
+    }
+
+    try {
+      console.log("[WaldoSpells][native] → ensure_up");
+      const reply = await browser.runtime.sendNativeMessage(NATIVE_HOST, {
+        cmd: "ensure_up",
+      });
+      nativeHostMissing = false;
+      console.log("[WaldoSpells][native] ←", reply);
+      if (reply?.ok) {
+        try {
+          await browser.action.setBadgeText({ text: "" });
+        } catch (_) { /* ignore */ }
+        return reply;
+      }
+      try {
+        await browser.action.setBadgeText({ text: "!" });
+        await browser.action.setBadgeBackgroundColor({ color: "#c66" });
+      } catch (_) { /* ignore */ }
+      return reply || { ok: false, error: "empty_native_reply" };
+    } catch (err) {
+      // Host not installed / not allowed
+      nativeHostMissing = true;
+      console.warn("[WaldoSpells][native] ✗", String(err));
+      try {
+        await browser.action.setBadgeText({ text: "!" });
+        await browser.action.setBadgeBackgroundColor({ color: "#c66" });
+      } catch (_) { /* ignore */ }
+      return {
+        ok: false,
+        error: "host_missing",
+        host_missing: true,
+        hint: "Run scripts/install_native_host.sh (one-time), then reload extension",
+        detail: String(err),
+      };
+    } finally {
+      ensureInFlight = null;
+    }
+  })();
+
+  return ensureInFlight;
+}
 
 // ── Fast tier — local server ──────────────────────────────────────────────────
 
@@ -108,7 +229,7 @@ async function handleAnalyze({ text, context_hint }) {
 
   console.log(`[WaldoSpells][fast] → ${text.length}ch${context_hint ? ` | ${context_hint}` : ""}`);
 
-  try {
+  const attempt = async () => {
     const resp = await fetch(ANALYZE_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -121,9 +242,27 @@ async function handleAnalyze({ text, context_hint }) {
     const data = await resp.json();
     console.log(`[WaldoSpells][fast] ← ${(data.corrections ?? []).length} corrections`);
     return data;
+  };
+
+  try {
+    return await attempt();
   } catch (_) {
+    console.warn(`[WaldoSpells][fast] ✗ server_unreachable — trying native ensure_up`);
+    const ensured = await ensureBackend();
+    if (ensured?.ok) {
+      try {
+        return await attempt();
+      } catch (_) {
+        /* fall through */
+      }
+    }
     console.warn(`[WaldoSpells][fast] ✗ server_unreachable`);
-    return { corrections: [], error: "server_unreachable" };
+    return {
+      corrections: [],
+      error: "server_unreachable",
+      host_missing: !!ensured?.host_missing,
+      hint: ensured?.hint,
+    };
   }
 }
 

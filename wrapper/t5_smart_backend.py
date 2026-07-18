@@ -32,14 +32,14 @@ Environment variables:
   CT2_SMART_TOKENIZER_ID   — HuggingFace T5 tokenizer ID (default: t5-base)
 """
 
-import logging
 import os
 from typing import List, Optional, Tuple
 
 from protocol import Correction
 from t5_backend import _diff_to_corrections
+from logging_utils import WaldoSpellsLogger
 
-logger = logging.getLogger(__name__)
+logger = WaldoSpellsLogger("t5_smart_backend")
 
 _INSTALL_HINT = (
     "Smart-tier CT2 backend unavailable.\n"
@@ -57,9 +57,20 @@ _tokenizer = None
 
 
 def _ct2_model_path() -> Optional[str]:
-    path = os.environ.get("CT2_SMART_MODEL_PATH")
-    if path and os.path.isdir(path) and os.path.isfile(os.path.join(path, "model.bin")):
-        return path
+    """Resolve CT2 smart model dir: env first, then repo models/gec-t5-base-ct2."""
+    candidates: list[str] = []
+    env = os.environ.get("CT2_SMART_MODEL_PATH")
+    if env:
+        candidates.append(env)
+    # Default: WaldoSpells/models/gec-t5-base-ct2 next to wrapper/
+    _repo_models = os.path.abspath(
+        os.path.join(os.path.dirname(__file__), "..", "models", "gec-t5-base-ct2")
+    )
+    candidates.append(_repo_models)
+
+    for path in candidates:
+        if path and os.path.isdir(path) and os.path.isfile(os.path.join(path, "model.bin")):
+            return path
     return None
 
 
@@ -68,19 +79,18 @@ def is_available() -> bool:
     try:
         import ctranslate2  # noqa: F401
     except ImportError:
-        print("[t5_smart_backend] unavailable: ctranslate2 not installed", flush=True)
+        logger.warn("unavailable: ctranslate2 not installed")
         return False
     try:
         import transformers  # noqa: F401
     except ImportError:
-        print("[t5_smart_backend] unavailable: transformers not installed", flush=True)
+        logger.warn("unavailable: transformers not installed")
         return False
     if not _ct2_model_path():
         path_val = os.environ.get("CT2_SMART_MODEL_PATH", "(not set)")
-        print(
-            f"[t5_smart_backend] unavailable: CT2_SMART_MODEL_PATH={path_val} "
-            "not found or missing model.bin",
-            flush=True,
+        logger.warn(
+            f"unavailable: CT2_SMART_MODEL_PATH={path_val} "
+            "not found or missing model.bin"
         )
         return False
     return True
@@ -99,8 +109,8 @@ def _load() -> Tuple[object, object]:
         from transformers import T5Tokenizer
         model_path = _ct2_model_path()
         tokenizer_id = _ct2_tokenizer_id()
-        logger.info("Loading CTranslate2 Smart-tier T5 model from %s", model_path)
-        logger.info("Loading T5 tokenizer from %s", tokenizer_id)
+        logger.info(f"Loading CTranslate2 Smart-tier T5 model from {model_path}")
+        logger.info(f"Loading T5 tokenizer from {tokenizer_id}")
         _translator = ctranslate2.Translator(model_path, device="cpu", compute_type="int8")
         _tokenizer = T5Tokenizer.from_pretrained(tokenizer_id)
     return _translator, _tokenizer

@@ -3,6 +3,35 @@ const browserSpellcheckToggle = document.getElementById("browser-spellcheck-togg
 const serverStatus            = document.getElementById("server-status");
 const smartStatus             = document.getElementById("smart-status");
 const smartBtn                = document.getElementById("smart-btn");
+const startBackendBtn         = document.getElementById("start-backend-btn");
+const backendHint             = document.getElementById("backend-hint");
+
+function setBackendHint(text, isErr) {
+  if (!backendHint) return;
+  if (!text) {
+    backendHint.style.display = "none";
+    backendHint.textContent = "";
+    return;
+  }
+  backendHint.style.display = "block";
+  backendHint.textContent = text;
+  backendHint.style.color = isErr ? "#c99" : "#9c9";
+}
+
+function refreshHealth() {
+  return browser.runtime.sendMessage({ action: "health" })
+    .then(({ ok }) => {
+      serverStatus.textContent = ok ? "connected" : "not running";
+      serverStatus.className   = "status " + (ok ? "ok" : "err");
+      if (ok) setBackendHint("");
+      return ok;
+    })
+    .catch(() => {
+      serverStatus.textContent = "not running";
+      serverStatus.className   = "status err";
+      return false;
+    });
+}
 
 // Restore saved toggle states
 browser.storage.local.get(["enabled", "suppressBrowserSpellcheck"]).then((stored) => {
@@ -31,15 +60,36 @@ browserSpellcheckToggle.addEventListener("change", () => {
 });
 
 // Check server health on open
-browser.runtime.sendMessage({ action: "health" })
-  .then(({ ok }) => {
-    serverStatus.textContent = ok ? "connected" : "not running";
-    serverStatus.className   = "status " + (ok ? "ok" : "err");
-  })
-  .catch(() => {
-    serverStatus.textContent = "not running";
-    serverStatus.className   = "status err";
+refreshHealth().then((ok) => {
+  if (!ok) {
+    setBackendHint("Backend offline — click Start backend (needs one-time install_native_host.sh).", true);
+  }
+});
+
+if (startBackendBtn) {
+  startBackendBtn.addEventListener("click", () => {
+    startBackendBtn.disabled = true;
+    startBackendBtn.textContent = "Starting…";
+    setBackendHint("Asking native host to start wrapper.server…", false);
+    browser.runtime.sendMessage({ action: "ensure_backend" })
+      .then((reply) => {
+        if (reply?.ok) {
+          setBackendHint("Backend started.", false);
+          return refreshHealth();
+        }
+        const hint = reply?.hint || reply?.error || "Could not start backend";
+        setBackendHint(hint, true);
+        return refreshHealth();
+      })
+      .catch((err) => {
+        setBackendHint(String(err), true);
+      })
+      .finally(() => {
+        startBackendBtn.disabled = false;
+        startBackendBtn.textContent = "Start backend";
+      });
   });
+}
 
 // Check Smart tier status on open
 browser.runtime.sendMessage({ action: "smart_status" })

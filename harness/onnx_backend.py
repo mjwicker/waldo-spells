@@ -144,15 +144,16 @@ def is_available() -> bool:
     if _cola_model_path():
         return True
     if _distilbert_model_path():
-        logger.debug(
+        logger.warning(
             "[onnx_backend] CoLA model not found at %s — falling back to SST-2 "
             "(tone tasks only; grammar detection will be inaccurate). "
             "Run: python scripts/export_cola_onnx.py",
             _COLA_DEFAULT,
         )
         return True
-    logger.debug(
-        "[onnx_backend] no classification model found (checked %s and %s)",
+    logger.warning(
+        "[onnx_backend] no classification model found (checked %s and %s). "
+        "Run: python scripts/export_cola_onnx.py to generate the CoLA model.",
         _COLA_DEFAULT,
         _DISTILBERT_DEFAULT,
     )

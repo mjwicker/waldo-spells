@@ -22,6 +22,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
+import t5_smart_backend  # noqa: E402 — needs sys.path insert above
 from server import (
     AnalyzeHandler,
     _system_ram_bytes,
@@ -100,8 +101,15 @@ class TestSmartStatus:
     """Verify /smart_status endpoint reports hardware and server status."""
 
     def test_smart_status_all_ok(self, base_url):
-        """When hardware OK and llama-server reachable, status should be available."""
-        with patch("server._smart_hardware_ok") as mock_hw, \
+        """When hardware OK and llama-server reachable, status should be available.
+
+        T-SPELLS-SMART-CT2-WIRE (2026-07-16): CT2 is checked first and takes
+        priority over the llama path — mocked unavailable here so this test
+        exercises the llama-server path specifically, matching its original
+        intent (hw_ok + srv_ok mocks).
+        """
+        with patch("t5_smart_backend.is_available", return_value=False), \
+             patch("server._smart_hardware_ok") as mock_hw, \
              patch("server._llama_server_reachable") as mock_srv:
             mock_hw.return_value = True
             mock_srv.return_value = True
@@ -112,11 +120,12 @@ class TestSmartStatus:
             assert body["available"] is True
             assert body["hardware_ok"] is True
             assert body["server_ok"] is True
-            assert body["message"] == "Smart tier ready"
+            assert body["message"] == "Smart tier ready (llama-server)"
 
     def test_smart_status_hardware_gate_fails(self, base_url):
         """When hardware gate fails, status should report hardware_ok=False."""
-        with patch("server._smart_hardware_ok") as mock_hw, \
+        with patch("t5_smart_backend.is_available", return_value=False), \
+             patch("server._smart_hardware_ok") as mock_hw, \
              patch("server._llama_server_reachable") as mock_srv:
             mock_hw.return_value = False
             mock_srv.return_value = True
@@ -127,11 +136,12 @@ class TestSmartStatus:
             assert body["available"] is False
             assert body["hardware_ok"] is False
             assert body["server_ok"] is False  # server_ok should not be checked if HW fails
-            assert "8 GB minimum" in body["message"]
+            assert "8 GB" in body["message"]
 
     def test_smart_status_server_unreachable(self, base_url):
         """When hardware OK but llama-server unreachable, status should reflect it."""
-        with patch("server._smart_hardware_ok") as mock_hw, \
+        with patch("t5_smart_backend.is_available", return_value=False), \
+             patch("server._smart_hardware_ok") as mock_hw, \
              patch("server._llama_server_reachable") as mock_srv:
             mock_hw.return_value = True
             mock_srv.return_value = False
@@ -170,7 +180,8 @@ class TestSmartEndpoint:
 
     def test_smart_hardware_gate_fails(self, base_url):
         """When hardware gate fails, /smart should return error and empty corrections."""
-        with patch("server._smart_hardware_ok") as mock_hw:
+        with patch("t5_smart_backend.is_available", return_value=False), \
+             patch("server._smart_hardware_ok") as mock_hw:
             mock_hw.return_value = False
 
             resp = _post(f"{base_url}/smart", {"text": "Write some text here"})
@@ -179,11 +190,12 @@ class TestSmartEndpoint:
             assert body["available"] is False
             assert body["corrections"] == []
             assert body["error"] == "hardware_gate"
-            assert "8 GB minimum" in body["message"]
+            assert "8 GB" in body["message"]
 
     def test_smart_server_unreachable(self, base_url):
         """When hardware OK but llama-server unreachable, /smart degrades gracefully."""
-        with patch("server._smart_hardware_ok") as mock_hw, \
+        with patch("t5_smart_backend.is_available", return_value=False), \
+             patch("server._smart_hardware_ok") as mock_hw, \
              patch("server._llama_server_reachable") as mock_srv:
             mock_hw.return_value = True
             mock_srv.return_value = False
@@ -194,7 +206,7 @@ class TestSmartEndpoint:
             assert body["available"] is False
             assert body["corrections"] == []
             assert body["error"] == "server_unreachable"
-            assert "offline" in body["message"]
+            assert "offline" in body["message"] or "start llama-server" in body["message"]
 
     def test_smart_full_proxy_path(self, base_url):
         """When all gates pass, /smart proxies to llama-server (mocked tier_router)."""

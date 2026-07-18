@@ -95,23 +95,52 @@ class AnalyzeHandler(BaseHTTPRequestHandler):
     def _handle_smart_status(self) -> None:
         """Report whether the Smart tier is available.
 
+        Preference order (matches tier_router / T-SPELLS-SMART-CT2-WIRE):
+          1. In-process CT2 T5-base (no 8 GB RAM gate, no llama-server)
+          2. llama-server on :8081 when available RAM ≥ 8 GB
+          3. else unavailable (Edge detection still works; Mid may still run via /analyze)
+
         Response fields:
-          available   — bool: True only when hardware gate passes AND llama-server
-                        is reachable.  False means detection-only mode (Edge still fires).
-          hardware_ok — bool: host meets the 8 GB RAM floor.
-          server_ok   — bool: llama-server responded to /health on port 8081.
-          message     — str: human-readable status shown in the toolbar.
+          available   — bool: Smart rewrites can run right now
+          hardware_ok — bool: host meets the 8 GB *available* RAM floor (llama path)
+          server_ok   — bool: llama-server /health OK on port 8081
+          backend     — str: ct2 | llama | none
+          message     — str: human-readable status for popup / menus
         """
+        import t5_smart_backend  # noqa: PLC0415
+
+        ct2_ok = t5_smart_backend.is_available()
         hw_ok = _smart_hardware_ok()
         srv_ok = _llama_server_reachable() if hw_ok else False
-        available = hw_ok and srv_ok
 
-        if not hw_ok:
-            msg = "Smart tier requires more RAM (8 GB minimum)"
-        elif not srv_ok:
-            msg = "Smart tier offline — start llama-server to enable rewrites"
+        if ct2_ok:
+            available = True
+            backend = "ct2"
+            msg = "Smart tier ready (CT2 T5-base, in-process)"
+        elif hw_ok and srv_ok:
+            available = True
+            backend = "llama"
+            msg = "Smart tier ready (llama-server)"
+        elif hw_ok and not srv_ok:
+            available = False
+            backend = "none"
+            msg = (
+                "Smart offline — CT2 model not loaded; start llama-server on :8081 "
+                "or set CT2_SMART_MODEL_PATH"
+            )
         else:
-            msg = "Smart tier ready"
+            available = False
+            backend = "none"
+            # Tower often has 11–12 GB total but <8 GB free while browsers run
+            msg = (
+                "Smart offline — need ~8 GB free RAM for llama, or CT2 path "
+                f"(available RAM gate failed; CT2={'on disk if configured' if not ct2_ok else 'ok'})"
+            )
+            if not ct2_ok:
+                msg = (
+                    "Smart offline — free ~8 GB RAM for llama-server, or ensure "
+                    "models/gec-t5-base-ct2 is present (CT2 Smart, no 8 GB gate)"
+                )
 
         self._send_json(
             200,
@@ -119,6 +148,7 @@ class AnalyzeHandler(BaseHTTPRequestHandler):
                 "available": available,
                 "hardware_ok": hw_ok,
                 "server_ok": srv_ok,
+                "backend": backend,
                 "message": msg,
             },
         )
@@ -175,19 +205,16 @@ class AnalyzeHandler(BaseHTTPRequestHandler):
         self._send_json(200, response.to_dict())
 
     def _handle_smart(self) -> None:
-        """Proxy a Smart-tier request to llama-server (port 8081).
+        """Run Smart-tier rewrite via tier_router (CT2 preferred, then llama).
 
-        The extension always talks to port 8765 (the wrapper).  The wrapper
-        owns the hardware gate check, the llama-server proxy, and the
-        degradation path — so the extension never has to know which port
-        llama-server is on.
+        The extension always talks to port 8765 (the wrapper).  Resolution
+        matches tier_router._resolve_smart_backend (T-SPELLS-SMART-CT2-WIRE):
+          1. CT2 T5-base in-process when model dir is available — no RAM gate
+          2. else llama-server when hardware_ok and server up
+          3. else available=false with a clear message (do not silently no-op)
 
-        Degradation:
-          - Hardware gate fails  → 200 with {available: false, corrections: [],
-                                   message: "Smart tier requires more RAM"}
-          - llama-server not up  → 200 with {available: false, corrections: [],
-                                   message: "Smart tier offline …"}
-          - Proxy error          → 200 with {corrections: [], error: "proxy_error"}
+        Note: earlier builds gated /smart on the 8 GB + llama path only, which
+        incorrectly blocked CT2 even when models/gec-t5-base-ct2 was on disk.
         """
         body = self._read_body()
         if body is None:
@@ -210,35 +237,34 @@ class AnalyzeHandler(BaseHTTPRequestHandler):
 
         hint_str: str | None = context_hint if isinstance(context_hint, str) else None
 
-        # Hardware gate
-        if not _smart_hardware_ok():
+        import t5_smart_backend  # noqa: PLC0415
+
+        ct2_ok = t5_smart_backend.is_available()
+        hw_ok = _smart_hardware_ok()
+        srv_ok = _llama_server_reachable() if hw_ok else False
+
+        if not ct2_ok and not (hw_ok and srv_ok):
+            if not hw_ok:
+                msg = (
+                    "Smart offline — free ~8 GB RAM for llama-server, or place "
+                    "CT2 model at models/gec-t5-base-ct2"
+                )
+                err = "hardware_gate"
+            else:
+                msg = "Smart offline — start llama-server on :8081 (or use CT2 model path)"
+                err = "server_unreachable"
             self._send_json(
                 200,
                 {
                     "available": False,
                     "corrections": [],
                     "latency_ms": 0.0,
-                    "message": "Smart tier requires more RAM (8 GB minimum)",
-                    "error": "hardware_gate",
+                    "message": msg,
+                    "error": err,
                 },
             )
             return
 
-        # llama-server reachability
-        if not _llama_server_reachable():
-            self._send_json(
-                200,
-                {
-                    "available": False,
-                    "corrections": [],
-                    "latency_ms": 0.0,
-                    "message": "Smart tier offline — start llama-server to enable rewrites",
-                    "error": "server_unreachable",
-                },
-            )
-            return
-
-        # Proxy through the existing llama_backend (reuses all JSON-repair logic)
         request = Request(
             tier="smart",
             text=text,
@@ -247,7 +273,11 @@ class AnalyzeHandler(BaseHTTPRequestHandler):
         )
         response = tier_router.route(request)
         payload = response.to_dict()
+        # If router degraded to mid without real smart, still mark available when
+        # we got a smart backend; mid-only is a soft rewrite path.
         payload["available"] = True
+        if payload.get("tier_used") == "mid" and not ct2_ok:
+            payload["message"] = "Degraded to Mid (T5-small) — Smart backends unavailable"
         self._send_json(200, payload)
 
 

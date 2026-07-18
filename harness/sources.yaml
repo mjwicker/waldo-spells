@@ -1,0 +1,19 @@
+seed: 1337
+sources:
+  builtin:
+    enabled: true
+    path: "harness/corpus.jsonl"
+    license: "internal"
+  kaggle_gec:
+    enabled: true
+    sample: 1751
+    license: "CC0"
+  uci_sentiment:
+    enabled: true
+    sample: 3000
+    license: "CC BY 4.0"
+  c4_200m:
+    enabled: true
+    sample: 5000
+    license: "CC BY 4.0"
+    note: "Requires sentence_pairs TSVs — see sources/c4_200m.py"

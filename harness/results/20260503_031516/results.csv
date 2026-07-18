@@ -1,0 +1,1297 @@
+item_id,tier,input_type,task,source,latency_ms,n_corrections,n_expected,tp,fp,fn,string_match_rate,detected_input_type,expected_label,predicted_label,error_type,error,available
+email_001,fast,email,span_correction,builtin,6.99,2,2,1,1,1,0.000,,,,,,True
+email_001,better,email,span_correction,builtin,0.00,0,2,0,0,2,0.000,,,,,tier_unavailable: better,False
+email_001,smart,email,span_correction,builtin,0.00,0,2,0,0,2,0.000,,,,,tier_unavailable: smart,False
+email_002,fast,email,span_correction,builtin,2.08,0,0,0,0,0,0.000,,,,,,True
+email_002,better,email,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,tier_unavailable: better,False
+email_002,smart,email,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,tier_unavailable: smart,False
+email_003,fast,email,span_correction,builtin,1.98,0,0,0,0,0,0.000,,,,,,True
+email_003,better,email,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,tier_unavailable: better,False
+email_003,smart,email,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,tier_unavailable: smart,False
+email_004,fast,email,span_correction,builtin,2.87,1,3,1,0,2,0.000,,,,,,True
+email_004,better,email,span_correction,builtin,0.00,0,3,0,0,3,0.000,,,,,tier_unavailable: better,False
+email_004,smart,email,span_correction,builtin,0.00,0,3,0,0,3,0.000,,,,,tier_unavailable: smart,False
+email_005,fast,email,span_correction,builtin,1.85,0,1,0,0,1,0.000,,,,,,True
+email_005,better,email,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+email_005,smart,email,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+email_006,fast,email,span_correction,builtin,2.86,1,1,1,0,0,0.000,,,,,,True
+email_006,better,email,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+email_006,smart,email,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+email_007,fast,email,span_correction,builtin,1.79,0,0,0,0,0,0.000,,,,,,True
+email_007,better,email,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,tier_unavailable: better,False
+email_007,smart,email,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,tier_unavailable: smart,False
+email_008,fast,email,span_correction,builtin,1.90,0,1,0,0,1,0.000,,,,,,True
+email_008,better,email,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+email_008,smart,email,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+github_001,fast,github,span_correction,builtin,2.28,1,1,1,0,0,0.000,,,,,,True
+github_001,better,github,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+github_001,smart,github,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+github_002,fast,github,span_correction,builtin,2.43,1,0,0,1,0,0.000,,,,,,True
+github_002,better,github,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,tier_unavailable: better,False
+github_002,smart,github,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,tier_unavailable: smart,False
+github_003,fast,github,span_correction,builtin,2.00,0,0,0,0,0,0.000,,,,,,True
+github_003,better,github,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,tier_unavailable: better,False
+github_003,smart,github,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,tier_unavailable: smart,False
+github_004,fast,github,span_correction,builtin,2.36,1,1,1,0,0,0.000,,,,,,True
+github_004,better,github,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+github_004,smart,github,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+github_005,fast,github,span_correction,builtin,2.55,1,1,1,0,0,0.000,,,,,,True
+github_005,better,github,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+github_005,smart,github,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+github_006,fast,github,span_correction,builtin,1.86,0,1,0,0,1,0.000,,,,,,True
+github_006,better,github,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+github_006,smart,github,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+github_007,fast,github,span_correction,builtin,2.50,1,1,0,1,1,0.000,,,,,,True
+github_007,better,github,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+github_007,smart,github,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+github_008,fast,github,span_correction,builtin,1.87,0,0,0,0,0,0.000,,,,,,True
+github_008,better,github,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,tier_unavailable: better,False
+github_008,smart,github,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,tier_unavailable: smart,False
+slack_001,fast,slack,span_correction,builtin,3.33,2,1,2,0,0,0.000,,,,,,True
+slack_001,better,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+slack_001,smart,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+slack_002,fast,slack,span_correction,builtin,1.83,0,0,0,0,0,0.000,,,,,,True
+slack_002,better,slack,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,tier_unavailable: better,False
+slack_002,smart,slack,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,tier_unavailable: smart,False
+slack_003,fast,slack,span_correction,builtin,2.39,1,1,1,0,0,0.000,,,,,,True
+slack_003,better,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+slack_003,smart,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+slack_004,fast,slack,span_correction,builtin,1.89,0,1,0,0,1,0.000,,,,,,True
+slack_004,better,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+slack_004,smart,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+slack_005,fast,slack,span_correction,builtin,2.02,0,1,0,0,1,0.000,,,,,,True
+slack_005,better,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+slack_005,smart,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+slack_006,fast,slack,span_correction,builtin,1.84,0,1,0,0,1,0.000,,,,,,True
+slack_006,better,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+slack_006,smart,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+slack_007,fast,slack,span_correction,builtin,1.79,0,1,0,0,1,0.000,,,,,,True
+slack_007,better,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+slack_007,smart,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+slack_008,fast,slack,span_correction,builtin,1.72,0,1,0,0,1,0.000,,,,,,True
+slack_008,better,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+slack_008,smart,slack,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+ai_chat_001,fast,ai_chat,span_correction,builtin,1.75,0,1,0,0,1,0.000,,,,,,True
+ai_chat_001,better,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+ai_chat_001,smart,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+ai_chat_002,fast,ai_chat,span_correction,builtin,1.71,0,1,0,0,1,0.000,,,,,,True
+ai_chat_002,better,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+ai_chat_002,smart,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+ai_chat_003,fast,ai_chat,span_correction,builtin,1.70,0,1,0,0,1,0.000,,,,,,True
+ai_chat_003,better,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+ai_chat_003,smart,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+ai_chat_004,fast,ai_chat,span_correction,builtin,1.69,0,1,0,0,1,0.000,,,,,,True
+ai_chat_004,better,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+ai_chat_004,smart,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+ai_chat_005,fast,ai_chat,span_correction,builtin,1.70,0,0,0,0,0,0.000,,,,,,True
+ai_chat_005,better,ai_chat,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,tier_unavailable: better,False
+ai_chat_005,smart,ai_chat,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,tier_unavailable: smart,False
+ai_chat_006,fast,ai_chat,span_correction,builtin,1.73,0,1,0,0,1,0.000,,,,,,True
+ai_chat_006,better,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+ai_chat_006,smart,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+ai_chat_007,fast,ai_chat,span_correction,builtin,1.76,0,0,0,0,0,0.000,,,,,,True
+ai_chat_007,better,ai_chat,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,tier_unavailable: better,False
+ai_chat_007,smart,ai_chat,span_correction,builtin,0.00,0,0,0,0,0,0.000,,,,,tier_unavailable: smart,False
+ai_chat_008,fast,ai_chat,span_correction,builtin,1.73,0,1,0,0,1,0.000,,,,,,True
+ai_chat_008,better,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: better,False
+ai_chat_008,smart,ai_chat,span_correction,builtin,0.00,0,1,0,0,1,0.000,,,,,tier_unavailable: smart,False
+kaggle_00000,fast,general,span_correction,kaggle_gec,1.69,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00000,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00000,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00001,fast,general,span_correction,kaggle_gec,1.67,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00001,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00001,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00002,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00002,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00002,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00003,fast,general,span_correction,kaggle_gec,1.67,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00003,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00003,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00004,fast,general,span_correction,kaggle_gec,1.66,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00004,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00004,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00005,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00005,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00005,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00006,fast,general,span_correction,kaggle_gec,1.63,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00006,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00006,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00007,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00007,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00007,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00008,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00008,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00008,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00009,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00009,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00009,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00010,fast,general,span_correction,kaggle_gec,1.66,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00010,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00010,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00011,fast,general,span_correction,kaggle_gec,1.70,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00011,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00011,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00012,fast,general,span_correction,kaggle_gec,1.67,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00012,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00012,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00013,fast,general,span_correction,kaggle_gec,1.66,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00013,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00013,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00014,fast,general,span_correction,kaggle_gec,1.65,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00014,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00014,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00015,fast,general,span_correction,kaggle_gec,1.65,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00015,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00015,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00016,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00016,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00016,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00017,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00017,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00017,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00018,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00018,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00018,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00019,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00019,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00019,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00020,fast,general,span_correction,kaggle_gec,1.66,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00020,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00020,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00021,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00021,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00021,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00022,fast,general,span_correction,kaggle_gec,1.68,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00022,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00022,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00023,fast,general,span_correction,kaggle_gec,1.66,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00023,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00023,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00024,fast,general,span_correction,kaggle_gec,1.65,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00024,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00024,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00025,fast,general,span_correction,kaggle_gec,1.66,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00025,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00025,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00026,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00026,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00026,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00027,fast,general,span_correction,kaggle_gec,1.65,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00027,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00027,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00028,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00028,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00028,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00029,fast,general,span_correction,kaggle_gec,1.63,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00029,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00029,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00030,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00030,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00030,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00031,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00031,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00031,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00032,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00032,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00032,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00033,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00033,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00033,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00034,fast,general,span_correction,kaggle_gec,1.66,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00034,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00034,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00035,fast,general,span_correction,kaggle_gec,1.62,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00035,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00035,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00036,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00036,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00036,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00037,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00037,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00037,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00038,fast,general,span_correction,kaggle_gec,1.66,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00038,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00038,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00039,fast,general,span_correction,kaggle_gec,1.63,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00039,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00039,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00040,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00040,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00040,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00041,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00041,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00041,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00042,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00042,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00042,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00043,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00043,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00043,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00044,fast,general,span_correction,kaggle_gec,1.63,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00044,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00044,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00045,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00045,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00045,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00046,fast,general,span_correction,kaggle_gec,1.65,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00046,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00046,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00047,fast,general,span_correction,kaggle_gec,1.62,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00047,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00047,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00048,fast,general,span_correction,kaggle_gec,1.66,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00048,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00048,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00049,fast,general,span_correction,kaggle_gec,1.63,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00049,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00049,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00050,fast,general,span_correction,kaggle_gec,1.66,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00050,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00050,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00051,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00051,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00051,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00052,fast,general,span_correction,kaggle_gec,1.64,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00052,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00052,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00053,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00053,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00053,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00054,fast,general,span_correction,kaggle_gec,1.68,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00054,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00054,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00055,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00055,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00055,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00056,fast,general,span_correction,kaggle_gec,1.66,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00056,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00056,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00057,fast,general,span_correction,kaggle_gec,1.66,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00057,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00057,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00058,fast,general,span_correction,kaggle_gec,1.65,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00058,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00058,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00059,fast,general,span_correction,kaggle_gec,1.65,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00059,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00059,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00060,fast,general,span_correction,kaggle_gec,1.66,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00060,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00060,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00061,fast,general,span_correction,kaggle_gec,1.63,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00061,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00061,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00062,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00062,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00062,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00063,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00063,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00063,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00064,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00064,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00064,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00065,fast,general,span_correction,kaggle_gec,1.62,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00065,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00065,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00066,fast,general,span_correction,kaggle_gec,1.62,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00066,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00066,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00067,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00067,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00067,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00068,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00068,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00068,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00069,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00069,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00069,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00070,fast,general,span_correction,kaggle_gec,1.63,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00070,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00070,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00071,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00071,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00071,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00072,fast,general,span_correction,kaggle_gec,1.65,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00072,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00072,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00073,fast,general,span_correction,kaggle_gec,1.66,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00073,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00073,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00074,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00074,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00074,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00075,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00075,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00075,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00076,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00076,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00076,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00077,fast,general,span_correction,kaggle_gec,1.68,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00077,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00077,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00078,fast,general,span_correction,kaggle_gec,1.70,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00078,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00078,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00079,fast,general,span_correction,kaggle_gec,1.67,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00079,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00079,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00080,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00080,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00080,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00081,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00081,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00081,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00082,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00082,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00082,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00083,fast,general,span_correction,kaggle_gec,1.68,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00083,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00083,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00084,fast,general,span_correction,kaggle_gec,1.69,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00084,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00084,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00085,fast,general,span_correction,kaggle_gec,1.66,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00085,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00085,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00086,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00086,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00086,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00087,fast,general,span_correction,kaggle_gec,1.65,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00087,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00087,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00088,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00088,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00088,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00089,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00089,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00089,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00090,fast,general,span_correction,kaggle_gec,1.68,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00090,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00090,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00091,fast,general,span_correction,kaggle_gec,1.67,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00091,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00091,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00092,fast,general,span_correction,kaggle_gec,1.66,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00092,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00092,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00093,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00093,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00093,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00094,fast,general,span_correction,kaggle_gec,1.66,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00094,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00094,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00095,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00095,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00095,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00096,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00096,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00096,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00097,fast,general,span_correction,kaggle_gec,1.68,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00097,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00097,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00098,fast,general,span_correction,kaggle_gec,1.66,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00098,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00098,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00099,fast,general,span_correction,kaggle_gec,1.65,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00099,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00099,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00100,fast,general,span_correction,kaggle_gec,1.65,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00100,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00100,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00101,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00101,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00101,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00102,fast,general,span_correction,kaggle_gec,1.66,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00102,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00102,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00103,fast,general,span_correction,kaggle_gec,1.68,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00103,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00103,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00104,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00104,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00104,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00105,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00105,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00105,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00106,fast,general,span_correction,kaggle_gec,1.66,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00106,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00106,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00107,fast,general,span_correction,kaggle_gec,1.66,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00107,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00107,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00108,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00108,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00108,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00109,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00109,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00109,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00110,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00110,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00110,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00111,fast,general,span_correction,kaggle_gec,1.68,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00111,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00111,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00112,fast,general,span_correction,kaggle_gec,1.66,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00112,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00112,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00113,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00113,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00113,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00114,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00114,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00114,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00115,fast,general,span_correction,kaggle_gec,1.65,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00115,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00115,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00116,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00116,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00116,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00117,fast,general,span_correction,kaggle_gec,1.65,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00117,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00117,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00118,fast,general,span_correction,kaggle_gec,1.65,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00118,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00118,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00119,fast,general,span_correction,kaggle_gec,1.68,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00119,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00119,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00120,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00120,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00120,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00121,fast,general,span_correction,kaggle_gec,1.65,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00121,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00121,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00122,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00122,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00122,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00123,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00123,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00123,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00124,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00124,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00124,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00125,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00125,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00125,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00126,fast,general,span_correction,kaggle_gec,1.63,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00126,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00126,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00127,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00127,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00127,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00128,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00128,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00128,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00129,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00129,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00129,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00130,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00130,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00130,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00131,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00131,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00131,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00132,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00132,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00132,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00133,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00133,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00133,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00134,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00134,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00134,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00135,fast,general,span_correction,kaggle_gec,1.65,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00135,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00135,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00136,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00136,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00136,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00137,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00137,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00137,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00138,fast,general,span_correction,kaggle_gec,1.63,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00138,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00138,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00139,fast,general,span_correction,kaggle_gec,1.68,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00139,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00139,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00140,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00140,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00140,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00141,fast,general,span_correction,kaggle_gec,1.66,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00141,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00141,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00142,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00142,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00142,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00143,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00143,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00143,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00144,fast,general,span_correction,kaggle_gec,1.67,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00144,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00144,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00145,fast,general,span_correction,kaggle_gec,1.67,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00145,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00145,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00146,fast,general,span_correction,kaggle_gec,1.66,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00146,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00146,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00147,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00147,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00147,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00148,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00148,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00148,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00149,fast,general,span_correction,kaggle_gec,1.66,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00149,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00149,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00150,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00150,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00150,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00151,fast,general,span_correction,kaggle_gec,1.65,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00151,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00151,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00152,fast,general,span_correction,kaggle_gec,1.63,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00152,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00152,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00153,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00153,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00153,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00154,fast,general,span_correction,kaggle_gec,1.66,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00154,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00154,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00155,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00155,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00155,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00156,fast,general,span_correction,kaggle_gec,1.66,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00156,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00156,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00157,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00157,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00157,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00158,fast,general,span_correction,kaggle_gec,1.66,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00158,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00158,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00159,fast,general,span_correction,kaggle_gec,1.66,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00159,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00159,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00160,fast,general,span_correction,kaggle_gec,1.66,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00160,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00160,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00161,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00161,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00161,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00162,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00162,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00162,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00163,fast,general,span_correction,kaggle_gec,1.63,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00163,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00163,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00164,fast,general,span_correction,kaggle_gec,1.66,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00164,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00164,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00165,fast,general,span_correction,kaggle_gec,1.66,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00165,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00165,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00166,fast,general,span_correction,kaggle_gec,1.65,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00166,better,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: better,False
+kaggle_00166,smart,general,span_correction,kaggle_gec,0.00,0,3,0,0,3,0.000,,,,Word Order,tier_unavailable: smart,False
+kaggle_00167,fast,general,span_correction,kaggle_gec,1.66,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00167,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00167,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00168,fast,general,span_correction,kaggle_gec,1.62,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00168,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00168,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00169,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00169,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00169,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00170,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00170,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: better,False
+kaggle_00170,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Verb Tense,tier_unavailable: smart,False
+kaggle_00171,fast,general,span_correction,kaggle_gec,1.66,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00171,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00171,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00172,fast,general,span_correction,kaggle_gec,1.68,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00172,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00172,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00173,fast,general,span_correction,kaggle_gec,1.65,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00173,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00173,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00174,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00174,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00174,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00175,fast,general,span_correction,kaggle_gec,1.65,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00175,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00175,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00176,fast,general,span_correction,kaggle_gec,1.71,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00176,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00176,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00177,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00177,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00177,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00178,fast,general,span_correction,kaggle_gec,1.65,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00178,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00178,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00179,fast,general,span_correction,kaggle_gec,1.66,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00179,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00179,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00180,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00180,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00180,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00181,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00181,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00181,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00182,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00182,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00182,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00183,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00183,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00183,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00184,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00184,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00184,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00185,fast,general,span_correction,kaggle_gec,1.62,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00185,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: better,False
+kaggle_00185,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Noun Form,tier_unavailable: smart,False
+kaggle_00186,fast,general,span_correction,kaggle_gec,1.62,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00186,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00186,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00187,fast,general,span_correction,kaggle_gec,1.63,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00187,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00187,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00188,fast,general,span_correction,kaggle_gec,1.66,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00188,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00188,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00189,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00189,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00189,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00190,fast,general,span_correction,kaggle_gec,1.63,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00190,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00190,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00191,fast,general,span_correction,kaggle_gec,1.63,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00191,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: better,False
+kaggle_00191,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,tier_unavailable: smart,False
+kaggle_00192,fast,general,span_correction,kaggle_gec,1.62,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00192,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00192,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00193,fast,general,span_correction,kaggle_gec,1.64,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00193,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00193,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00194,fast,general,span_correction,kaggle_gec,1.62,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00194,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: better,False
+kaggle_00194,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Pronoun,tier_unavailable: smart,False
+kaggle_00195,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00195,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00195,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00196,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00196,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00196,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00197,fast,general,span_correction,kaggle_gec,1.65,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00197,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00197,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+kaggle_00198,fast,general,span_correction,kaggle_gec,1.64,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00198,better,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: better,False
+kaggle_00198,smart,general,span_correction,kaggle_gec,0.00,0,1,0,0,1,0.000,,,,Article,tier_unavailable: smart,False
+kaggle_00199,fast,general,span_correction,kaggle_gec,1.67,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00199,better,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: better,False
+kaggle_00199,smart,general,span_correction,kaggle_gec,0.00,0,2,0,0,2,0.000,,,,Preposition,tier_unavailable: smart,False
+uci_00000,fast,general,tone,uci_sentiment,1.79,0,0,0,0,0,0.000,,positive,,,,True
+uci_00000,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00000,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00001,fast,general,tone,uci_sentiment,1.63,0,0,0,0,0,0.000,,positive,,,,True
+uci_00001,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00001,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00002,fast,general,tone,uci_sentiment,1.70,0,0,0,0,0,0.000,,positive,,,,True
+uci_00002,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00002,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00003,fast,general,tone,uci_sentiment,1.76,0,0,0,0,0,0.000,,positive,,,,True
+uci_00003,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00003,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00004,fast,general,tone,uci_sentiment,1.63,0,0,0,0,0,0.000,,positive,,,,True
+uci_00004,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00004,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00005,fast,general,tone,uci_sentiment,1.65,0,0,0,0,0,0.000,,negative,,,,True
+uci_00005,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00005,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00006,fast,general,tone,uci_sentiment,2.27,1,0,0,1,0,0.000,,negative,,,,True
+uci_00006,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00006,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00007,fast,general,tone,uci_sentiment,1.66,0,0,0,0,0,0.000,,negative,,,,True
+uci_00007,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00007,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00008,fast,general,tone,uci_sentiment,1.75,0,0,0,0,0,0.000,,negative,,,,True
+uci_00008,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00008,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00009,fast,general,tone,uci_sentiment,1.69,0,0,0,0,0,0.000,,negative,,,,True
+uci_00009,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00009,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00010,fast,general,tone,uci_sentiment,1.74,0,0,0,0,0,0.000,,negative,,,,True
+uci_00010,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00010,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00011,fast,general,tone,uci_sentiment,1.81,0,0,0,0,0,0.000,,positive,,,,True
+uci_00011,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00011,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00012,fast,general,tone,uci_sentiment,1.72,0,0,0,0,0,0.000,,negative,,,,True
+uci_00012,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00012,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00013,fast,general,tone,uci_sentiment,1.68,0,0,0,0,0,0.000,,positive,,,,True
+uci_00013,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00013,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00014,fast,general,tone,uci_sentiment,1.84,0,0,0,0,0,0.000,,positive,,,,True
+uci_00014,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00014,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00015,fast,general,tone,uci_sentiment,1.74,0,0,0,0,0,0.000,,negative,,,,True
+uci_00015,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00015,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00016,fast,general,tone,uci_sentiment,3.31,2,0,0,2,0,0.000,,positive,,,,True
+uci_00016,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00016,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00017,fast,general,tone,uci_sentiment,1.70,0,0,0,0,0,0.000,,positive,,,,True
+uci_00017,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00017,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00018,fast,general,tone,uci_sentiment,1.65,0,0,0,0,0,0.000,,positive,,,,True
+uci_00018,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00018,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00019,fast,general,tone,uci_sentiment,4.25,1,0,0,1,0,0.000,,positive,,,,True
+uci_00019,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00019,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00020,fast,general,tone,uci_sentiment,1.83,0,0,0,0,0,0.000,,negative,,,,True
+uci_00020,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00020,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00021,fast,general,tone,uci_sentiment,1.76,0,0,0,0,0,0.000,,positive,,,,True
+uci_00021,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00021,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00022,fast,general,tone,uci_sentiment,1.60,0,0,0,0,0,0.000,,positive,,,,True
+uci_00022,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00022,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00023,fast,general,tone,uci_sentiment,1.62,0,0,0,0,0,0.000,,negative,,,,True
+uci_00023,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00023,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00024,fast,general,tone,uci_sentiment,2.93,1,0,0,1,0,0.000,,negative,,,,True
+uci_00024,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00024,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00025,fast,general,tone,uci_sentiment,1.66,0,0,0,0,0,0.000,,negative,,,,True
+uci_00025,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00025,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00026,fast,general,tone,uci_sentiment,1.78,0,0,0,0,0,0.000,,negative,,,,True
+uci_00026,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00026,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00027,fast,general,tone,uci_sentiment,1.71,0,0,0,0,0,0.000,,negative,,,,True
+uci_00027,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00027,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00028,fast,general,tone,uci_sentiment,1.78,0,0,0,0,0,0.000,,negative,,,,True
+uci_00028,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00028,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00029,fast,general,tone,uci_sentiment,1.58,0,0,0,0,0,0.000,,positive,,,,True
+uci_00029,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00029,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00030,fast,general,tone,uci_sentiment,1.78,0,0,0,0,0,0.000,,positive,,,,True
+uci_00030,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00030,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00031,fast,general,tone,uci_sentiment,1.67,0,0,0,0,0,0.000,,positive,,,,True
+uci_00031,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00031,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00032,fast,general,tone,uci_sentiment,2.52,1,0,0,1,0,0.000,,positive,,,,True
+uci_00032,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00032,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00033,fast,general,tone,uci_sentiment,1.85,0,0,0,0,0,0.000,,positive,,,,True
+uci_00033,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00033,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00034,fast,general,tone,uci_sentiment,1.69,0,0,0,0,0,0.000,,positive,,,,True
+uci_00034,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00034,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00035,fast,general,tone,uci_sentiment,3.32,1,0,0,1,0,0.000,,positive,,,,True
+uci_00035,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00035,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00036,fast,general,tone,uci_sentiment,1.82,0,0,0,0,0,0.000,,positive,,,,True
+uci_00036,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00036,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00037,fast,general,tone,uci_sentiment,1.72,0,0,0,0,0,0.000,,positive,,,,True
+uci_00037,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00037,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00038,fast,general,tone,uci_sentiment,1.62,0,0,0,0,0,0.000,,positive,,,,True
+uci_00038,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00038,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00039,fast,general,tone,uci_sentiment,1.75,0,0,0,0,0,0.000,,positive,,,,True
+uci_00039,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00039,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00040,fast,general,tone,uci_sentiment,1.72,0,0,0,0,0,0.000,,negative,,,,True
+uci_00040,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00040,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00041,fast,general,tone,uci_sentiment,3.82,3,0,0,3,0,0.000,,negative,,,,True
+uci_00041,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00041,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00042,fast,general,tone,uci_sentiment,2.85,1,0,0,1,0,0.000,,positive,,,,True
+uci_00042,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00042,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00043,fast,general,tone,uci_sentiment,1.81,0,0,0,0,0,0.000,,negative,,,,True
+uci_00043,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00043,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00044,fast,general,tone,uci_sentiment,1.65,0,0,0,0,0,0.000,,negative,,,,True
+uci_00044,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00044,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00045,fast,general,tone,uci_sentiment,1.76,0,0,0,0,0,0.000,,negative,,,,True
+uci_00045,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00045,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00046,fast,general,tone,uci_sentiment,1.66,0,0,0,0,0,0.000,,negative,,,,True
+uci_00046,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00046,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00047,fast,general,tone,uci_sentiment,3.07,2,0,0,2,0,0.000,,negative,,,,True
+uci_00047,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00047,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00048,fast,general,tone,uci_sentiment,1.79,0,0,0,0,0,0.000,,positive,,,,True
+uci_00048,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00048,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00049,fast,general,tone,uci_sentiment,1.69,0,0,0,0,0,0.000,,negative,,,,True
+uci_00049,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00049,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00050,fast,general,tone,uci_sentiment,1.71,0,0,0,0,0,0.000,,negative,,,,True
+uci_00050,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00050,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00051,fast,general,tone,uci_sentiment,1.66,0,0,0,0,0,0.000,,positive,,,,True
+uci_00051,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00051,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00052,fast,general,tone,uci_sentiment,5.42,2,0,0,2,0,0.000,,positive,,,,True
+uci_00052,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00052,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00053,fast,general,tone,uci_sentiment,1.72,0,0,0,0,0,0.000,,negative,,,,True
+uci_00053,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00053,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00054,fast,general,tone,uci_sentiment,1.65,0,0,0,0,0,0.000,,negative,,,,True
+uci_00054,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00054,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00055,fast,general,tone,uci_sentiment,1.67,0,0,0,0,0,0.000,,positive,,,,True
+uci_00055,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00055,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00056,fast,general,tone,uci_sentiment,1.80,0,0,0,0,0,0.000,,negative,,,,True
+uci_00056,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00056,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00057,fast,general,tone,uci_sentiment,1.63,0,0,0,0,0,0.000,,negative,,,,True
+uci_00057,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00057,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00058,fast,general,tone,uci_sentiment,1.66,0,0,0,0,0,0.000,,positive,,,,True
+uci_00058,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00058,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00059,fast,general,tone,uci_sentiment,5.29,3,0,0,3,0,0.000,,positive,,,,True
+uci_00059,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00059,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00060,fast,general,tone,uci_sentiment,1.71,0,0,0,0,0,0.000,,negative,,,,True
+uci_00060,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00060,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00061,fast,general,tone,uci_sentiment,2.80,1,0,0,1,0,0.000,,negative,,,,True
+uci_00061,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00061,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00062,fast,general,tone,uci_sentiment,2.72,2,0,0,2,0,0.000,,negative,,,,True
+uci_00062,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00062,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00063,fast,general,tone,uci_sentiment,2.32,1,0,0,1,0,0.000,,positive,,,,True
+uci_00063,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00063,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00064,fast,general,tone,uci_sentiment,1.73,0,0,0,0,0,0.000,,positive,,,,True
+uci_00064,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00064,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00065,fast,general,tone,uci_sentiment,1.76,0,0,0,0,0,0.000,,negative,,,,True
+uci_00065,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00065,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00066,fast,general,tone,uci_sentiment,1.67,0,0,0,0,0,0.000,,positive,,,,True
+uci_00066,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00066,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00067,fast,general,tone,uci_sentiment,4.78,3,0,0,3,0,0.000,,positive,,,,True
+uci_00067,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00067,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00068,fast,general,tone,uci_sentiment,1.75,0,0,0,0,0,0.000,,negative,,,,True
+uci_00068,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00068,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00069,fast,general,tone,uci_sentiment,1.84,0,0,0,0,0,0.000,,negative,,,,True
+uci_00069,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00069,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00070,fast,general,tone,uci_sentiment,1.81,0,0,0,0,0,0.000,,negative,,,,True
+uci_00070,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00070,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00071,fast,general,tone,uci_sentiment,1.72,0,0,0,0,0,0.000,,positive,,,,True
+uci_00071,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00071,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00072,fast,general,tone,uci_sentiment,1.67,0,0,0,0,0,0.000,,positive,,,,True
+uci_00072,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00072,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00073,fast,general,tone,uci_sentiment,1.63,0,0,0,0,0,0.000,,positive,,,,True
+uci_00073,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00073,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00074,fast,general,tone,uci_sentiment,1.68,0,0,0,0,0,0.000,,positive,,,,True
+uci_00074,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00074,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00075,fast,general,tone,uci_sentiment,1.77,0,0,0,0,0,0.000,,positive,,,,True
+uci_00075,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00075,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00076,fast,general,tone,uci_sentiment,1.76,0,0,0,0,0,0.000,,negative,,,,True
+uci_00076,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00076,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00077,fast,general,tone,uci_sentiment,1.74,0,0,0,0,0,0.000,,positive,,,,True
+uci_00077,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00077,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00078,fast,general,tone,uci_sentiment,1.81,0,0,0,0,0,0.000,,negative,,,,True
+uci_00078,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00078,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00079,fast,general,tone,uci_sentiment,1.77,0,0,0,0,0,0.000,,positive,,,,True
+uci_00079,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00079,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00080,fast,general,tone,uci_sentiment,1.66,0,0,0,0,0,0.000,,negative,,,,True
+uci_00080,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00080,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00081,fast,general,tone,uci_sentiment,2.89,1,0,0,1,0,0.000,,negative,,,,True
+uci_00081,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00081,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00082,fast,general,tone,uci_sentiment,1.65,0,0,0,0,0,0.000,,positive,,,,True
+uci_00082,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00082,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00083,fast,general,tone,uci_sentiment,1.70,0,0,0,0,0,0.000,,positive,,,,True
+uci_00083,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00083,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00084,fast,general,tone,uci_sentiment,1.69,0,0,0,0,0,0.000,,positive,,,,True
+uci_00084,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00084,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00085,fast,general,tone,uci_sentiment,1.69,0,0,0,0,0,0.000,,negative,,,,True
+uci_00085,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00085,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00086,fast,general,tone,uci_sentiment,1.89,0,0,0,0,0,0.000,,positive,,,,True
+uci_00086,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00086,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00087,fast,general,tone,uci_sentiment,1.71,0,0,0,0,0,0.000,,negative,,,,True
+uci_00087,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00087,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00088,fast,general,tone,uci_sentiment,3.11,1,0,0,1,0,0.000,,positive,,,,True
+uci_00088,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00088,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00089,fast,general,tone,uci_sentiment,1.76,0,0,0,0,0,0.000,,positive,,,,True
+uci_00089,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00089,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00090,fast,general,tone,uci_sentiment,1.86,0,0,0,0,0,0.000,,negative,,,,True
+uci_00090,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00090,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00091,fast,general,tone,uci_sentiment,1.69,0,0,0,0,0,0.000,,positive,,,,True
+uci_00091,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00091,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00092,fast,general,tone,uci_sentiment,1.81,0,0,0,0,0,0.000,,negative,,,,True
+uci_00092,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00092,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00093,fast,general,tone,uci_sentiment,1.71,0,0,0,0,0,0.000,,negative,,,,True
+uci_00093,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00093,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00094,fast,general,tone,uci_sentiment,1.75,0,0,0,0,0,0.000,,positive,,,,True
+uci_00094,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00094,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00095,fast,general,tone,uci_sentiment,3.13,1,0,0,1,0,0.000,,positive,,,,True
+uci_00095,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00095,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00096,fast,general,tone,uci_sentiment,1.76,0,0,0,0,0,0.000,,negative,,,,True
+uci_00096,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00096,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00097,fast,general,tone,uci_sentiment,1.69,0,0,0,0,0,0.000,,negative,,,,True
+uci_00097,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00097,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00098,fast,general,tone,uci_sentiment,1.66,0,0,0,0,0,0.000,,negative,,,,True
+uci_00098,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00098,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00099,fast,general,tone,uci_sentiment,1.72,0,0,0,0,0,0.000,,negative,,,,True
+uci_00099,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00099,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00100,fast,general,tone,uci_sentiment,2.98,1,0,0,1,0,0.000,,negative,,,,True
+uci_00100,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00100,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00101,fast,general,tone,uci_sentiment,1.80,0,0,0,0,0,0.000,,positive,,,,True
+uci_00101,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00101,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00102,fast,general,tone,uci_sentiment,1.72,0,0,0,0,0,0.000,,positive,,,,True
+uci_00102,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00102,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00103,fast,general,tone,uci_sentiment,1.73,0,0,0,0,0,0.000,,negative,,,,True
+uci_00103,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00103,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00104,fast,general,tone,uci_sentiment,1.74,0,0,0,0,0,0.000,,negative,,,,True
+uci_00104,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00104,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00105,fast,general,tone,uci_sentiment,1.74,0,0,0,0,0,0.000,,negative,,,,True
+uci_00105,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00105,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00106,fast,general,tone,uci_sentiment,1.65,0,0,0,0,0,0.000,,negative,,,,True
+uci_00106,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00106,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00107,fast,general,tone,uci_sentiment,1.76,0,0,0,0,0,0.000,,positive,,,,True
+uci_00107,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00107,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00108,fast,general,tone,uci_sentiment,1.73,0,0,0,0,0,0.000,,positive,,,,True
+uci_00108,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00108,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00109,fast,general,tone,uci_sentiment,1.75,0,0,0,0,0,0.000,,negative,,,,True
+uci_00109,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00109,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00110,fast,general,tone,uci_sentiment,1.71,0,0,0,0,0,0.000,,positive,,,,True
+uci_00110,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00110,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00111,fast,general,tone,uci_sentiment,2.36,1,0,0,1,0,0.000,,negative,,,,True
+uci_00111,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00111,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00112,fast,general,tone,uci_sentiment,2.70,1,0,0,1,0,0.000,,positive,,,,True
+uci_00112,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00112,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00113,fast,general,tone,uci_sentiment,1.67,0,0,0,0,0,0.000,,positive,,,,True
+uci_00113,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00113,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00114,fast,general,tone,uci_sentiment,1.72,0,0,0,0,0,0.000,,positive,,,,True
+uci_00114,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00114,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00115,fast,general,tone,uci_sentiment,1.80,0,0,0,0,0,0.000,,negative,,,,True
+uci_00115,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00115,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00116,fast,general,tone,uci_sentiment,2.83,1,0,0,1,0,0.000,,negative,,,,True
+uci_00116,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00116,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00117,fast,general,tone,uci_sentiment,1.77,0,0,0,0,0,0.000,,negative,,,,True
+uci_00117,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00117,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00118,fast,general,tone,uci_sentiment,1.85,0,0,0,0,0,0.000,,negative,,,,True
+uci_00118,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00118,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00119,fast,general,tone,uci_sentiment,1.74,0,0,0,0,0,0.000,,negative,,,,True
+uci_00119,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00119,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00120,fast,general,tone,uci_sentiment,2.54,1,0,0,1,0,0.000,,positive,,,,True
+uci_00120,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00120,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00121,fast,general,tone,uci_sentiment,2.55,1,0,0,1,0,0.000,,positive,,,,True
+uci_00121,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00121,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00122,fast,general,tone,uci_sentiment,1.70,0,0,0,0,0,0.000,,negative,,,,True
+uci_00122,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00122,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00123,fast,general,tone,uci_sentiment,1.79,0,0,0,0,0,0.000,,negative,,,,True
+uci_00123,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00123,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00124,fast,general,tone,uci_sentiment,1.67,0,0,0,0,0,0.000,,negative,,,,True
+uci_00124,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00124,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00125,fast,general,tone,uci_sentiment,1.73,0,0,0,0,0,0.000,,positive,,,,True
+uci_00125,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00125,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00126,fast,general,tone,uci_sentiment,2.14,1,0,0,1,0,0.000,,negative,,,,True
+uci_00126,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00126,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00127,fast,general,tone,uci_sentiment,1.64,0,0,0,0,0,0.000,,negative,,,,True
+uci_00127,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00127,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00128,fast,general,tone,uci_sentiment,1.67,0,0,0,0,0,0.000,,negative,,,,True
+uci_00128,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00128,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00129,fast,general,tone,uci_sentiment,1.72,0,0,0,0,0,0.000,,negative,,,,True
+uci_00129,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00129,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00130,fast,general,tone,uci_sentiment,1.76,0,0,0,0,0,0.000,,negative,,,,True
+uci_00130,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00130,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00131,fast,general,tone,uci_sentiment,1.68,0,0,0,0,0,0.000,,negative,,,,True
+uci_00131,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00131,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00132,fast,general,tone,uci_sentiment,1.63,0,0,0,0,0,0.000,,positive,,,,True
+uci_00132,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00132,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00133,fast,general,tone,uci_sentiment,2.48,1,0,0,1,0,0.000,,negative,,,,True
+uci_00133,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00133,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00134,fast,general,tone,uci_sentiment,1.87,0,0,0,0,0,0.000,,positive,,,,True
+uci_00134,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00134,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00135,fast,general,tone,uci_sentiment,2.92,1,0,0,1,0,0.000,,negative,,,,True
+uci_00135,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00135,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00136,fast,general,tone,uci_sentiment,1.79,0,0,0,0,0,0.000,,negative,,,,True
+uci_00136,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00136,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00137,fast,general,tone,uci_sentiment,1.93,0,0,0,0,0,0.000,,negative,,,,True
+uci_00137,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00137,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00138,fast,general,tone,uci_sentiment,1.93,0,0,0,0,0,0.000,,negative,,,,True
+uci_00138,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00138,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00139,fast,general,tone,uci_sentiment,1.85,0,0,0,0,0,0.000,,positive,,,,True
+uci_00139,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00139,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00140,fast,general,tone,uci_sentiment,1.79,0,0,0,0,0,0.000,,negative,,,,True
+uci_00140,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00140,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00141,fast,general,tone,uci_sentiment,1.74,0,0,0,0,0,0.000,,negative,,,,True
+uci_00141,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00141,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00142,fast,general,tone,uci_sentiment,1.71,0,0,0,0,0,0.000,,negative,,,,True
+uci_00142,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00142,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00143,fast,general,tone,uci_sentiment,1.80,0,0,0,0,0,0.000,,negative,,,,True
+uci_00143,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00143,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00144,fast,general,tone,uci_sentiment,1.74,0,0,0,0,0,0.000,,negative,,,,True
+uci_00144,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00144,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00145,fast,general,tone,uci_sentiment,2.32,1,0,0,1,0,0.000,,negative,,,,True
+uci_00145,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00145,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00146,fast,general,tone,uci_sentiment,1.79,0,0,0,0,0,0.000,,positive,,,,True
+uci_00146,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00146,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00147,fast,general,tone,uci_sentiment,1.74,0,0,0,0,0,0.000,,negative,,,,True
+uci_00147,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00147,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00148,fast,general,tone,uci_sentiment,1.73,0,0,0,0,0,0.000,,negative,,,,True
+uci_00148,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00148,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00149,fast,general,tone,uci_sentiment,3.22,1,0,0,1,0,0.000,,positive,,,,True
+uci_00149,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00149,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00150,fast,general,tone,uci_sentiment,1.66,0,0,0,0,0,0.000,,positive,,,,True
+uci_00150,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00150,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00151,fast,general,tone,uci_sentiment,1.63,0,0,0,0,0,0.000,,negative,,,,True
+uci_00151,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00151,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00152,fast,general,tone,uci_sentiment,1.69,0,0,0,0,0,0.000,,negative,,,,True
+uci_00152,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00152,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00153,fast,general,tone,uci_sentiment,1.88,0,0,0,0,0,0.000,,positive,,,,True
+uci_00153,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00153,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00154,fast,general,tone,uci_sentiment,1.86,0,0,0,0,0,0.000,,negative,,,,True
+uci_00154,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00154,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00155,fast,general,tone,uci_sentiment,1.85,0,0,0,0,0,0.000,,positive,,,,True
+uci_00155,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00155,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00156,fast,general,tone,uci_sentiment,1.66,0,0,0,0,0,0.000,,negative,,,,True
+uci_00156,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00156,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00157,fast,general,tone,uci_sentiment,1.71,0,0,0,0,0,0.000,,negative,,,,True
+uci_00157,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00157,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00158,fast,general,tone,uci_sentiment,2.66,1,0,0,1,0,0.000,,positive,,,,True
+uci_00158,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00158,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00159,fast,general,tone,uci_sentiment,1.68,0,0,0,0,0,0.000,,positive,,,,True
+uci_00159,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00159,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00160,fast,general,tone,uci_sentiment,1.80,0,0,0,0,0,0.000,,negative,,,,True
+uci_00160,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00160,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00161,fast,general,tone,uci_sentiment,1.69,0,0,0,0,0,0.000,,negative,,,,True
+uci_00161,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00161,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00162,fast,general,tone,uci_sentiment,1.65,0,0,0,0,0,0.000,,negative,,,,True
+uci_00162,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00162,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00163,fast,general,tone,uci_sentiment,1.81,0,0,0,0,0,0.000,,negative,,,,True
+uci_00163,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00163,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00164,fast,general,tone,uci_sentiment,1.78,0,0,0,0,0,0.000,,positive,,,,True
+uci_00164,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00164,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00165,fast,general,tone,uci_sentiment,1.70,0,0,0,0,0,0.000,,positive,,,,True
+uci_00165,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00165,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00166,fast,general,tone,uci_sentiment,3.10,1,0,0,1,0,0.000,,negative,,,,True
+uci_00166,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00166,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00167,fast,general,tone,uci_sentiment,1.86,0,0,0,0,0,0.000,,negative,,,,True
+uci_00167,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00167,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00168,fast,general,tone,uci_sentiment,1.67,0,0,0,0,0,0.000,,negative,,,,True
+uci_00168,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00168,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00169,fast,general,tone,uci_sentiment,1.74,0,0,0,0,0,0.000,,negative,,,,True
+uci_00169,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00169,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00170,fast,general,tone,uci_sentiment,1.60,0,0,0,0,0,0.000,,positive,,,,True
+uci_00170,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00170,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00171,fast,general,tone,uci_sentiment,1.67,0,0,0,0,0,0.000,,negative,,,,True
+uci_00171,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00171,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00172,fast,general,tone,uci_sentiment,1.82,0,0,0,0,0,0.000,,negative,,,,True
+uci_00172,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00172,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00173,fast,general,tone,uci_sentiment,1.73,0,0,0,0,0,0.000,,positive,,,,True
+uci_00173,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00173,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00174,fast,general,tone,uci_sentiment,1.66,0,0,0,0,0,0.000,,positive,,,,True
+uci_00174,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00174,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00175,fast,general,tone,uci_sentiment,1.79,0,0,0,0,0,0.000,,positive,,,,True
+uci_00175,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00175,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00176,fast,general,tone,uci_sentiment,1.61,0,0,0,0,0,0.000,,negative,,,,True
+uci_00176,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00176,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00177,fast,general,tone,uci_sentiment,2.21,1,0,0,1,0,0.000,,positive,,,,True
+uci_00177,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00177,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00178,fast,general,tone,uci_sentiment,1.80,0,0,0,0,0,0.000,,negative,,,,True
+uci_00178,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00178,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00179,fast,general,tone,uci_sentiment,1.67,0,0,0,0,0,0.000,,positive,,,,True
+uci_00179,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00179,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00180,fast,general,tone,uci_sentiment,4.72,2,0,0,2,0,0.000,,negative,,,,True
+uci_00180,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00180,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00181,fast,general,tone,uci_sentiment,1.73,0,0,0,0,0,0.000,,positive,,,,True
+uci_00181,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00181,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00182,fast,general,tone,uci_sentiment,1.72,0,0,0,0,0,0.000,,negative,,,,True
+uci_00182,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00182,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00183,fast,general,tone,uci_sentiment,2.89,1,0,0,1,0,0.000,,negative,,,,True
+uci_00183,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00183,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00184,fast,general,tone,uci_sentiment,1.66,0,0,0,0,0,0.000,,positive,,,,True
+uci_00184,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00184,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00185,fast,general,tone,uci_sentiment,1.78,0,0,0,0,0,0.000,,positive,,,,True
+uci_00185,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00185,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00186,fast,general,tone,uci_sentiment,1.81,0,0,0,0,0,0.000,,positive,,,,True
+uci_00186,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00186,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00187,fast,general,tone,uci_sentiment,1.65,0,0,0,0,0,0.000,,positive,,,,True
+uci_00187,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00187,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00188,fast,general,tone,uci_sentiment,1.63,0,0,0,0,0,0.000,,positive,,,,True
+uci_00188,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00188,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00189,fast,general,tone,uci_sentiment,1.69,0,0,0,0,0,0.000,,positive,,,,True
+uci_00189,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00189,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00190,fast,general,tone,uci_sentiment,1.63,0,0,0,0,0,0.000,,positive,,,,True
+uci_00190,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00190,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00191,fast,general,tone,uci_sentiment,1.64,0,0,0,0,0,0.000,,positive,,,,True
+uci_00191,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00191,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00192,fast,general,tone,uci_sentiment,1.72,0,0,0,0,0,0.000,,negative,,,,True
+uci_00192,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00192,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00193,fast,general,tone,uci_sentiment,1.74,0,0,0,0,0,0.000,,positive,,,,True
+uci_00193,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00193,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00194,fast,general,tone,uci_sentiment,1.81,0,0,0,0,0,0.000,,positive,,,,True
+uci_00194,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00194,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00195,fast,general,tone,uci_sentiment,1.77,0,0,0,0,0,0.000,,negative,,,,True
+uci_00195,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00195,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00196,fast,general,tone,uci_sentiment,2.43,1,0,0,1,0,0.000,,positive,,,,True
+uci_00196,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: better,False
+uci_00196,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,positive,,,tier_unavailable: smart,False
+uci_00197,fast,general,tone,uci_sentiment,1.70,0,0,0,0,0,0.000,,negative,,,,True
+uci_00197,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00197,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00198,fast,general,tone,uci_sentiment,1.83,0,0,0,0,0,0.000,,negative,,,,True
+uci_00198,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00198,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False
+uci_00199,fast,general,tone,uci_sentiment,1.81,0,0,0,0,0,0.000,,negative,,,,True
+uci_00199,better,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: better,False
+uci_00199,smart,general,tone,uci_sentiment,0.00,0,0,0,0,0,0.000,,negative,,,tier_unavailable: smart,False

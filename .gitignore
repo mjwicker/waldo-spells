@@ -18,3 +18,9 @@ models/
 
 # Session logs and audit data (runtime, not source)
 waldospells_data/
+
+# Python virtual environment — machine-local, never commit
+venv/
+
+# Downloaded research datasets (large, third-party) — not source, regenerate locally
+data_sources/

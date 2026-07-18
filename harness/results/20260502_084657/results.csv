@@ -1,0 +1,133 @@
+item_id,tier,input_type,task,source,latency_ms,n_corrections,n_expected,tp,fp,fn,string_match_rate,detected_input_type,expected_label,predicted_label,error_type,error,available
+email_001,fast,email,span_correction,builtin,18.56,2,2,1,1,1,0.000,,,,,,True
+email_002,fast,email,span_correction,builtin,0.96,0,0,0,0,0,0.000,,,,,,True
+email_003,fast,email,span_correction,builtin,0.94,0,0,0,0,0,0.000,,,,,,True
+email_004,fast,email,span_correction,builtin,1.61,1,3,1,0,2,0.000,,,,,,True
+email_005,fast,email,span_correction,builtin,0.96,0,1,0,0,1,0.000,,,,,,True
+email_006,fast,email,span_correction,builtin,1.54,1,1,1,0,0,0.000,,,,,,True
+email_007,fast,email,span_correction,builtin,0.88,0,0,0,0,0,0.000,,,,,,True
+email_008,fast,email,span_correction,builtin,0.90,0,1,0,0,1,0.000,,,,,,True
+github_001,fast,github,span_correction,builtin,1.28,1,1,1,0,0,0.000,,,,,,True
+github_002,fast,github,span_correction,builtin,1.43,1,0,0,1,0,0.000,,,,,,True
+github_003,fast,github,span_correction,builtin,0.86,0,0,0,0,0,0.000,,,,,,True
+github_004,fast,github,span_correction,builtin,1.30,1,1,1,0,0,0.000,,,,,,True
+github_005,fast,github,span_correction,builtin,1.43,1,1,1,0,0,0.000,,,,,,True
+github_006,fast,github,span_correction,builtin,0.86,0,1,0,0,1,0.000,,,,,,True
+github_007,fast,github,span_correction,builtin,1.42,1,1,0,1,1,0.000,,,,,,True
+github_008,fast,github,span_correction,builtin,0.90,0,0,0,0,0,0.000,,,,,,True
+slack_001,fast,slack,span_correction,builtin,2.21,2,1,2,0,0,0.000,,,,,,True
+slack_002,fast,slack,span_correction,builtin,0.78,0,0,0,0,0,0.000,,,,,,True
+slack_003,fast,slack,span_correction,builtin,1.35,1,1,1,0,0,0.000,,,,,,True
+slack_004,fast,slack,span_correction,builtin,0.88,0,1,0,0,1,0.000,,,,,,True
+slack_005,fast,slack,span_correction,builtin,0.88,0,1,0,0,1,0.000,,,,,,True
+slack_006,fast,slack,span_correction,builtin,0.90,0,1,0,0,1,0.000,,,,,,True
+slack_007,fast,slack,span_correction,builtin,0.90,0,1,0,0,1,0.000,,,,,,True
+slack_008,fast,slack,span_correction,builtin,0.88,0,1,0,0,1,0.000,,,,,,True
+ai_chat_001,fast,ai_chat,span_correction,builtin,0.91,0,1,0,0,1,0.000,,,,,,True
+ai_chat_002,fast,ai_chat,span_correction,builtin,0.83,0,1,0,0,1,0.000,,,,,,True
+ai_chat_003,fast,ai_chat,span_correction,builtin,0.85,0,1,0,0,1,0.000,,,,,,True
+ai_chat_004,fast,ai_chat,span_correction,builtin,0.84,0,1,0,0,1,0.000,,,,,,True
+ai_chat_005,fast,ai_chat,span_correction,builtin,0.85,0,0,0,0,0,0.000,,,,,,True
+ai_chat_006,fast,ai_chat,span_correction,builtin,0.89,0,1,0,0,1,0.000,,,,,,True
+ai_chat_007,fast,ai_chat,span_correction,builtin,0.89,0,0,0,0,0,0.000,,,,,,True
+ai_chat_008,fast,ai_chat,span_correction,builtin,0.86,0,1,0,0,1,0.000,,,,,,True
+kaggle_00000,fast,general,span_correction,kaggle_gec,0.79,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00001,fast,general,span_correction,kaggle_gec,0.82,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00002,fast,general,span_correction,kaggle_gec,0.82,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00003,fast,general,span_correction,kaggle_gec,0.80,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00004,fast,general,span_correction,kaggle_gec,0.83,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00005,fast,general,span_correction,kaggle_gec,0.78,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00006,fast,general,span_correction,kaggle_gec,0.79,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00007,fast,general,span_correction,kaggle_gec,0.83,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00008,fast,general,span_correction,kaggle_gec,0.82,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00009,fast,general,span_correction,kaggle_gec,0.79,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00010,fast,general,span_correction,kaggle_gec,0.79,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00011,fast,general,span_correction,kaggle_gec,0.79,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00012,fast,general,span_correction,kaggle_gec,0.79,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00013,fast,general,span_correction,kaggle_gec,0.78,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00014,fast,general,span_correction,kaggle_gec,0.82,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00015,fast,general,span_correction,kaggle_gec,0.81,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00016,fast,general,span_correction,kaggle_gec,0.81,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00017,fast,general,span_correction,kaggle_gec,0.83,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00018,fast,general,span_correction,kaggle_gec,0.78,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00019,fast,general,span_correction,kaggle_gec,0.83,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00020,fast,general,span_correction,kaggle_gec,0.81,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00021,fast,general,span_correction,kaggle_gec,0.83,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00022,fast,general,span_correction,kaggle_gec,0.79,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00023,fast,general,span_correction,kaggle_gec,0.79,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00024,fast,general,span_correction,kaggle_gec,0.78,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00025,fast,general,span_correction,kaggle_gec,0.81,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00026,fast,general,span_correction,kaggle_gec,0.82,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00027,fast,general,span_correction,kaggle_gec,0.79,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00028,fast,general,span_correction,kaggle_gec,0.79,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00029,fast,general,span_correction,kaggle_gec,0.79,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00030,fast,general,span_correction,kaggle_gec,0.82,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00031,fast,general,span_correction,kaggle_gec,0.83,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00032,fast,general,span_correction,kaggle_gec,0.79,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00033,fast,general,span_correction,kaggle_gec,0.78,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00034,fast,general,span_correction,kaggle_gec,0.85,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00035,fast,general,span_correction,kaggle_gec,0.80,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00036,fast,general,span_correction,kaggle_gec,0.80,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00037,fast,general,span_correction,kaggle_gec,0.80,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00038,fast,general,span_correction,kaggle_gec,0.81,0,3,0,0,3,0.000,,,,Word Order,,True
+kaggle_00039,fast,general,span_correction,kaggle_gec,0.86,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00040,fast,general,span_correction,kaggle_gec,0.84,0,1,0,0,1,0.000,,,,Subject-Verb Agreement,,True
+kaggle_00041,fast,general,span_correction,kaggle_gec,0.82,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00042,fast,general,span_correction,kaggle_gec,0.79,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00043,fast,general,span_correction,kaggle_gec,0.79,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00044,fast,general,span_correction,kaggle_gec,0.86,0,2,0,0,2,0.000,,,,Pronoun,,True
+kaggle_00045,fast,general,span_correction,kaggle_gec,0.80,0,2,0,0,2,0.000,,,,Noun Form,,True
+kaggle_00046,fast,general,span_correction,kaggle_gec,0.85,0,1,0,0,1,0.000,,,,Article,,True
+kaggle_00047,fast,general,span_correction,kaggle_gec,0.87,0,2,0,0,2,0.000,,,,Verb Tense,,True
+kaggle_00048,fast,general,span_correction,kaggle_gec,0.87,0,2,0,0,2,0.000,,,,Preposition,,True
+kaggle_00049,fast,general,span_correction,kaggle_gec,0.81,0,2,0,0,2,0.000,,,,Noun Form,,True
+uci_00000,fast,general,tone,uci_sentiment,1.39,1,0,0,1,0,0.000,,positive,,,,True
+uci_00001,fast,general,tone,uci_sentiment,1.45,1,0,0,1,0,0.000,,negative,,,,True
+uci_00002,fast,general,tone,uci_sentiment,0.84,0,0,0,0,0,0.000,,negative,,,,True
+uci_00003,fast,general,tone,uci_sentiment,0.83,0,0,0,0,0,0.000,,positive,,,,True
+uci_00004,fast,general,tone,uci_sentiment,0.81,0,0,0,0,0,0.000,,negative,,,,True
+uci_00005,fast,general,tone,uci_sentiment,0.80,0,0,0,0,0,0.000,,negative,,,,True
+uci_00006,fast,general,tone,uci_sentiment,1.31,1,0,0,1,0,0.000,,negative,,,,True
+uci_00007,fast,general,tone,uci_sentiment,0.79,0,0,0,0,0,0.000,,negative,,,,True
+uci_00008,fast,general,tone,uci_sentiment,0.88,0,0,0,0,0,0.000,,negative,,,,True
+uci_00009,fast,general,tone,uci_sentiment,0.86,0,0,0,0,0,0.000,,negative,,,,True
+uci_00010,fast,general,tone,uci_sentiment,0.78,0,0,0,0,0,0.000,,positive,,,,True
+uci_00011,fast,general,tone,uci_sentiment,0.84,0,0,0,0,0,0.000,,positive,,,,True
+uci_00012,fast,general,tone,uci_sentiment,1.97,1,0,0,1,0,0.000,,negative,,,,True
+uci_00013,fast,general,tone,uci_sentiment,1.34,1,0,0,1,0,0.000,,positive,,,,True
+uci_00014,fast,general,tone,uci_sentiment,0.81,0,0,0,0,0,0.000,,positive,,,,True
+uci_00015,fast,general,tone,uci_sentiment,1.97,1,0,0,1,0,0.000,,positive,,,,True
+uci_00016,fast,general,tone,uci_sentiment,2.96,2,0,0,2,0,0.000,,positive,,,,True
+uci_00017,fast,general,tone,uci_sentiment,0.88,0,0,0,0,0,0.000,,negative,,,,True
+uci_00018,fast,general,tone,uci_sentiment,0.98,0,0,0,0,0,0.000,,negative,,,,True
+uci_00019,fast,general,tone,uci_sentiment,0.86,0,0,0,0,0,0.000,,positive,,,,True
+uci_00020,fast,general,tone,uci_sentiment,1.37,1,0,0,1,0,0.000,,negative,,,,True
+uci_00021,fast,general,tone,uci_sentiment,0.79,0,0,0,0,0,0.000,,negative,,,,True
+uci_00022,fast,general,tone,uci_sentiment,0.81,0,0,0,0,0,0.000,,positive,,,,True
+uci_00023,fast,general,tone,uci_sentiment,0.87,0,0,0,0,0,0.000,,negative,,,,True
+uci_00024,fast,general,tone,uci_sentiment,1.00,0,0,0,0,0,0.000,,positive,,,,True
+uci_00025,fast,general,tone,uci_sentiment,0.80,0,0,0,0,0,0.000,,negative,,,,True
+uci_00026,fast,general,tone,uci_sentiment,0.84,0,0,0,0,0,0.000,,negative,,,,True
+uci_00027,fast,general,tone,uci_sentiment,0.91,0,0,0,0,0,0.000,,positive,,,,True
+uci_00028,fast,general,tone,uci_sentiment,0.88,0,0,0,0,0,0.000,,positive,,,,True
+uci_00029,fast,general,tone,uci_sentiment,0.84,0,0,0,0,0,0.000,,negative,,,,True
+uci_00030,fast,general,tone,uci_sentiment,1.53,1,0,0,1,0,0.000,,negative,,,,True
+uci_00031,fast,general,tone,uci_sentiment,0.88,0,0,0,0,0,0.000,,negative,,,,True
+uci_00032,fast,general,tone,uci_sentiment,1.64,2,0,0,2,0,0.000,,negative,,,,True
+uci_00033,fast,general,tone,uci_sentiment,0.98,0,0,0,0,0,0.000,,negative,,,,True
+uci_00034,fast,general,tone,uci_sentiment,0.90,0,0,0,0,0,0.000,,positive,,,,True
+uci_00035,fast,general,tone,uci_sentiment,0.89,0,0,0,0,0,0.000,,negative,,,,True
+uci_00036,fast,general,tone,uci_sentiment,0.86,0,0,0,0,0,0.000,,positive,,,,True
+uci_00037,fast,general,tone,uci_sentiment,0.83,0,0,0,0,0,0.000,,negative,,,,True
+uci_00038,fast,general,tone,uci_sentiment,1.99,1,0,0,1,0,0.000,,negative,,,,True
+uci_00039,fast,general,tone,uci_sentiment,0.80,0,0,0,0,0,0.000,,positive,,,,True
+uci_00040,fast,general,tone,uci_sentiment,0.84,0,0,0,0,0,0.000,,positive,,,,True
+uci_00041,fast,general,tone,uci_sentiment,0.95,0,0,0,0,0,0.000,,positive,,,,True
+uci_00042,fast,general,tone,uci_sentiment,0.83,0,0,0,0,0,0.000,,positive,,,,True
+uci_00043,fast,general,tone,uci_sentiment,1.01,0,0,0,0,0,0.000,,positive,,,,True
+uci_00044,fast,general,tone,uci_sentiment,0.83,0,0,0,0,0,0.000,,positive,,,,True
+uci_00045,fast,general,tone,uci_sentiment,0.90,0,0,0,0,0,0.000,,negative,,,,True
+uci_00046,fast,general,tone,uci_sentiment,2.01,2,0,0,2,0,0.000,,positive,,,,True
+uci_00047,fast,general,tone,uci_sentiment,0.82,0,0,0,0,0,0.000,,negative,,,,True
+uci_00048,fast,general,tone,uci_sentiment,0.89,0,0,0,0,0,0.000,,negative,,,,True
+uci_00049,fast,general,tone,uci_sentiment,1.56,1,0,0,1,0,0.000,,negative,,,,True

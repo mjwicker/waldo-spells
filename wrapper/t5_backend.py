@@ -25,13 +25,13 @@ Larger models (t5-base) may require 300–500ms p50 latency and 250–350 MB RAM
 """
 
 import difflib
-import logging
 import os
 from typing import List, Optional, Tuple
 
 from protocol import Correction
+from logging_utils import WaldoSpellsLogger
 
-logger = logging.getLogger(__name__)
+logger = WaldoSpellsLogger("t5_backend")
 
 _INSTALL_HINT = (
     "T5 backend unavailable.\n"
@@ -60,16 +60,18 @@ def is_available() -> bool:
     try:
         import ctranslate2  # noqa: F401
     except ImportError:
-        print("[t5_backend] unavailable: ctranslate2 not installed", flush=True)
+        logger.warn("unavailable: ctranslate2 not installed")
         return False
     try:
         import transformers  # noqa: F401
     except ImportError:
-        print("[t5_backend] unavailable: transformers not installed", flush=True)
+        logger.warn("unavailable: transformers not installed")
         return False
     if not _ct2_model_path():
         path_val = os.environ.get("CT2_MODEL_PATH", "(not set)")
-        print(f"[t5_backend] unavailable: CT2_MODEL_PATH={path_val} not found or missing model.bin", flush=True)
+        logger.warn(
+            f"unavailable: CT2_MODEL_PATH={path_val} not found or missing model.bin"
+        )
         return False
     return True
 
@@ -91,8 +93,8 @@ def _load() -> Tuple[object, object]:
         from transformers import T5Tokenizer
         model_path = _ct2_model_path()
         tokenizer_id = _ct2_tokenizer_id()
-        logger.info("Loading CTranslate2 T5 model from %s", model_path)
-        logger.info("Loading T5 tokenizer from %s", tokenizer_id)
+        logger.info(f"Loading CTranslate2 T5 model from {model_path}")
+        logger.info(f"Loading T5 tokenizer from {tokenizer_id}")
         _translator = ctranslate2.Translator(model_path, device="cpu", compute_type="int8")
         _tokenizer = T5Tokenizer.from_pretrained(tokenizer_id)
     return _translator, _tokenizer
