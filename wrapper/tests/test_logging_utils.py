@@ -53,6 +53,22 @@ class TestWaldoSpellsLogger:
             logger.warn("Test message")
             assert mock_warning.called
 
+    def test_logger_warning_alias_matches_warn(self):
+        """Logger.warning() must exist and behave identically to warn().
+
+        wrapper/llama_backend.py's RAM-detection fallback calls
+        `logger.warning(...)` on a WaldoSpellsLogger instance — before this
+        alias existed, that call would have raised AttributeError the first
+        time available_gb came back None (a real, plausible runtime path,
+        not just a hypothetical). Found while auditing other Waldo projects
+        for the same warn()-only pattern after a live crash in WaldoTrader's
+        equivalent logger (T-TRADER-ENTRY-1 cycle, 2026-07-30).
+        """
+        with patch.object(logging.Logger, "warning") as mock_warning:
+            logger = WaldoSpellsLogger("test")
+            logger.warning("Test message")
+            assert mock_warning.called
+
     def test_logger_error_without_exc_info(self):
         """Logger.error should log without exc_info by default."""
         with patch.object(logging.Logger, "error") as mock_error:

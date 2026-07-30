@@ -58,6 +58,10 @@ class WaldoSpellsLogger:
     def warn(self, msg: str) -> None:
         self._logger.warning(msg)
 
+    def warning(self, msg: str) -> None:
+        """Alias for warn() — some callers/tools assume the stdlib logging name."""
+        self.warn(msg)
+
     def error(self, msg: str, exc_info: bool = False) -> None:
         self._logger.error(msg, exc_info=exc_info)
 
