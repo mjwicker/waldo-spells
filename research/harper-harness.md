@@ -11,7 +11,7 @@ tags: [waldo-spells, harper, harness]
 
 [Harper](https://github.com/Automattic/harper) (Apache-2.0) is an offline English **rule/pattern linter** with WASM + browser extensions. Research scan 2026-07-10 FIRED a bake-off against Spells Edge/Fast. This note is the install + harness path; numbers land in `harness/results/` after a run.
 
-## Install (done on MW Tower)
+## Install (done on 6-core desktop)
 
 ```bash
 # Release binary (preferred)
@@ -68,9 +68,9 @@ Do **not** replace production Fast until:
 
 ## Related
 
-- Task: `T-SPELLS-HARPER-1` in `Wiki/task-queue.md`
-- Subjects: Harper row in `Wiki/research/subjects.md`
-- Report: `Wiki/reports/2026-07-10-research-scan.md`
+- Task: `T-SPELLS-HARPER-1` in maintainer notes (private)
+- Subjects: Harper row in the maintainer research registry (private)
+- Report: maintainer notes (private)
 
 ## First harness run (2026-07-11) — sample 20
 

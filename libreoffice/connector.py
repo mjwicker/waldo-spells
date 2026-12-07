@@ -24,9 +24,9 @@ On a pause, note_on_pause() may add three short lines to that card: voice,
 tense, and one defined term. The smart model is asked once and is given only
 the section on screen — there is no parameter for the rest of the document.
 Later smart checks reuse the stored lines and do not ask again. A machine
-that is not the Tower skips the note. Tower is the existing "standard"
+that is not the standard-tier desktop skips the note. The standard-tier desktop is the existing "standard"
 hardware tier (wrapper/llama_backend.py); the constrained tier (a 4-core
-low-power laptop class machine, under 6 GB RAM, or 4 or fewer CPUs) is not the Tower.
+low-power laptop class machine, under 6 GB RAM, or 4 or fewer CPUs) is not the standard-tier desktop.
 """
 
 from __future__ import annotations
@@ -123,7 +123,7 @@ class IdleNote:
     defined_term: str
 
 
-# One stored idle note per document key. Written only by note_on_pause on the Tower.
+# One stored idle note per document key. Written only by note_on_pause on the standard-tier desktop.
 _IDLE_NOTES: dict[str, IdleNote] = {}
 
 
@@ -247,7 +247,7 @@ def _on_screen_text(section: object) -> str:
 
 
 def _hardware_tier_label() -> str:
-    """Existing smart-tier hardware label: 'standard' (Tower) or 'constrained'."""
+    """Existing smart-tier hardware label: 'standard' (desktop) or 'constrained'."""
     root = Path(__file__).resolve().parent.parent
     wrapper = str(root / "wrapper")
     if wrapper not in sys.path:
@@ -261,7 +261,7 @@ def _hardware_tier_label() -> str:
 
 
 def _machine_is_tower() -> bool:
-    """True only for the Tower (llama_backend's standard tier)."""
+    """True only for the standard-tier desktop (llama_backend's standard tier)."""
     return _hardware_tier_label() == "standard"
 
 
@@ -347,7 +347,7 @@ def note_on_pause(
 
     A second call for the same document reuses the stored lines and does not
     call the model. When `is_tower` is omitted, the machine is classified with
-    the existing smart-tier hardware gate; anything that is not the Tower
+    the existing smart-tier hardware gate; anything that is not the standard-tier desktop
     returns the card with no idle note and does not call the model.
     """
     tower = _machine_is_tower() if is_tower is None else is_tower

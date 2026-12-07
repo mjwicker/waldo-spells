@@ -4,8 +4,8 @@
 **Type**: Signal audit only — **no product implementation**  
 **Author**: Grok  
 **Related**: `research/phi3-onnx-smart-tier.md` (2026-06-27 Hermes viability report);  
-`Wiki/research/subjects.md` (Transformers.js T-SPELLS-SMART-ONNX row);  
-`Wiki/reports/2026-07-10-research-scan.md` (prior 1/3 finding)
+maintainer notes (private) (Transformers.js T-SPELLS-SMART-ONNX row);  
+maintainer notes (private) (prior 1/3 finding)
 
 ---
 
@@ -76,8 +76,8 @@ Waldo-run latency/F1 note (even smoke-scale) before any implement task is reopen
 curl -sL https://registry.npmjs.org/onnxruntime-web/latest | python3 -c "import sys,json; print(json.load(sys.stdin)['version'])"
 
 # 2) transformers.js
-git -C Wiki/repos/transformers.js pull --ff-only
-git -C Wiki/repos/transformers.js log --oneline -20
+git -C <local transformers.js clone> pull --ff-only
+git -C <local transformers.js clone> log --oneline -20
 # require explicit stable language in release notes / CHANGELOG — not only pipeline symbol
 
 # 3) bench or documented community mid-CPU <15s for 50-word gen; prefer Spells harness smoke

@@ -2,7 +2,7 @@
 
 **Research Date**: 2026-04-25  
 **Target Model**: Unbabel/gec-t5_small  
-**Hardware Target**: Pentium N6000, 4GB RAM (constrained)
+**Hardware Target**: 4-core low-power laptop, 4GB RAM (constrained)
 
 ---
 
@@ -130,7 +130,7 @@ python convert_hf_to_gguf.py \
 
 **Integration Path**: Build C++ wrapper around llama-cli or raw llama.cpp library calls.
 
-**Estimated Latency on N6000**:
+**Estimated Latency on low-power laptop**:
 - **First pass (encode + decode)**: 8–12 seconds per sentence
 - **Batch (10 sentences)**: ~80–120 seconds
 - **Inference memory**: ~150–200 MB (model + activations)
@@ -171,7 +171,7 @@ ct2-transformers-converter \
 
 **Integration Path**: Wrap `ctranslate2` Python bindings in Waldo's standard tool interface.
 
-**Estimated Latency on N6000**:
+**Estimated Latency on low-power laptop**:
 - **First pass (encode + decode)**: 6–10 seconds per sentence
 - **Batch (10 sentences)**: ~60–100 seconds
 - **Inference memory**: ~120–150 MB
@@ -204,7 +204,7 @@ tokenizer = T5Tokenizer.from_pretrained("t5-small")
 - ❌ Heavy runtime: PyTorch (~500 MB) + transformers (~100 MB)
 - ❌ Slow on CPU: INT8 PyTorch CPU inference slower than FP32 in some cases
 - ❌ Memory spike at load time (model + activations + overhead = 300–400 MB)
-- ❌ Barely fits in 4GB Pentium N6000 during inference
+- ❌ Barely fits in a 4GB low-power laptop during inference
 - ❌ Incompatible with Waldo's model-agnostic architecture
 - ⚠️ Not recommended for constrained tier
 
@@ -214,7 +214,7 @@ tokenizer = T5Tokenizer.from_pretrained("t5-small")
 - PyTorch/transformers overhead: ~200–300 MB
 - **Total**: ~350–480 MB (60% of 4GB RAM)
 
-**Estimated Latency on N6000**:
+**Estimated Latency on low-power laptop**:
 - **First pass**: 10–15 seconds per sentence
 - **Batch (10 sentences)**: ~100–150 seconds
 - Slower than both llama.cpp and CTranslate2 due to runtime overhead
@@ -246,10 +246,10 @@ Memory footprint is too tight on constrained 4GB hardware; latency gains don't j
 
 ---
 
-## 6. Estimated CPU Latency on N6000
+## 6. Estimated CPU Latency on low-power laptop
 
 ### Hardware Profile
-- **CPU**: Intel Pentium Silver N6000 (6-core, 2.7–3.5 GHz)
+- **CPU**: a 4-core low-power laptop CPU
 - **RAM**: 4 GB DDR4
 - **Storage**: SSD (inference model loading)
 - **No GPU**
@@ -265,7 +265,7 @@ Memory footprint is too tight on constrained 4GB hardware; latency gains don't j
 | **PyTorch** | FP32 | 15–20s | 150–200s | 500 MB+ |
 
 **Notes**:
-- Latencies assume single-threaded inference; N6000 can parallelize some operations
+- Latencies assume single-threaded inference; the laptop can parallelize some operations
 - "First pass" includes model loading if not cached
 - "Batch" is sequential (not parallel) inference on 10 sentences
 - Memory figures are active during inference (model + activations)
@@ -290,7 +290,7 @@ GrammarChecker/
 ├── models/
 │   └── gec-t5_small-ct2/      (converted model directory)
 └── tests/
-    └── test_t5_latency.py     (benchmark on N6000)
+    └── test_t5_latency.py     (benchmark on low-power laptop)
 ```
 
 ### Implementation Steps
@@ -377,9 +377,9 @@ class GrammarChecker:
    - Need test: side-by-side comparison (gec-t5_small FP32 vs Q8_0 vs INT8) on grammar benchmark
    - Target: <2% F₀.₅ score loss acceptable
 
-2. **Actual Latency on N6000**
+2. **Actual Latency on low-power laptop**
    - Estimates above are conservative; real hardware may be faster/slower
-   - Need test: run 100-sentence batch on actual N6000 Pentium hardware
+   - Need test: run 100-sentence batch on actual 4-core low-power laptop hardware
    - Current estimate: 6–10s/sentence; acceptable if <8s/sentence
 
 3. **Encoder Re-encoding Overhead (llama.cpp)**
@@ -388,7 +388,7 @@ class GrammarChecker:
    - May favor CTranslate2 if overhead is >20% for dynamic workload
 
 4. **CTranslate2 vs llama.cpp Side-by-Side**
-   - Memory profiling (actual VM RSS on N6000)
+   - Memory profiling (actual VM RSS on low-power laptop)
    - CPU utilization and thermal behavior
    - Integration effort (CTranslate2 Python vs llama.cpp C++)
 
@@ -397,7 +397,7 @@ class GrammarChecker:
 1. **Build benchmarking harness** (task #4 pending):
    - Download both gec-t5_small (original) and flan-t5-small GGUF
    - Implement inference wrappers for both CTranslate2 and llama.cpp
-   - Run on N6000 with latency/memory profiling
+   - Run on low-power laptop with latency/memory profiling
    - Compare F₀.₅ scores on GEC benchmark
 
 2. **Prototype CTranslate2 integration**:

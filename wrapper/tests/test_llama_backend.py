@@ -302,7 +302,7 @@ def test_correct_long_input_sufficient_tokens():
 # ============================================================================
 # Tests for T-SPELLS-HW-1: Hardware-aware smart-tier model selection
 # ============================================================================
-# Verify constrained-tier detection, model selection for N6000 vs i5, and
+# Verify constrained-tier detection, model selection for a low-power laptop vs i5, and
 # context window sizing.
 
 def test_detect_constrained_low_ram_returns_true():
@@ -356,7 +356,7 @@ def test_detect_constrained_standard_hardware_returns_false():
     with patch("os.cpu_count") as mock_cpu, \
          patch("builtins.open", create=True) as mock_open_builtin:
 
-        # Mock /proc/meminfo with 11.5 GB (i5-8400 Tower spec)
+        # Mock /proc/meminfo with 11.5 GB (i5-8400 desktop spec)
         mock_cpu.return_value = 6  # 6 cores > 4
         mock_open_builtin.return_value.__enter__.return_value.__iter__.return_value = [
             "MemTotal:        12058624 kB\n"  # 11.5 GB in KB

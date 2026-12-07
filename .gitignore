@@ -28,6 +28,6 @@ data_sources/
 # Harness output — generated per run, not source. Already-tracked result folders stay tracked.
 harness/results/
 
-# Private cycle reports (home paths, machine names). Local only; files already public stay tracked.
+# Private cycle reports (home paths, machine names). Local only; untracked.
 research_cycles/
 CLAUDE.md

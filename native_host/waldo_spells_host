@@ -1,2 +1,10 @@
 #!/usr/bin/env bash
-exec "/home/michaelwicker/Documents/Waldo/WaldoSpells/venv/bin/python" "/home/michaelwicker/Documents/Waldo/WaldoSpells/native_host/waldo_spells_host.py" "$@"
+# Placeholder launcher resolved relative to this file. scripts/install_native_host.sh
+# overwrites it with absolute paths for the machine it runs on (Firefox needs an absolute
+# manifest path to this launcher, not the launcher's own contents).
+HERE="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(dirname "$HERE")"
+if [[ -x "$ROOT/venv/bin/python" ]]; then PY="$ROOT/venv/bin/python"
+elif [[ -x "$ROOT/.venv/bin/python" ]]; then PY="$ROOT/.venv/bin/python"
+else PY="$(command -v python3)"; fi
+exec "$PY" "$HERE/waldo_spells_host.py" "$@"

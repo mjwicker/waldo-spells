@@ -131,7 +131,7 @@ class AnalyzeHandler(BaseHTTPRequestHandler):
         else:
             available = False
             backend = "none"
-            # Tower often has 11–12 GB total but <8 GB free while browsers run
+            # desktop often has 11–12 GB total but <8 GB free while browsers run
             msg = (
                 "Smart offline — need ~8 GB free RAM for llama, or CT2 path "
                 f"(available RAM gate failed; CT2={'on disk if configured' if not ct2_ok else 'ok'})"

@@ -188,4 +188,4 @@ should be removed (or made conditional) as part of the wiring change, not left i
 - Module `t5_smart_backend.py` docstring matches F1=0.538 / p50=336ms  
 - Live routing is fail-closed: without CT2 env, behavior falls back to previous llama/mid path  
 
-**Still open:** Option B evaluation; optional full re-bench on Tower for apples-to-apples Phi-4-mini vs CT2 on the same corpus.
+**Still open:** Option B evaluation; optional full re-bench on desktop for apples-to-apples Phi-4-mini vs CT2 on the same corpus.

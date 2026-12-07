@@ -26,7 +26,7 @@ Setup (one-time):
   uv add onnxruntime
   python scripts/export_cola_onnx.py   # requires optimum + torch
 
-Latency target (Pentium N6000, CPU INT8): ≤ 200 ms per sentence.
+Latency target (4-core low-power laptop, CPU INT8): ≤ 200 ms per sentence.
 
 Model fix (T-SPELLS-EDGE-3):
   The original edge tier used DistilBERT SST-2 for grammar detection, producing

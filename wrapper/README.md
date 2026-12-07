@@ -68,7 +68,7 @@ echo '{"tier":"fast","text":"Helo wrold","context_hint":null,"request_id":"1"}' 
 
 | Tier | Model | Status | Notes |
 |------|-------|--------|-------|
-| **Fast** | Hunspell | Ready | Pure spell-check, no grammar. Used on N6000 (CPU-only, 4GB RAM). |
+| **Fast** | Hunspell | Ready | Pure spell-check, no grammar. Used on a low-power laptop (CPU-only, 4GB RAM). |
 | **Better** | T5 GGUF | Stub | Grammar correction with local GGUF. Awaiting verification in research/t5_gguf_status.md. |
 | **Smart** | Qwen2.5-3B | Stub | Context-aware prose improvement. Requires LLAMA_MODEL_PATH env var and sufficient GPU. |
 

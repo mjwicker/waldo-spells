@@ -4,14 +4,14 @@ Hardware-aware model selection
 -------------------------------
 The backend detects hardware tier at startup (cached after first call) and selects a model:
 
-  Constrained tier (RAM < 6 GB  OR  logical CPU count ≤ 4 — covers the Pentium N6000 / Mini PC):
+  Constrained tier (RAM < 6 GB  OR  logical CPU count ≤ 4 — covers a 4-core low-power laptop):
     → SMART_MODEL_LITE path (lighter GGUF; must complete inference within the 120 s timeout)
     Recommended GGUF: Qwen2.5-1.5B-Instruct-Q4_K_M
     Download: huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct-GGUF \
                   Qwen2.5-1.5B-Instruct-Q4_K_M.gguf --local-dir ~/models/
     Context window used: 1024 tokens (reduced to fit in ~3.6 GB RAM)
 
-  Standard tier and above (RAM ≥ 6 GB, CPU > 4 cores — covers the i5-8400 / MW Tower):
+  Standard tier and above (RAM ≥ 6 GB, CPU > 4 cores — covers the i5-8400 desktop):
     → SMART_MODEL_FULL path (full 3B GGUF), falling back to LLAMA_MODEL_PATH
     Recommended GGUF: Qwen2.5-3B-Instruct-Q4_K_M (current default)
     Download: huggingface-cli download Qwen/Qwen2.5-3B-Instruct-GGUF \
@@ -23,7 +23,7 @@ Setup:
   2. Set the env vars below and place the appropriate GGUFs on disk.
 
 Environment variables:
-  SMART_MODEL_LITE   — absolute path to the lighter GGUF for constrained tier (N6000 / <6 GB RAM)
+  SMART_MODEL_LITE   — absolute path to the lighter GGUF for constrained tier (low-power laptop / <6 GB RAM)
   SMART_MODEL_FULL   — absolute path to the full GGUF for standard tier (falls back to LLAMA_MODEL_PATH)
   LLAMA_MODEL_PATH   — legacy fallback: used when neither SMART_MODEL_LITE/FULL is set or readable
   LLAMA_SERVER_BIN   — path to llama-server binary (default: search PATH)
@@ -57,7 +57,7 @@ _CTX_SIZE_STANDARD = "2048"
 
 # RAM threshold (GB) below which the machine is classified as constrained.
 _CONSTRAINED_RAM_GB = 6.0
-# CPU count at-or-below which the machine is classified as constrained (N6000 has 4 cores).
+# CPU count at-or-below which the machine is classified as constrained (a low-power laptop has 4 cores).
 _CONSTRAINED_CPU_COUNT = 4
 
 # Available RAM minimum (GB) for the Smart tier hard gate.
@@ -67,7 +67,7 @@ _SMART_AVAIL_RAM_FLOOR_GB = 8.0
 
 
 def _detect_constrained() -> bool:
-    """Return True when the current machine is constrained-tier (N6000 / <6 GB RAM / ≤4 CPUs).
+    """Return True when the current machine is constrained-tier (low-power laptop / <6 GB RAM / ≤4 CPUs).
 
     Result is cached after the first call so hardware detection runs at most once per process.
     Uses psutil when installed; falls back to /proc/meminfo on Linux if psutil is absent.

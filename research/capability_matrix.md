@@ -3,7 +3,7 @@
 **Project**: Waldo Spells (Grammar Checker, Firefox Extension)  
 **Research Date**: April 2026  
 **Focus**: Three-tier architecture validation with performance targets  
-**Hardware Context**: Dev (Pentium N6000 CPU-only, 4GB RAM) vs. Target (RTX 3060 12GB)
+**Hardware Context**: Dev (4-core low-power laptop CPU-only, 4GB RAM) vs. Target (RTX 3060 12GB)
 
 ---
 
@@ -24,7 +24,7 @@ This document presents a capability matrix for a three-tier grammar/spell checki
 **Use Case**: Real-time keystroke feedback. Target: <50ms on CPU.  
 **Scope**: Typos, misspellings, basic punctuation. No grammar analysis required.
 
-| Model | Size (params) | Tier | License | Latency N6000 CPU (est.) | Latency RTX 3060 (est.) | Capabilities | Notes |
+| Model | Size (params) | Tier | License | Latency low-power laptop CPU (est.) | Latency RTX 3060 (est.) | Capabilities | Notes |
 |-------|---------------|------|---------|--------------------------|--------------------------|--------------|-------|
 | **hunspell** | ~10 MB dict | Tool | LGPL (Python wrapper: GPL/MIT) | <1 ms | <1 ms | Spell checking only, suggestions via trie lookup | Dictionary-based, no ML. Sub-millisecond. Proven in production (LibreOffice, Firefox). Limited to lexicon; misses context-dependent errors. Wrapper: `hunspell-py` or `hunspell-cli`. |
 | **Nuspell** | ~10 MB dict | Tool | MPL-2.0 | <2 ms | <2 ms | Spell checking, faster suggestions than Hunspell | Modern C++ rewrite of Hunspell. 3.5× faster than Hunspell, 8× faster suggestions. Direct replacement for production systems. Requires C binding in Python. |
@@ -41,7 +41,7 @@ This document presents a capability matrix for a three-tier grammar/spell checki
 **Use Case**: User-triggered correction (button click, right-click menu). Target: <200ms on RTX 3060.  
 **Scope**: Grammar errors (subject-verb agreement, tense, articles), word-choice clarity, punctuation in context.
 
-| Model | Size (params) | Tier | License | Latency N6000 CPU (est.) | Latency RTX 3060 (est.) | Capabilities | Notes |
+| Model | Size (params) | Tier | License | Latency low-power laptop CPU (est.) | Latency RTX 3060 (est.) | Capabilities | Notes |
 |-------|---------------|------|---------|--------------------------|--------------------------|--------------|-------|
 | **Unbabel/gec-t5_small** | 60 M | GGUF → ~20 MB (Q4) | Apache 2.0 | 300–500 ms | 25–40 ms | Grammatical error correction (GEC), multilingual | T5-small fine-tuned on GEC datasets. Apache 2.0 license. Lightweight. Limited context window (~512 tokens). |
 | **AventIQ-AI/T5-small-grammar-correction** | 60 M | GGUF → ~20 MB (Q4) | Not declared¹ | 300–500 ms | 25–40 ms | Grammar correction on JFLEG dataset | T5-small, FP16 quantized. BLEU 0.8888. No explicit license stated; assume CC-BY or similar. Fast on GPU. |
@@ -67,7 +67,7 @@ This document presents a capability matrix for a three-tier grammar/spell checki
 **Use Case**: User-triggered rewrites (button or menu). Target: <500ms on RTX 3060.  
 **Scope**: Detect overly formal/casual language, suggest simpler or more professional phrasing, style rewrite (not just error fixing).
 
-| Model | Size (params) | Tier | License | Latency N6000 CPU (est.) | Latency RTX 3060 (est.) | Capabilities | Notes |
+| Model | Size (params) | Tier | License | Latency low-power laptop CPU (est.) | Latency RTX 3060 (est.) | Capabilities | Notes |
 |-------|---------------|------|---------|--------------------------|--------------------------|--------------|-------|
 | **Qwen2.5-3B-Instruct** | 3 B | GGUF Q4_K_M → ~1.1 GB | Apache 2.0 | 15000–25000 ms | 400–550 ms | Grammar, tone detection, style rewrite, reasoning | Instruction-tuned. Handles complex tone prompts. Apache 2.0. Fits VRAM on RTX 3060 at Q4. Acceptable latency for non-critical user-triggered task. |
 | **Llama-3.2-3B-Instruct** | 3 B | GGUF Q4_K_M → ~1.1 GB | Llama 2 (research) | 15000–25000 ms | 400–550 ms | Grammar, reasoning, tone via instruction. Multilingual. | 3B parameters. Llama 2 license (research-use restriction). Matches Qwen2.5-3B latency. Slightly better reasoning than Qwen. |
@@ -129,7 +129,7 @@ This document presents a capability matrix for a three-tier grammar/spell checki
 
 ## Hardware Assumptions
 
-### Dev Machine (Pentium N6000, 4GB RAM, CPU-only)
+### Dev Machine (4-core low-power laptop, 4GB RAM, CPU-only)
 - **Fast tier** (Nuspell): <1 ms, no memory pressure.
 - **Mid tier** (Unbabel gec-t5_small): 300–500 ms, ~100 MB (dict + model loaded). Acceptable for non-keystroke scenarios.
 - **Smart tier** (Qwen2.5-3B): 15–25 seconds, would cause OOM or thrashing. Not viable on dev machine in real-time. Recommend: precompute or skip on CPU.
@@ -187,7 +187,7 @@ This matrix feeds into:
 
 2. **Task 3: Build instrumented test harness (context + latency + accuracy)**
    - Measure latency of each tier on target hardware (RTX 3060).
-   - Test on dev hardware (N6000 CPU) to confirm viability or identify fallbacks.
+   - Test on dev hardware (low-power laptop CPU) to confirm viability or identify fallbacks.
    - Accuracy: benchmark each model on public GEC datasets (JFLEG, CoNLL-2014) and custom Waldo test cases.
    - Context: measure handling of long documents (e.g., forum posts, emails with quoted history).
    - Automation: log all results to `capability_matrix_benchmarks.md` for future reference.

@@ -168,7 +168,7 @@ Derived from FN gap analysis:
    tense ("has went"). T5 GEC models are trained on these.
 3. **Must not inflate FP rate** — if Mid runs as a second pass (on text Fast already
    processed), false positives from T5 are additive. Acceptable FP rate: < 0.10.
-4. **Latency target**: ≤ 10s per sentence on N6000 CPU-only. CTranslate2 INT8 community
+4. **Latency target**: ≤ 10s per sentence on a 4-core low-power laptop (CPU-only). CTranslate2 INT8 community
    benchmarks suggest 6–10s for gec-t5_small; empirical validation required.
 
 **Validation plan**: once `CT2_MODEL_PATH` is set, run:
@@ -183,7 +183,7 @@ Expected: recall improvement from 0.333 → 0.60+, especially on ai_chat items.
 
 **Model**: Qwen2.5-3B-Instruct-Q4_K_M.gguf
 **Path**: `LLAMA_MODEL_PATH=<path to .gguf>`
-**Latency target**: ≤ 90s on N6000 CPU-only (background/async operation)
+**Latency target**: ≤ 90s on a 4-core low-power laptop (CPU-only; background/async operation)
 
 Mid tier handles common homophones and grammar. Smart tier is the backstop for:
 
@@ -204,7 +204,7 @@ must support async overlay updates.
 
 | Parameter | Value |
 |-----------|-------|
-| Hardware | Pentium N6000, 4GB RAM, CPU-only (no GPU) |
+| Hardware | 4-core low-power laptop, 4GB RAM, CPU-only (no GPU) |
 | OS | Ubuntu 24.04 |
 | Python | 3.12 |
 | pyenchant | 3.2.x (user-install, `~/.local/lib/python3.12/site-packages`) |
@@ -214,7 +214,7 @@ must support async overlay updates.
 
 To reproduce this benchmark:
 ```bash
-cd /home/michaelwicker/Documents/Waldo/GrammarChecker
+cd path/to/WaldoSpells
 python -m harness.report --corpus harness/corpus.jsonl --out-dir harness/results --tiers fast
 ```
 
