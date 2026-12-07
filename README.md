@@ -6,7 +6,7 @@
 
 > **Status:** local tree is a v0.4.x alpha. Fast spell-check works; optional mid and smart models need downloads.
 >
-> **Version numbers:** the product number on the roadmap is v0.4.1. The Firefox manifest (0.4.4), the Python package (0.1.4), and the test harness each keep their own numbers. This README describes what the code does, not a single shared semver.
+> **Version numbers:** the product number on the roadmap is v0.4.1. The Firefox manifest (0.4.5), the Python package (0.1.4), and the test harness each keep their own numbers. This README describes what the code does, not a single shared semver.
 
 ## Screenshot
 

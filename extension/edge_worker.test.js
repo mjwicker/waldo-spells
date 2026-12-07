@@ -133,8 +133,8 @@ describe("splitSentences", () => {
 describe("manifest.json", () => {
   const manifest = require("./manifest.json");
 
-  test("version is 0.4.4", () => {
-    expect(manifest.version).toBe("0.4.4");
+  test("version is 0.4.5", () => {
+    expect(manifest.version).toBe("0.4.5");
   });
 
   test("manifest_version is 3", () => {

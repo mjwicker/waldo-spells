@@ -1,0 +1,6 @@
+# Known-safe publish_check hits. Each line needs a reason.
+.env.example  dotenv_file  Committed example template with placeholder paths; filename matches the dotenv rule, but it is not a real dotenv and has no secrets.
+extension/vendor/ort.wasm.min.mjs:6  home_path  Vendored ONNX Runtime / Emscripten default virtual HOME for the web_user account, not a private machine path.
+extension/vendor/ort.wasm.min.mjs:9  home_path  Vendored ONNX Runtime / Emscripten default virtual HOME for the web_user account, not a private machine path.
+extension/vendor/ort.wasm.min.mjs:10  home_path  Vendored ONNX Runtime / Emscripten default virtual HOME for the web_user account, not a private machine path.
+extension/vendor/wasm/ort-wasm-simd-threaded.mjs:51  home_path  Vendored ONNX Runtime / Emscripten default virtual HOME for the web_user account, not a private machine path.
