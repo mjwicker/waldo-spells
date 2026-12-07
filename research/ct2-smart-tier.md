@@ -40,7 +40,7 @@ For each candidate, measure:
 
 2. **Latency (p50)** (baseline: 49ms for current t5-small)
    - Single-sentence per-model execution time
-   - Hardware: MW Tower (i5-8400, 11.5GB RAM) + constrained Mini PC (Pentium N6000, 3.6GB RAM)
+   - Hardware: a 6-core desktop (i5-class, 11.5GB RAM) + a 4-core low-power laptop (3.6GB RAM, constrained)
    - Report p50, p95, p99 across 500+ test sentences
 
 3. **RAM footprint** (baseline: ~120–150 MB resident for current t5-small)
@@ -121,7 +121,7 @@ Full run: `harness/results/ct2_smart_bench_20260712/` (results.csv + summary.md)
 
 **Comparison — CORRECTION**: the sprint task and this doc's original research plan both cite
 the Smart tier baseline as Qwen2.5-3B, F1=0.443. That is stale. Per
-`Wiki/projects/waldo-spells/changelog.md` [2026-06-25], the Smart tier's `llama_backend` model
+the project changelog entry of 2026-06-25, the Smart tier's `llama_backend` model
 was swapped from Qwen2.5-3B to **Phi-4-mini** on 2026-06-25, measured at **F1=0.531–0.560** —
 not re-checked with this cycle's methodology (32-item span_correction corpus, same as the
 Option A run above), so the two numbers aren't a rigorously apples-to-apples comparison. But
@@ -161,8 +161,7 @@ verify its own results through the normal cycle-completion process. The orchestr
 internally consistent — the module's own docstring cites figures matching the independent
 results file to two decimal places — but chose not to flip a production routing table for
 a shared service based on evidence from an interrupted process without a human or a
-completed, verified cycle confirming it first. See `Wiki/log.md` 2026-07-12 for the full
-account.
+completed, verified cycle confirming it first. The full account is in the 2026-07-12 project log entry.
 
 **Recommendation for the next cycle**: the numbers are strong enough that wiring is very
 likely the right call. A follow-up cycle should: (1) independently re-run the benchmark

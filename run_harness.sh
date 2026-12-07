@@ -5,16 +5,18 @@
 #   Harper peer (research): ./run_harness.sh --tiers fast,harper,edge
 #     Requires tools/harper/harper-cli (see research/harper-harness.md)
 
-export CT2_MODEL_PATH=/home/michaelwicker/Documents/Waldo/WaldoSpells/models/gec-t5-base-ct2
-export CT2_TOKENIZER_ID=t5-base
-export LLAMA_MODEL_PATH=/home/michaelwicker/Documents/Waldo/WaldoAI/models/phi-4-mini-q4/microsoft_Phi-4-mini-instruct-Q4_K_M.gguf
-export LLAMA_SERVER_BIN=/home/michaelwicker/Documents/Waldo/WaldoAI/models/llama-cpp/llama-server
+REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
+# Override any of these in the environment; defaults assume the Waldo checkout layout (repo beside WaldoAI).
+export CT2_MODEL_PATH="${CT2_MODEL_PATH:-$REPO_DIR/models/gec-t5_small-ct2}"
+export CT2_TOKENIZER_ID="${CT2_TOKENIZER_ID:-t5-base}"
+export LLAMA_MODEL_PATH="${LLAMA_MODEL_PATH:-$REPO_DIR/../WaldoAI/models/smollm2local/model.gguf}"
+export LLAMA_SERVER_BIN="${LLAMA_SERVER_BIN:-$REPO_DIR/../WaldoAI/models/llama-cpp/llama-server}"
 
 [ -d "$CT2_MODEL_PATH" ]    || { echo "Missing CT2 model dir: $CT2_MODEL_PATH" >&2; exit 2; }
 [ -f "$LLAMA_MODEL_PATH" ]  || { echo "Missing llama model: $LLAMA_MODEL_PATH" >&2; exit 2; }
 [ -x "$LLAMA_SERVER_BIN" ]  || { echo "Missing llama-server binary: $LLAMA_SERVER_BIN" >&2; exit 2; }
 
-source "$(dirname "$0")/venv/bin/activate"
+source "$REPO_DIR/venv/bin/activate"
 
 # --full: expand to all four tiers before passing remaining args to report.py
 ARGS=()

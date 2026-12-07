@@ -281,14 +281,34 @@ class AnalyzeHandler(BaseHTTPRequestHandler):
         self._send_json(200, payload)
 
 
+def _claim_spells_port(default: int) -> int:
+    """Use the one WaldoAI helper. Do not copy port_claim.py into this repo."""
+    import sys
+    from pathlib import Path
+
+    candidates = []
+    env = os.environ.get("WALDO_AI_ROOT")
+    if env:
+        candidates.append(Path(env))
+    candidates.append(Path("/opt/waldo"))
+    candidates.append(Path(__file__).resolve().parents[2] / "WaldoAI")
+    for root in candidates:
+        if (root / "port_claim.py").is_file():
+            sys.path.insert(0, str(root))
+            from port_claim import claim
+            return claim("spells", default)
+    return default
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Waldo Spells local HTTP server")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--host", default="127.0.0.1")
     args = parser.parse_args()
+    port = _claim_spells_port(args.port)
 
-    server = HTTPServer((args.host, args.port), AnalyzeHandler)
-    print(f"Waldo Spells server running at http://{args.host}:{args.port}")
+    server = HTTPServer((args.host, port), AnalyzeHandler)
+    print(f"Waldo Spells server running at http://{args.host}:{port}")
     print("Press Ctrl+C to stop.")
     try:
         server.serve_forever()

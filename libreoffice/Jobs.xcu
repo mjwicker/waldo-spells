@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Registers listener.py's two entry points with LibreOffice's Jobs
+  framework (org.openoffice.Office.Jobs schema):
+
+    org.waldo.spells.AttachListenerJob — bound to the global OnViewCreated
+      event, so every newly opened Writer document gets a
+      ParagraphSelectionListener (see listener.py:attach_listener_job).
+
+    org.waldo.spells.SmartCheckJob — a user-invoked job (bound to a Tools
+      menu entry via Addons.xcu in a later cycle, see T-SPELLS-ONLYOFFICE-1
+      notes on sibling connectors) that runs listener.py:smart_check_job.
+
+  Best-effort reconstruction of the Jobs.xcu schema from LibreOffice
+  extension documentation; not verified against a running soffice process
+  in this environment. Flagged in the cycle report's Issues section as
+  unwired/unverified — do not treat this file as confirmed-correct without
+  an actual install + smoke test.
+-->
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry"
+                     xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                     oor:name="Jobs" oor:package="org.openoffice.Office">
+  <node oor:name="Jobs">
+    <node oor:name="org.waldo.spells.AttachListenerJob" oor:op="replace">
+      <prop oor:name="Service"><value>org.waldo.spells.AttachListenerJob</value></prop>
+      <node oor:name="Arguments">
+        <prop oor:name="Script">
+          <value>vnd.sun.star.script:listener.py$attach_listener_job?language=Python&amp;location=user</value>
+        </prop>
+      </node>
+    </node>
+    <node oor:name="org.waldo.spells.SmartCheckJob" oor:op="replace">
+      <prop oor:name="Service"><value>org.waldo.spells.SmartCheckJob</value></prop>
+      <node oor:name="Arguments">
+        <prop oor:name="Script">
+          <value>vnd.sun.star.script:listener.py$smart_check_job?language=Python&amp;location=user</value>
+        </prop>
+      </node>
+    </node>
+  </node>
+  <node oor:name="Events">
+    <node oor:name="OnViewCreated" oor:op="replace">
+      <node oor:name="JobList">
+        <node oor:name="org.waldo.spells.AttachListenerJob" oor:op="replace"/>
+      </node>
+    </node>
+  </node>
+</oor:component-data>

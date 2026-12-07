@@ -10,7 +10,13 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent))
 
 from sources.align import diff_to_spans
-from metrics import _overlaps
+from metrics import (
+    _overlaps,
+    false_negatives,
+    false_positives,
+    string_match_rate,
+    true_positives,
+)
 
 
 # ── Test 1: _overlaps with zero-length expected span and overlapping predicted range ──
@@ -300,3 +306,103 @@ class TestCorpusSourcesC4Count:
         # Minimum: 42 builtin + 1750 kaggle + 3000 uci + 56 c4 (original 40 + 16 new)
         # = 4848, but some sources may not be available, so we check >= original 4832
         assert len(items) >= 4832, f"Expected >=4832 total items, got {len(items)}"
+
+
+class _Score:
+    def __init__(self, corrections, expected):
+        self.corrections = corrections
+        self.expected = expected
+
+
+class TestUnlabeledQuestionAndNamedWord:
+    """Question marks missing from the gold list, and gold offsets off the named word."""
+
+    def test_period_to_question_is_not_a_false_positive(self):
+        result = _Score(
+            corrections=[{
+                "start": 55, "end": 59, "original": "now.",
+                "suggestions": ["now?"],
+            }],
+            expected=[{
+                "start": 0, "end": 5, "original": "Whats", "correction": "What's",
+            }],
+        )
+        assert false_positives(result) == 0
+        assert true_positives(result) == 0
+        assert false_negatives(result) == 1
+
+    def test_listed_question_mark_still_counts(self):
+        result = _Score(
+            corrections=[{
+                "start": 10, "end": 14, "original": "now.",
+                "suggestions": ["now?"],
+            }],
+            expected=[{
+                "start": 10, "end": 14, "original": "now.", "correction": "now?",
+            }],
+        )
+        assert true_positives(result) == 1
+        assert false_positives(result) == 0
+        assert string_match_rate([result]) == 1.0
+
+    def test_wrong_word_stays_a_false_positive(self):
+        result = _Score(
+            corrections=[{
+                "start": 17, "end": 19, "original": "on", "suggestions": ["of"],
+            }],
+            expected=[{
+                "start": 0, "end": 5, "original": "Whats", "correction": "What's",
+            }],
+        )
+        assert false_positives(result) == 1
+        assert true_positives(result) == 0
+
+    def test_named_word_matches_when_offsets_miss(self):
+        result = _Score(
+            corrections=[{
+                "start": 8, "end": 10, "original": "of", "suggestions": ["have"],
+            }],
+            expected=[{
+                "start": 12, "end": 14, "original": "of", "correction": "have",
+            }],
+        )
+        assert true_positives(result) == 1
+        assert false_positives(result) == 0
+        assert false_negatives(result) == 0
+        assert string_match_rate([result]) == 1.0
+
+    def test_wider_span_matches_the_named_word(self):
+        result = _Score(
+            corrections=[{
+                "start": 2, "end": 10, "original": "would of",
+                "suggestions": ["would have"],
+            }],
+            expected=[{
+                "start": 12, "end": 14, "original": "of", "correction": "have",
+            }],
+        )
+        assert true_positives(result) == 1
+        assert string_match_rate([result]) == 1.0
+
+    def test_parenthetical_gold_is_not_a_string_match(self):
+        note = _Score(
+            corrections=[{
+                "start": 73, "end": 83, "original": "difference",
+                "suggestions": ["difference?"],
+            }],
+            expected=[{
+                "start": 73,
+                "end": 83,
+                "original": "difference",
+                "correction": "difference (complete thought - consider adding question mark)",
+            }],
+        )
+        hit = _Score(
+            corrections=[{
+                "start": 3, "end": 7, "original": "dont", "suggestions": ["doesn't"],
+            }],
+            expected=[{
+                "start": 3, "end": 7, "original": "dont", "correction": "doesn't",
+            }],
+        )
+        assert string_match_rate([note, hit]) == 1.0

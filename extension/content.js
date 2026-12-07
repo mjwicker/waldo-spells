@@ -1,6 +1,9 @@
-import { mergeFixSuggestions } from "./merge_fixes.js";
+// Firefox loads content scripts as classic scripts, so a top-level `import` throws and the
+// whole script never runs. merge_fixes.js is therefore loaded with a dynamic import() from its
+// moz-extension URL (listed in web_accessible_resources in manifest.json) before anything else runs.
+(async () => {
+  const { mergeFixSuggestions } = await import(browser.runtime.getURL("merge_fixes.js"));
 
-(() => {
   const DEBOUNCE_MS       = 600;
   const EDGE_DEBOUNCE_MS  = 600;
   const SMART_DEBOUNCE_MS = 800;

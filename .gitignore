@@ -24,3 +24,10 @@ venv/
 
 # Downloaded research datasets (large, third-party) — not source, regenerate locally
 data_sources/
+
+# Harness output — generated per run, not source. Already-tracked result folders stay tracked.
+harness/results/
+
+# Private cycle reports (home paths, machine names). Local only; files already public stay tracked.
+research_cycles/
+CLAUDE.md

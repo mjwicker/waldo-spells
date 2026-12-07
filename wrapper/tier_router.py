@@ -48,6 +48,39 @@ def _resolve_smart_backend():
     return None, "mid"
 
 
+def resolved_model(tier: str) -> str:
+    """Describe the backend and model a tier would resolve to, as one string.
+
+    Reporting helper (T-SPELLS-TIER-MODEL-SPLIT-1): harness.report prints this
+    per tier so a Better-vs-Smart comparison states which checkpoints it
+    actually measured. It mirrors route()'s resolution but does not run a
+    backend. Smart resolution reuses _resolve_smart_backend(), so the string
+    reflects the same fallback chain route() would take.
+    """
+    tier = tier.lower()
+    if tier == "smart":
+        backend, resolved_tier = _resolve_smart_backend()
+        if backend is None:
+            backend = t5_backend
+            prefix = f"smart->{resolved_tier} t5_backend"
+        else:
+            prefix = f"smart {backend.__name__}"
+    elif tier in TIER_MAP:
+        backend = TIER_MAP[tier]
+        prefix = f"{tier} {backend.__name__}"
+    else:
+        return f"{tier} invalid_tier"
+
+    if backend is t5_backend or backend is t5_smart_backend:
+        path = backend.resolved_model_path()
+    elif backend is llama_backend:
+        path = llama_backend._model_path()
+    else:
+        # nuspell_backend: dictionary-based, no model file.
+        return f"{prefix}: (no model file)"
+    return f"{prefix}: {path if path else '(model not found)'}"
+
+
 def route(request: Request) -> Response:
     """
     Route a request to the appropriate backend.

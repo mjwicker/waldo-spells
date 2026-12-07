@@ -1,0 +1,26 @@
+{
+  "name": "Waldo Spells",
+  "guid": "asc.{488975AF-800A-498A-8F7D-2AB4D41A2863}",
+  "baseUrl": "",
+  "version": "1.0.0",
+  "variations": [
+    {
+      "description": "Sends the current paragraph to the local Waldo Spells checker (localhost:8765) as you type. The whole document is never sent.",
+      "url": "index.html",
+      "isViewer": false,
+      "EditorsSupport": ["word"],
+      "isSystem": true,
+      "isVisual": false,
+      "isModal": false,
+      "isInsideMode": false,
+      "initDataType": "none",
+      "initData": "",
+      "buttons": [
+        {
+          "text": "Waldo Spells: Smart Check"
+        }
+      ],
+      "events": ["onDocumentContentReady", "onTargetPositionChanged"]
+    }
+  ]
+}

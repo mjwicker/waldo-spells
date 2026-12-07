@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  LibreOffice extension (.oxt) descriptor for the Waldo Spells connector.
+
+  Packaging this directory as a .oxt (zip it, name it waldo-spells.oxt) and
+  installing it via LibreOffice's Extension Manager (Tools > Extension
+  Manager > Add) is what makes listener.py's Jobs.xcu entries real,
+  loadable registrations instead of loose scripts. That install step and
+  the resulting runtime event firing have not been exercised in this
+  environment — there is no LibreOffice instance here to drive. See the
+  T-SPELLS-LIBRE-1 cycle report's Issues section for the exact scope of
+  what's verified vs. what's a registered-but-unexercised stub.
+-->
+<description xmlns="http://openoffice.org/extensions/description/2006"
+              xmlns:xlink="http://www.w3.org/1999/xlink">
+  <identifier value="org.waldo.spells.libreoffice"/>
+  <version value="0.1.0"/>
+  <display-name>
+    <name lang="en">Waldo Spells — LibreOffice Connector</name>
+  </display-name>
+  <platform value="all"/>
+</description>

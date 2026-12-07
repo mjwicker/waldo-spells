@@ -1,0 +1,48 @@
+{"sentence": "The weather is definetly nice today.", "misspelled": "definetly", "correct": "definitely", "suggestions": ["definitely", "defiantly", "definably"]}
+{"sentence": "I need to aquire a new license for the software.", "misspelled": "aquire", "correct": "acquire", "suggestions": ["acquire", "acquiree", "acquirer", "acquirer's", "acquires"]}
+{"sentence": "She works as a releif teacher at the local school.", "misspelled": "releif", "correct": "relief", "suggestions": ["relief", "relied", "relies", "reliably", "relics"]}
+{"sentence": "The recieve function is not working properly.", "misspelled": "recieve", "correct": "receive", "suggestions": ["receive", "receipt", "receiver", "receipted", "receded"]}
+{"sentence": "This decision will definately help the project.", "misspelled": "definately", "correct": "definitely", "suggestions": ["definitely", "defiantly", "definably"]}
+{"sentence": "Please seperate the items into two groups.", "misspelled": "seperate", "correct": "separate", "suggestions": ["separate", "serrate", "separata", "separated", "severed"]}
+{"sentence": "The expiriment yielded interesting results.", "misspelled": "expiriment", "correct": "experiment", "suggestions": ["experiment", "expire", "experiential", "expiring", "expiration"]}
+{"sentence": "What is your mailing addres?", "misspelled": "addres", "correct": "address", "suggestions": ["address", "addressee", "adrenal", "addressed", "adjures"]}
+{"sentence": "Meet me tomorow at the coffee shop.", "misspelled": "tomorow", "correct": "tomorrow", "suggestions": ["tomorrow", "tomorrows", "tomorrow's", "tomorrowed", "tomorrower"]}
+{"sentence": "She has a tendancy to overthink things.", "misspelled": "tendancy", "correct": "tendency", "suggestions": ["tendency", "tendon", "tendered", "tenancy", "tender"]}
+{"sentence": "I think the sence needs another look before we ship.", "misspelled": "sence", "correct": "sense", "suggestions": ["seance", "Spence", "sense", "since", "fence"]}
+{"sentence": "Can you double check the taht for me later today?", "misspelled": "taht", "correct": "that", "suggestions": ["that", "tat", "tart", "taut", "Tate"]}
+{"sentence": "We should talk about the managment in tomorrow's meeting.", "misspelled": "managment", "correct": "management", "suggestions": ["management", "managements", "management's", "monument", "Menkent"]}
+{"sentence": "That optomization is exactly what caused the issue.", "misspelled": "optomization", "correct": "optimization", "suggestions": ["optimization", "optimizations", "optimization's", "itemization"]}
+{"sentence": "Let's fix the prefered before the next release.", "misspelled": "prefered", "correct": "preferred", "suggestions": ["preferred", "proffered", "prefer ed", "prefer-ed", "refereed"]}
+{"sentence": "Oh, that colledge lecture was an accident, lol.", "misspelled": "colledge", "correct": "college", "suggestions": ["college", "colleague", "collage", "Coolidge", "col ledge"]}
+{"sentence": "Can you double check the parrallel for me later today?", "misspelled": "parrallel", "correct": "parallel", "suggestions": ["parallel", "parallels", "parallel's", "paralleled", "parable"]}
+{"sentence": "We should talk about the twords in tomorrow's meeting.", "misspelled": "twords", "correct": "towards", "suggestions": ["words", "swords", "towards", "tweeds", "twits"]}
+{"sentence": "That relevent is exactly what caused the issue.", "misspelled": "relevent", "correct": "relevant", "suggestions": ["relevant", "rel event", "rel-event", "relent", "reinvent"]}
+{"sentence": "Mistaken building a core executable is dependant on packaging a core minimum for the prod.", "misspelled": "dependant", "correct": "dependent", "suggestions": ["dependent", "defendant", "depend ant", "depend-ant", "pendant"]}
+{"sentence": "Lets work on a plan to clost out the untitled loop, finish that workflow with the report.", "misspelled": "clost", "correct": "close", "suggestions": ["closet", "clots", "clot", "cost", "lost"]}
+{"sentence": "Can you double check the deconflition for me later today?", "misspelled": "deconflition", "correct": "deconfliction", "suggestions": ["conflation", "devolution", "disinflation", "convolution", "conflations"]}
+{"sentence": "We should talk about the douplicated in tomorrow's meeting.", "misspelled": "douplicated", "correct": "duplicated", "suggestions": ["duplicated", "duplicates", "duplicate", "supplicated", "duplicate's"]}
+{"sentence": "Lets park it as a flaged future sub-branch for now.", "misspelled": "flaged", "correct": "flagged", "suggestions": ["flagged", "flaked", "flamed", "flared", "flawed"]}
+{"sentence": "Let's fix the targetted before the next release.", "misspelled": "targetted", "correct": "targeted", "suggestions": ["targeted", "target ted", "target-ted", "targets", "Target"]}
+{"sentence": "I think the statefull needs another look before we ship.", "misspelled": "statefull", "correct": "stateful", "suggestions": ["state full", "state-full", "tastefully", "tasteful", "stately"]}
+{"sentence": "Lets merge and dedoup them then.", "misspelled": "dedoup", "correct": "dedupe", "suggestions": ["detour", "dewdrop", "Depp", "drop", "EDP"]}
+{"sentence": "We should talk about the buisness in tomorrow's meeting.", "misspelled": "buisness", "correct": "business", "suggestions": ["business", "busyness", "business's", "bossiness", "baseness"]}
+{"sentence": "That inturrupted is exactly what caused the issue.", "misspelled": "inturrupted", "correct": "interrupted", "suggestions": ["interrupted", "interrupter", "interrupters", "interrupts", "interrupt"]}
+{"sentence": "Let's fix the improvments before the next release.", "misspelled": "improvments", "correct": "improvements", "suggestions": ["improvements", "improvement's", "improvement", "imperilment's", "improvident"]}
+{"sentence": "Replaced or abandoned and update skill/chronjob dependiacies accordingly.", "misspelled": "chronjob", "correct": "cron job", "suggestions": ["chronic", "corncob", "chronicle", "Charon", "chyron"]}
+{"sentence": "Can you double check the streetname for me later today?", "misspelled": "streetname", "correct": "street name", "suggestions": ["street name", "street-name", "stratagem", "stratum", "straitened"]}
+{"sentence": "At a response needs to build at least a symantic idea of what a responce to the prompt should look like, and.", "misspelled": "symantic", "correct": "semantic", "suggestions": ["semantic", "semantics", "somatic", "romantic", "Semitic"]}
+{"sentence": "That currupted is exactly what caused the issue.", "misspelled": "currupted", "correct": "corrupted", "suggestions": ["corrupted", "irrupted", "corrupter", "erupted", "corruptest"]}
+{"sentence": "Let's fix the reletive before the next release.", "misspelled": "reletive", "correct": "relative", "suggestions": ["relative", "relive", "relatives", "restive", "reactive"]}
+{"sentence": "1. That makes sense. I'm not confiddent I remember what was in draft.", "misspelled": "confiddent", "correct": "confident", "suggestions": ["confident", "confidant", "confidante", "confided", "confidently"]}
+{"sentence": "So we can finish comitting the rest of the work?", "misspelled": "comitting", "correct": "committing", "suggestions": ["committing", "omitting", "commuting", "vomiting", "emitting"]}
+{"sentence": "We should talk about the comming in tomorrow's meeting.", "misspelled": "comming", "correct": "coming", "suggestions": ["coming", "cumming", "common", "combing", "comping"]}
+{"sentence": "Can you write up maintanacne tasks to fix each of those issues right now?", "misspelled": "maintanacne", "correct": "maintenance", "suggestions": ["Montanan", "maintaining", "Montaigne", "Mantegna"]}
+{"sentence": "Let's fix the scarpping before the next release.", "misspelled": "scarpping", "correct": "scraping", "suggestions": ["scrapping", "scarping", "scarp ping", "scarp-ping", "scoping"]}
+{"sentence": "I think the ghostapproval needs another look before we ship.", "misspelled": "ghostapproval", "correct": "ghost approval", "suggestions": ["ghost approval", "ghost-approval", "disapproval", "gestural", "Kasparov"]}
+{"sentence": "Me one of the lazy vibe coders that one-sentense-prompts.", "misspelled": "sentense", "correct": "sentence", "suggestions": ["sentence", "sentience", "sen tense", "sen-tense", "sentences"]}
+{"sentence": "The document lays out the archatecture for the whole system.", "misspelled": "archatecture", "correct": "architecture", "suggestions": ["architecture", "architectures", "architecture's", "architectural", "architect"]}
+{"sentence": "I'm still gettign used to the new keyboard layout.", "misspelled": "gettign", "correct": "getting", "suggestions": ["getting", "gutting", "jetting", "girting", "gating"]}
+{"sentence": "I imght be able to finish this by tonight.", "misspelled": "imght", "correct": "might", "suggestions": ["might", "mighty", "eight", "omit", "ought"]}
+{"sentence": "The laptop is botting up slower than usual this morning.", "misspelled": "botting", "correct": "booting", "suggestions": ["blotting", "bottling", "batting", "betting", "boating"]}
+{"sentence": "Let's plan to ship the fryday release before the weekend.", "misspelled": "fryday", "correct": "friday", "suggestions": ["Friday", "Faraday", "Freda", "Freddy", "fry day"]}
+{"sentence": "We need to realunch the service after the config change.", "misspelled": "realunch", "correct": "relaunch", "suggestions": ["relaunch", "launch", "relaunch's", "relaunched", "relaunches"]}

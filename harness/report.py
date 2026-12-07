@@ -114,11 +114,45 @@ def check_quality_gate(
     return False
 
 
-def write_summary(results, path: Path, run_id: str) -> None:
+def resolve_tier_models(tiers) -> dict[str, str]:
+    """Map each tier to a one-line "backend: model path" description.
+
+    T-SPELLS-TIER-MODEL-SPLIT-1: two tiers once silently loaded the same CT2
+    checkpoint, so every Better-vs-Smart comparison measured one model twice.
+    Printing the resolved model per tier makes that visible in summary.md and
+    the run log. Tiers that bypass tier_router (edge, harper) are labelled as
+    such rather than guessed at.
+    """
+    from tier_router import resolved_model
+
+    out: dict[str, str] = {}
+    for tier in tiers:
+        if tier in ("edge", "harper"):
+            out[tier] = f"{tier} harness-only backend (bypasses tier_router)"
+            continue
+        try:
+            out[tier] = resolved_model(tier)
+        except Exception as exc:
+            # Reporting must never abort a finished run; record the failure in the output.
+            print(f"WARNING: could not resolve model for tier '{tier}': {exc}", file=sys.stderr)
+            out[tier] = f"{tier} (resolution failed: {type(exc).__name__})"
+    return out
+
+
+def write_summary(results, path: Path, run_id: str, tier_models: dict[str, str] | None = None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(path, "w") as f:
         f.write(f"# Test Harness Results — {run_id}\n\n")
+
+        # Resolved model per tier (which checkpoint each tier actually loaded)
+        if tier_models:
+            f.write("## Resolved Models\n\n")
+            f.write("| Tier | Backend and model |\n")
+            f.write("|------|-------------------|\n")
+            for tier in sorted(tier_models):
+                f.write(f"| {tier} | {tier_models[tier]} |\n")
+            f.write("\n")
 
         # Tier availability table
         all_tiers = sorted({r.tier for r in results})
@@ -306,6 +340,9 @@ def main() -> None:
 
     print(f"Loaded {len(corpus)} items total")
     print(f"Testing tiers: {tiers}")
+    tier_models = resolve_tier_models(tiers)
+    for tier in tiers:
+        print(f"Resolved model: {tier_models[tier]}")
     print("Running tests...")
     results = run_all(corpus, tiers=tiers)
     print(f"Completed {len(results)} runs")
@@ -313,6 +350,9 @@ def main() -> None:
     # Track tiers skipped due to backend unavailability (llama-server absent, etc.)
     # so the quality gate does not penalise CI machines without a local LLM.
     skipped_tiers: set[str] = set()
+    # The smart tier is the product path. An empty install (no weights) leaves it 100%
+    # tier_unavailable; that is a failed run, not a pass. Other tiers stay a CI skip.
+    smart_unavailable = False
 
     for tier in tiers:
         tier_rows = [r for r in results if r.tier == tier]
@@ -351,6 +391,8 @@ def main() -> None:
                 file=sys.stderr,
             )
             skipped_tiers.add(tier)
+            if tier == "smart":
+                smart_unavailable = True
             continue
 
         if error_ratio >= 0.95:
@@ -390,7 +432,7 @@ def main() -> None:
     write_csv(results, csv_path)
 
     print(f"Writing summary to {summary_path}...")
-    write_summary(results, summary_path, run_id=args.run_id)
+    write_summary(results, summary_path, run_id=args.run_id, tier_models=tier_models)
 
     # Semantic match summary (stdout)
     overall_sem = semantic_match_score(results)
@@ -413,6 +455,16 @@ def main() -> None:
         ]
         print(f"QUALITY GATE FAILED: no tier reached F1 >= {QUALITY_GATE_F1}. Failing tiers: {failing}", file=sys.stderr)
         sys.exit(1)
+
+    if smart_unavailable:
+        # Results are written above so the run is still inspectable; the exit code is what
+        # keeps orchestrators from marking the run ok.
+        print(
+            "ERROR: smart tier was entirely tier_unavailable (no model installed). "
+            f"Results in {run_dir}",
+            file=sys.stderr,
+        )
+        sys.exit(3)
 
     print(f"Done! Results in {run_dir}")
 

@@ -19,7 +19,7 @@ Environment variables:
   CT2_MODEL_PATH       — path to converted CTranslate2 model directory (required)
   CT2_TOKENIZER_ID     — HuggingFace T5 tokenizer ID (default: t5-small)
 
-Expected latency on Pentium N6000 (CPU-only): 6–10 seconds per sentence (t5-small).
+Expected latency on a 4-core low-power laptop CPU (CPU-only): 6–10 seconds per sentence (t5-small).
 Expected RAM: ~120–150 MB resident (t5-small).
 Larger models (t5-base) may require 300–500ms p50 latency and 250–350 MB RAM.
 """
@@ -53,6 +53,15 @@ def _ct2_model_path() -> Optional[str]:
     if path and os.path.isdir(path) and os.path.isfile(os.path.join(path, "model.bin")):
         return path
     return None
+
+
+def resolved_model_path() -> Optional[str]:
+    """Public view of the model directory this backend would load, or None.
+
+    Used by tier_router.resolved_model() so harness reports can print which
+    checkpoint the Better/Mid tier resolved to (T-SPELLS-TIER-MODEL-SPLIT-1).
+    """
+    return _ct2_model_path()
 
 
 def is_available() -> bool:

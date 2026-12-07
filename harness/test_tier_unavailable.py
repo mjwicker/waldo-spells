@@ -1,8 +1,9 @@
 """Tests for tier_unavailable handling in report.py main().
 
 Contracts verified:
-  (1) 100% tier_unavailable on smart tier → exit 0, WARNING printed to stderr.
-  (2) 100% tier_unavailable on ALL tiers → exit 0, quality gate passes.
+  (1) 100% tier_unavailable on smart tier → exit 3 (T-SPELLS-PHI4-MISSING-2), WARNING on stderr.
+  (2) 100% tier_unavailable on fast+smart → exit 3 (smart missing is a failed run).
+  (2b) 100% tier_unavailable on fast only → exit 0 (CI without a spell backend still passes).
   (3) Mixed tier_unavailable + backend_error: if backend_error ratio >=95%, still exits 2.
   (4) check_quality_gate with skipped_tiers containing all tiers → True (all-skip pass).
   (5) check_quality_gate with skipped_tiers containing only some tiers and a non-skipped
@@ -42,10 +43,10 @@ def _make_result(
 
 
 class TestTierUnavailableExitsZero:
-    """100% tier_unavailable rows → exit 0 with WARNING, not exit 2."""
+    """Smart 100% tier_unavailable → exit 3 with WARNING; other tiers → exit 0."""
 
-    def test_all_tier_unavailable_on_smart_exits_zero(self, capsys, tmp_path):
-        """When all smart-tier rows are tier_unavailable, main() exits 0 (not 2)."""
+    def test_all_tier_unavailable_on_smart_exits_3(self, capsys, tmp_path):
+        """When all smart-tier rows are tier_unavailable, main() exits 3 (not 0, not 2)."""
         from report import main
         from corpus import CorpusItem
 
@@ -74,8 +75,8 @@ class TestTierUnavailableExitsZero:
             except SystemExit as e:
                 exit_code = e.code
 
-        assert exit_code == 0, (
-            f"Expected exit 0 for 100% tier_unavailable on smart, got exit {exit_code}"
+        assert exit_code == 3, (
+            f"Expected exit 3 for 100% tier_unavailable on smart, got exit {exit_code}"
         )
 
     def test_all_tier_unavailable_prints_warning_to_stderr(self, capsys, tmp_path):
@@ -114,8 +115,8 @@ class TestTierUnavailableExitsZero:
             "WARNING should mention the tier name"
         )
 
-    def test_all_tiers_unavailable_exits_zero(self, capsys, tmp_path):
-        """When every tier is 100% tier_unavailable, main() exits 0 (CI without LLM)."""
+    def test_fast_and_smart_unavailable_exits_3(self, capsys, tmp_path):
+        """Every tier 100% tier_unavailable: smart missing still fails the run (exit 3)."""
         from report import main
         from corpus import CorpusItem
 
@@ -144,9 +145,40 @@ class TestTierUnavailableExitsZero:
             except SystemExit as e:
                 exit_code = e.code
 
-        assert exit_code == 0, (
-            f"Expected exit 0 when ALL tiers are tier_unavailable, got exit {exit_code}"
+        assert exit_code == 3, (
+            f"Expected exit 3 when smart is tier_unavailable alongside fast, got exit {exit_code}"
         )
+
+    def test_fast_only_unavailable_still_exits_zero(self, capsys, tmp_path):
+        """Fast tier 100% tier_unavailable with smart not requested stays exit 0."""
+        from report import main
+        from corpus import CorpusItem
+
+        corpus = [
+            CorpusItem(id=f"i{i}", input_type="general", text="x",
+                       expected_corrections=[], should_skip=False)
+            for i in range(5)
+        ]
+        results = [
+            _make_result("fast", available=False, error="tier_unavailable: enchant not found", item_id=f"i{i}")
+            for i in range(5)
+        ]
+
+        with (
+            patch("report.load_corpus", return_value=corpus),
+            patch("report.load_sources", return_value=corpus),
+            patch("report.run_all", return_value=results),
+            patch("report.write_csv"),
+            patch("report.write_summary"),
+            patch("sys.argv", ["report.py", "--tiers", "fast", "--out-dir", str(tmp_path)]),
+        ):
+            try:
+                main()
+                exit_code = 0
+            except SystemExit as e:
+                exit_code = e.code
+
+        assert exit_code == 0, f"Expected exit 0 for fast-only tier_unavailable, got {exit_code}"
 
 
 class TestMixedUnavailableAndBackendError:

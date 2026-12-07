@@ -5,6 +5,8 @@ Contracts verified:
   (2) A tier with tier_not_applicable rows only counts applicable rows in ran/eligible.
   (3) An unavailable tier (ratio >= 0.95) still exits with code 2 before printing accuracy.
   (4) n/a is printed instead of a float when the tier has zero applicable items.
+  (5) summary.md and the run log print each tier's resolved model path
+      (better on the small model, smart on the base model).
 """
 
 import sys
@@ -286,6 +288,99 @@ class TestTierSummaryNaWhenZeroApplicable:
         assert "0/0 ran" in line, f"Expected '0/0 ran' for zero-eligible tier, got: {line}"
         assert "precision=" in line
         assert "recall=" in line
+
+
+# Distinct patched paths. Neither string is a substring of the other, so a
+# swapped tier cannot satisfy both row checks.
+_SMALL_MODEL = "/patched-models/gec-t5_small-ct2"
+_BASE_MODEL = "/patched-models/gec-t5-base-ct2"
+
+
+def _patched_resolved_model(tier: str) -> str:
+    """Stand-in for tier_router.resolved_model. Does not touch a checkpoint."""
+    if tier == "better":
+        return f"better t5_backend: {_SMALL_MODEL}"
+    if tier == "smart":
+        return f"smart t5_smart_backend: {_BASE_MODEL}"
+    raise AssertionError(f"unexpected tier passed to resolved_model: {tier}")
+
+
+class TestResolvedModelPathsInSummaryAndLog:
+    """Better must show the small model and smart the base model, in both outputs."""
+
+    def test_better_small_and_smart_base_paths_printed(self, capsys, tmp_path):
+        """summary.md and the 'Resolved model:' run log name each path against its tier.
+
+        Model-path resolution is patched. run_all is patched. No checkpoint is loaded.
+        """
+        from report import main
+        from corpus import CorpusItem
+
+        corpus = [
+            CorpusItem(
+                id="i1", input_type="general", text="test input",
+                expected_corrections=[], should_skip=False,
+            )
+        ]
+        better_result = _make_result("better", available=True, item_id="i1")
+        smart_result = _make_result("smart", available=True, item_id="i1")
+        better_desc = _patched_resolved_model("better")
+        smart_desc = _patched_resolved_model("smart")
+
+        with (
+            patch("report.load_corpus", return_value=corpus),
+            patch("report.load_sources", return_value=corpus),
+            patch("report.run_all", return_value=[better_result, smart_result]),
+            patch("tier_router.resolved_model", side_effect=_patched_resolved_model) as resolver,
+            patch("sys.argv", [
+                "report.py",
+                "--tiers", "better,smart",
+                "--out-dir", str(tmp_path),
+                "--run-id", "model-paths",
+            ]),
+        ):
+            try:
+                main()
+            except SystemExit as exc:
+                # Quality gate may exit 1 after the summary is written (empty
+                # corrections score F1 0). Exit 2 happens before the write.
+                assert exc.code != 2, (
+                    f"report.main exited {exc.code} before summary.md could be written"
+                )
+
+        called_tiers = [c.args[0] for c in resolver.call_args_list]
+        assert called_tiers == ["better", "smart"], (
+            f"resolved_model should be called once per tier in order, got {called_tiers}"
+        )
+
+        captured = capsys.readouterr()
+        assert f"Resolved model: {better_desc}" in captured.out, (
+            f"run log missing better/small path:\n{captured.out}"
+        )
+        assert f"Resolved model: {smart_desc}" in captured.out, (
+            f"run log missing smart/base path:\n{captured.out}"
+        )
+        # The log line is the whole description. A swap would put the base path
+        # on the better line (and the small path on the smart line).
+        better_log = next(
+            ln for ln in captured.out.splitlines() if ln.startswith("Resolved model:") and "better" in ln
+        )
+        smart_log = next(
+            ln for ln in captured.out.splitlines() if ln.startswith("Resolved model:") and " t5_smart_backend:" in ln
+        )
+        assert _SMALL_MODEL in better_log and _BASE_MODEL not in better_log
+        assert _BASE_MODEL in smart_log and _SMALL_MODEL not in smart_log
+
+        summary_path = tmp_path / "model-paths" / "summary.md"
+        assert summary_path.is_file(), f"summary.md was not written under {tmp_path}"
+        summary = summary_path.read_text()
+        assert "## Resolved Models" in summary
+        assert f"| better | {better_desc} |" in summary, (
+            f"summary.md better row missing small-model path:\n{summary}"
+        )
+        assert f"| smart | {smart_desc} |" in summary, (
+            f"summary.md smart row missing base-model path:\n{summary}"
+        )
 
 
 if __name__ == "__main__":

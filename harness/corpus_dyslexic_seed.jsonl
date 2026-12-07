@@ -1,0 +1,120 @@
+{"token": "sence", "gold": "sense", "count": 24, "context": "1. I thought I designed a skewedd bell curve formula for activity counts, and that there was some re"}
+{"token": "taht", "gold": "that", "count": 9, "context": "okay, good to know that \"Matryoshka Representation Learning\" exists, because I was kinda trying to optomize how small of"}
+{"token": "managment", "gold": "management", "count": 8, "context": "taht's actually interesting, and it highlights some of the tone-shaping capabilities I've either brainstormed, or built,"}
+{"token": "optomization", "gold": "optimization", "count": 8, "context": "Let's start with 1, then clean up the old ones per proposal 3. Then finish out the suggested plans to finish the skill o"}
+{"token": "prefered", "gold": "preferred", "count": 6, "context": "1. when we build a backtest vs live test (needs slower development and more contistent scoring and c"}
+{"token": "colledge", "gold": "college", "count": 5, "context": "oh, that colledge lecture was an accident, lol. we don't need to focus on that for ai-dev work here. What do you see as "}
+{"token": "optomize", "gold": "optimize", "count": 5, "context": "okay, good to know that \"Matryoshka Representation Learning\" exists, because I was kinda trying to optomize how small of"}
+{"token": "parrallel", "gold": "parallel", "count": 5, "context": "okay, so rag can be something like an embedded search function as well as a multi pass system. I think at one point I wa"}
+{"token": "activly", "gold": "actively", "count": 4, "context": "we've been activly expirimenting with emotional flags that the router could flag somewhere in or in parrallel-ish with t"}
+{"token": "imagening", "gold": "imagining", "count": 4, "context": "okay, so rag can be something like an embedded search function as well as a multi pass system. I think at one point I wa"}
+{"token": "notised", "gold": "noticed", "count": 4, "context": "yeah, I've notised that sence implimenting unit testing in the dispatch skill, they blew up from a few dozen smoke tests"}
+{"token": "twords", "gold": "towards", "count": 4, "context": "oh, that colledge lecture was an accident, lol. we don't need to focus on that for ai-dev work here. What do you see as "}
+{"token": "competetive", "gold": "competitive", "count": 4, "context": "1. I thought I designed a skewedd bell curve formula for activity counts, and that there was some re"}
+{"token": "relevent", "gold": "relevant", "count": 4, "context": "I'm imagening perproject tabs, and each project could get it's own version of a local overview page,"}
+{"token": "prerequisit", "gold": "prerequisite", "count": 4, "context": "does that open up the entire task que for implimentation, explicit differment, or on a wait list on "}
+{"token": "dependant", "gold": "dependent", "count": 4, "context": "If I'm not mistaken building a core executable is dependant on packaging a core minimum for the prod"}
+{"token": "waht", "gold": "what", "count": 4, "context": "1. \na. what is the MemoryGovernor? \nb. tool-context v2 sounds like something I brainstormed up to he"}
+{"token": "alignes", "gold": "aligns", "count": 3, "context": "yeah, the himalaya was a failed attempt before I went with the py-tools method instead. I believe it's mostly an automat"}
+{"token": "clost", "gold": "close", "count": 3, "context": "Lets work on a plan to clost out the untitled loop, finish that workflow with the report and then get started on the nex"}
+{"token": "comparoisons", "gold": "comparisons", "count": 3, "context": "oh, that colledge lecture was an accident, lol. we don't need to focus on that for ai-dev work here. What do you see as "}
+{"token": "deconflition", "gold": "deconfliction", "count": 3, "context": "Let's start with 1, then clean up the old ones per proposal 3. Then finish out the suggested plans to finish the skill o"}
+{"token": "douplicated", "gold": "duplicated", "count": 3, "context": "[Note: model was just switched from x-ai/grok-4.1-fast to z-ai/glm-4.7 via OpenRouter. Adjust your self-identification a"}
+{"token": "fealt", "gold": "felt", "count": 3, "context": "on that limitation, I understand that a mix of flagging things like where the flagged language came from (emotional lang"}
+{"token": "flaged", "gold": "flagged", "count": 3, "context": "lets park it as a flaged future sub-branch for now."}
+{"token": "harnesse", "gold": "harness", "count": 3, "context": "oh, that colledge lecture was an accident, lol. we don't need to focus on that for ai-dev work here. What do you see as "}
+{"token": "implimenting", "gold": "implementing", "count": 3, "context": "yeah, I've notised that sence implimenting unit testing in the dispatch skill, they blew up from a few dozen smoke tests"}
+{"token": "necisarrily", "gold": "necessarily", "count": 3, "context": "I'm pretty sure that git is only inside of the sub projects like /WaldoAI, /WaldoSpells, or /WaldoTabs... I don't necisa"}
+{"token": "recomend", "gold": "recommend", "count": 3, "context": "yeah, the himalaya was a failed attempt before I went with the py-tools method instead. I believe it's mostly an automat"}
+{"token": "responce", "gold": "response", "count": 3, "context": "I expect that a response needs to build at least a symantic idea of what a responce to the prompt should look like, and "}
+{"token": "saerch", "gold": "search", "count": 3, "context": "You are running ONE complete dispatch cycle for T-ROUTE-REGEX-WINDDOWN-WEBSEARCH-1 (project waldoai, task_type implement"}
+{"token": "sarch", "gold": "search", "count": 3, "context": "You are running ONE complete dispatch cycle for T-ROUTE-REGEX-WINDDOWN-WEBSEARCH-1 (project waldoai, task_type implement"}
+{"token": "seach", "gold": "search", "count": 3, "context": "You are running ONE complete dispatch cycle for T-ROUTE-REGEX-WINDDOWN-WEBSEARCH-1 (project waldoai, task_type implement"}
+{"token": "searh", "gold": "search", "count": 3, "context": "You are running ONE complete dispatch cycle for T-ROUTE-REGEX-WINDDOWN-WEBSEARCH-1 (project waldoai, task_type implement"}
+{"token": "sensetivity", "gold": "sensitivity", "count": 3, "context": "taht's actually interesting, and it highlights some of the tone-shaping capabilities I've either brainstormed, or built,"}
+{"token": "serach", "gold": "search", "count": 3, "context": "You are running ONE complete dispatch cycle for T-ROUTE-REGEX-WINDDOWN-WEBSEARCH-1 (project waldoai, task_type implement"}
+{"token": "targetted", "gold": "targeted", "count": 3, "context": "oh, that colledge lecture was an accident, lol. we don't need to focus on that for ai-dev work here. What do you see as "}
+{"token": "usefullness", "gold": "usefulness", "count": 3, "context": "oh, that colledge lecture was an accident, lol. we don't need to focus on that for ai-dev work here. What do you see as "}
+{"token": "versital", "gold": "versatile", "count": 3, "context": "yeah, the himalaya was a failed attempt before I went with the py-tools method instead. I believe it's mostly an automat"}
+{"token": "dedoup", "gold": "dedupe", "count": 3, "context": "Lets merge and dedoup them then. it sounds like it was half built, then flaged as missing and respec"}
+{"token": "buisness", "gold": "business", "count": 3, "context": "CAPMGR: So the fix is to better user what already exists? That's smart, but doesn't explain what nee"}
+{"token": "inturrupted", "gold": "interrupted", "count": 3, "context": "MEMWAVE, startig that kind of work would be good, I'm trying to get to the bottom of my build list p"}
+{"token": "improvments", "gold": "improvements", "count": 3, "context": "I wonder if making a work flow so that agents can conversionally can address settings through a /[ca"}
+{"token": "dependancies", "gold": "dependencies", "count": 3, "context": "I don't have the list open, but I know there are two seperate lists, one list is work differed to fu"}
+{"token": "apropriate", "gold": "appropriate", "count": 2, "context": "on that limitation, I understand that a mix of flagging things like where the flagged language came from (emotional lang"}
+{"token": "chronjob", "gold": "cron job", "count": 2, "context": "Yes, please clean up skills that were replaced or abandoned and update skill/chronjob dependiacies accordingly."}
+{"token": "dependiacies", "gold": "dependencies", "count": 2, "context": "Yes, please clean up skills that were replaced or abandoned and update skill/chronjob dependiacies accordingly."}
+{"token": "dimentional", "gold": "dimensional", "count": 2, "context": "I expect the sources to potentially be disperate, and unique, as well as ddeeply heald internal to the harness itself. B"}
+{"token": "expirience", "gold": "experience", "count": 2, "context": "we've been activly expirimenting with emotional flags that the router could flag somewhere in or in parrallel-ish with t"}
+{"token": "flashbode", "gold": "flashmode", "count": 2, "context": "the screen went black as if it was starting to boot, but then went back to the fastboot flashbode screen. I've already r"}
+{"token": "optomizations", "gold": "optimizations", "count": 2, "context": "Can you write a new skill designed to look for post comit test logs in each project file, and look for bugs and optomiza"}
+{"token": "responces", "gold": "responses", "count": 2, "context": "okay, so maybe we can get an updated table of sorts (that functions kinda like a venn diagram) that has unique rows for "}
+{"token": "scane", "gold": "scan", "count": 2, "context": "I expect the sources to potentially be disperate, and unique, as well as ddeeply heald internal to the harness itself. B"}
+{"token": "statefull", "gold": "stateful", "count": 2, "context": "okay, so rag can be something like an embedded search function as well as a multi pass system. I think at one point I wa"}
+{"token": "streetname", "gold": "street name", "count": 2, "context": "You are running ONE complete dispatch cycle for T-GITBACKLOG-MEMPHRASING-DUP-1 (project waldoai, task_type implement), s"}
+{"token": "symantic", "gold": "semantic", "count": 2, "context": "I expect that a response needs to build at least a symantic idea of what a responce to the prompt should look like, and "}
+{"token": "undersatnd", "gold": "understand", "count": 2, "context": "I expect the sources to potentially be disperate, and unique, as well as ddeeply heald internal to the harness itself. B"}
+{"token": "uniqie", "gold": "unique", "count": 2, "context": "okay, so maybe we can get an updated table of sorts (that functions kinda like a venn diagram) that has unique rows for "}
+{"token": "currupted", "gold": "corrupted", "count": 2, "context": "YEah, I'm not expecting you to start that test now. but if you have copied what you need I'll power "}
+{"token": "skewedd", "gold": "skewed", "count": 2, "context": "1. I thought I designed a skewedd bell curve formula for activity counts, and that there was some re"}
+{"token": "tarding", "gold": "trading", "count": 2, "context": "1. I thought I designed a skewedd bell curve formula for activity counts, and that there was some re"}
+{"token": "reletive", "gold": "relative", "count": 2, "context": "1. I thought I designed a skewedd bell curve formula for activity counts, and that there was some re"}
+{"token": "confiddent", "gold": "confident", "count": 2, "context": "1. That makes sense. I'm not confiddent I remember what was in draft.md right now. but we can go thr"}
+{"token": "perminant", "gold": "permanent", "count": 2, "context": "1. allowing both perminant and temporary rules makes sence genrally, I'm not aware of a single vibe "}
+{"token": "adress", "gold": "address", "count": 1, "context": "Can you investigate where, or how bad those types of dev- dead ends are? I'm wondering how big of a problem this is, hoe"}
+{"token": "analisys", "gold": "analysis", "count": 1, "context": "my thought, at least for now, was to use a fast model, like grok-4.1-fast as the quick responce, and minimax-2.7 as the "}
+{"token": "apreciate", "gold": "appreciate", "count": 1, "context": "I apreciate that discipline. I'm deffinitely not trying to become one of the lazy vibe coders that one-sentense-prompts "}
+{"token": "arbitrarrily", "gold": "arbitrarily", "count": 1, "context": "I expect the sources to potentially be disperate, and unique, as well as ddeeply heald internal to the harness itself. B"}
+{"token": "assosiated", "gold": "associated", "count": 1, "context": "on that limitation, I understand that a mix of flagging things like where the flagged language came from (emotional lang"}
+{"token": "capanility", "gold": "capability", "count": 1, "context": "taht's actually interesting, and it highlights some of the tone-shaping capabilities I've either brainstormed, or built,"}
+{"token": "ccome", "gold": "come", "count": 1, "context": "oh, no... where did that memory ccome from?"}
+{"token": "chunkswithin", "gold": "chunks within", "count": 1, "context": "I expect the sources to potentially be disperate, and unique, as well as ddeeply heald internal to the harness itself. B"}
+{"token": "claode", "gold": "claude", "count": 1, "context": "interesting, I was trying to get what I thought was claode.cowork for linux, but if it was already installed then does t"}
+{"token": "comitting", "gold": "committing", "count": 1, "context": "so we can finish comitting the rest of the work?"}
+{"token": "comming", "gold": "coming", "count": 1, "context": "okay, so maybe we can get an updated table of sorts (that functions kinda like a venn diagram) that has unique rows for "}
+{"token": "considdering", "gold": "considering", "count": 1, "context": "it let me skip passed it. But considdering I had the same glitch last time, I wonder if that problem contributed to this"}
+{"token": "cotext", "gold": "context", "count": 1, "context": "yeah, adapting turn to turn heavily was intended... especially when I'm testing <10k cotext, if it's going to give a sem"}
+{"token": "crowuding", "gold": "crowding", "count": 1, "context": "on that limitation, I understand that a mix of flagging things like where the flagged language came from (emotional lang"}
+{"token": "ddeeply", "gold": "deeply", "count": 1, "context": "I expect the sources to potentially be disperate, and unique, as well as ddeeply heald internal to the harness itself. B"}
+{"token": "deffinitely", "gold": "definitely", "count": 1, "context": "I apreciate that discipline. I'm deffinitely not trying to become one of the lazy vibe coders that one-sentense-prompts "}
+{"token": "disperate", "gold": "disparate", "count": 1, "context": "I expect the sources to potentially be disperate, and unique, as well as ddeeply heald internal to the harness itself. B"}
+{"token": "ectra", "gold": "extra", "count": 1, "context": "on that limitation, I understand that a mix of flagging things like where the flagged language came from (emotional lang"}
+{"token": "espeblished", "gold": "established", "count": 1, "context": "on that limitation, I understand that a mix of flagging things like where the flagged language came from (emotional lang"}
+{"token": "expirimenting", "gold": "experimenting", "count": 1, "context": "we've been activly expirimenting with emotional flags that the router could flag somewhere in or in parrallel-ish with t"}
+{"token": "falg", "gold": "flag", "count": 1, "context": "I expect that a response needs to build at least a symantic idea of what a responce to the prompt should look like, and "}
+{"token": "frusturated", "gold": "frustrated", "count": 1, "context": "taht's actually interesting, and it highlights some of the tone-shaping capabilities I've either brainstormed, or built,"}
+{"token": "ghostapproval", "gold": "ghost approval", "count": 1, "context": "You are running ONE complete dispatch cycle for T-SEC-TRIFECTA-AUDIT-1 (project waldoai, task_type implement), start to "}
+{"token": "heald", "gold": "held", "count": 1, "context": "I expect the sources to potentially be disperate, and unique, as well as ddeeply heald internal to the harness itself. B"}
+{"token": "hehavior", "gold": "behavior", "count": 1, "context": "we've been activly expirimenting with emotional flags that the router could flag somewhere in or in parrallel-ish with t"}
+{"token": "hermies", "gold": "hermes", "count": 1, "context": "Do you catch all the same growth and insights that my hermies instalation on another device gets, when all the work it d"}
+{"token": "highlites", "gold": "highlights", "count": 1, "context": "taht's actually interesting, and it highlights some of the tone-shaping capabilities I've either brainstormed, or built,"}
+{"token": "icludes", "gold": "includes", "count": 1, "context": "on that limitation, I understand that a mix of flagging things like where the flagged language came from (emotional lang"}
+{"token": "identofy", "gold": "identify", "count": 1, "context": "on that limitation, I understand that a mix of flagging things like where the flagged language came from (emotional lang"}
+{"token": "incrasingly", "gold": "increasingly", "count": 1, "context": "I expect the sources to potentially be disperate, and unique, as well as ddeeply heald internal to the harness itself. B"}
+{"token": "instalation", "gold": "installation", "count": 1, "context": "Do you catch all the same growth and insights that my hermies instalation on another device gets, when all the work it d"}
+{"token": "knoledge", "gold": "knowledge", "count": 1, "context": "okay, so rag can be something like an embedded search function as well as a multi pass system. I think at one point I wa"}
+{"token": "maintanacne", "gold": "maintenance", "count": 1, "context": "Can you write up maintanacne tasks to fix each of those issues right now?"}
+{"token": "milti", "gold": "multi", "count": 1, "context": "I expect the sources to potentially be disperate, and unique, as well as ddeeply heald internal to the harness itself. B"}
+{"token": "mmostly", "gold": "mostly", "count": 1, "context": "okay, so maybe we can get an updated table of sorts (that functions kinda like a venn diagram) that has unique rows for "}
+{"token": "neccisaryly", "gold": "necessarily", "count": 1, "context": "taht's actually interesting, and it highlights some of the tone-shaping capabilities I've either brainstormed, or built,"}
+{"token": "occured", "gold": "occurred", "count": 1, "context": "okay, so maybe we can get an updated table of sorts (that functions kinda like a venn diagram) that has unique rows for "}
+{"token": "productivly", "gold": "productively", "count": 1, "context": "so we have functionally dead end code, and need the mechanisms to use that data productivly? How many other features hav"}
+{"token": "remebered", "gold": "remembered", "count": 1, "context": "I think my brain conflated ASD with STE and spit out AST100, also I remebered it was about AeroSpace Technical (writing)"}
+{"token": "reponds", "gold": "responds", "count": 1, "context": "yeah, adapting turn to turn heavily was intended... especially when I'm testing <10k cotext, if it's going to give a sem"}
+{"token": "rnking", "gold": "ranking", "count": 1, "context": "okay, good to know that \"Matryoshka Representation Learning\" exists, because I was kinda trying to optomize how small of"}
+{"token": "scarpping", "gold": "scraping", "count": 1, "context": "okay, good to know that \"Matryoshka Representation Learning\" exists, because I was kinda trying to optomize how small of"}
+{"token": "sentense", "gold": "sentence", "count": 1, "context": "I apreciate that discipline. I'm deffinitely not trying to become one of the lazy vibe coders that one-sentense-prompts "}
+{"token": "sentenses", "gold": "sentences", "count": 1, "context": "taht's actually interesting, and it highlights some of the tone-shaping capabilities I've either brainstormed, or built,"}
+{"token": "seperate", "gold": "separate", "count": 1, "context": "I expect the sources to potentially be disperate, and unique, as well as ddeeply heald internal to the harness itself. B"}
+{"token": "sepperate", "gold": "separate", "count": 1, "context": "I expect the sources to potentially be disperate, and unique, as well as ddeeply heald internal to the harness itself. B"}
+{"token": "socument", "gold": "document", "count": 1, "context": "on that limitation, I understand that a mix of flagging things like where the flagged language came from (emotional lang"}
+{"token": "statless", "gold": "stateless", "count": 1, "context": "okay, so maybe we can get an updated table of sorts (that functions kinda like a venn diagram) that has unique rows for "}
+{"token": "struccture", "gold": "structure", "count": 1, "context": "I think my brain conflated ASD with STE and spit out AST100, also I remebered it was about AeroSpace Technical (writing)"}
+{"token": "summerize", "gold": "summarize", "count": 1, "context": "This laptop struggles to handle multiple programs being open, and also struggles to open obsidian at all, in a repo as b"}
+{"token": "symantically", "gold": "semantically", "count": 1, "context": "taht's actually interesting, and it highlights some of the tone-shaping capabilities I've either brainstormed, or built,"}
+{"token": "tarabite", "gold": "tarabyte", "count": 1, "context": "I expect the sources to potentially be disperate, and unique, as well as ddeeply heald internal to the harness itself. B"}
+{"token": "varified", "gold": "verified", "count": 1, "context": "I varified that syncthing isn't syncing the git histories right now, and so each device cna't see the git's that are bei"}
+{"token": "wrattled", "gold": "rattled", "count": 1, "context": "lets make sure those techniques you wrattled off there earlier get flagged for me to read about in the future (probably "}
+{"token": "harnes", "gold": "harness", "count": 1, "context": "oh, okay. How is the test harnes working right now, and how is the T-Test series working out sofar?"}
+{"token": "startig", "gold": "starting", "count": 1, "context": "MEMWAVE, startig that kind of work would be good, I'm trying to get to the bottom of my build list p"}
+{"token": "phraises", "gold": "phrases", "count": 1, "context": "interesting, none of those phraises are ringing a bell in mymmemory, butthose PIPs or Nudges are des"}

@@ -37,47 +37,163 @@ def _normalize(text: str) -> str:
     return " ".join(text.lower().split())
 
 
+def _raw_suggestion(correction: dict) -> str:
+    """Return the first replacement string, before normalization."""
+    for key in ("correction", "replacement", "suggestion"):
+        value = correction.get(key)
+        if isinstance(value, str) and value:
+            return value
+    suggestions = correction.get("suggestions")
+    if isinstance(suggestions, (list, tuple)):
+        for value in suggestions:
+            if isinstance(value, str) and value:
+                return value
+    return ""
+
+
+def _is_period_to_question(correction: dict) -> bool:
+    """True when the edit only turns a final period into a question mark.
+
+    "difference." → "difference?" is that edit. "on" → "of" is not.
+    """
+    original = correction.get("original") or ""
+    suggested = _raw_suggestion(correction)
+    if not original.endswith(".") or not suggested.endswith("?"):
+        return False
+    return original[:-1] == suggested[:-1]
+
+
+def _emitable_gold(expected: dict) -> str:
+    """Gold replacement a model can emit. A parenthetical note is not one."""
+    gold = expected.get("correction") or ""
+    if "(" in gold:
+        return ""
+    return gold
+
+
+def _gold_lists_question(correction: dict, expected_list) -> bool:
+    """True when some gold edit is this question-mark change, not a note."""
+    suggested = _normalize(_raw_suggestion(correction))
+    if not suggested:
+        return False
+    for expected in expected_list:
+        gold = _normalize(_emitable_gold(expected))
+        if gold and (gold == suggested or gold == "?"):
+            return True
+    return False
+
+
+def _unlabeled_question(correction: dict, expected_list) -> bool:
+    """A real question mark the gold list does not contain.
+
+    Questions in the builtin corpus end in a period, and that period is not
+    an emit-able gold edit. Counting the fix as a false positive treats it
+    like a wrong word change.
+    """
+    return _is_period_to_question(correction) and not _gold_lists_question(
+        correction, expected_list
+    )
+
+
+def _same_error(correction: dict, expected: dict) -> bool:
+    """True when this edit is the labeled error.
+
+    Character overlap is the primary test. When the stored gold offsets do
+    not cover the word named in ``original``, the named word still matches:
+    equal originals, or the gold word as one token of a short predicted span
+    ("would of" covers gold "of").
+    """
+    if _overlaps(
+        correction["start"], correction["end"], expected["start"], expected["end"]
+    ):
+        return True
+    predicted_original = _normalize(correction.get("original") or "")
+    gold_original = _normalize(expected.get("original") or "")
+    if not predicted_original or not gold_original:
+        return False
+    if predicted_original == gold_original:
+        return True
+    tokens = predicted_original.split()
+    return len(tokens) <= 4 and gold_original in tokens
+
+
+def _replacement_matches(correction: dict, expected: dict) -> bool:
+    """True when the proposed text carries the gold replacement.
+
+    A wider span is still a match: "would of" → "would have" matches gold
+    of → have. A parenthetical gold note has no emit-able replacement.
+    """
+    gold = _emitable_gold(expected)
+    if not gold:
+        return False
+    predicted = _predicted_text(correction)
+    gold_norm = _normalize(gold)
+    if predicted == gold_norm:
+        return True
+    gold_original = _normalize(expected.get("original") or "")
+    tokens = predicted.split()
+    return gold_norm in tokens and gold_original not in tokens
+
+
+def _predicted_text(correction: dict) -> str:
+    """Return the replacement text a tier proposed, normalized.
+
+    The wrapper protocol (wrapper/protocol.py Correction) emits a ``suggestions``
+    list, so the first entry is the proposed replacement. Older result shapes used
+    a scalar ``correction``, ``replacement`` or ``suggestion`` key; those are still
+    honoured. Reading only ``correction``/``replacement`` returned "" for every
+    real tier output, which pinned string match at 0.000 and left semantic match
+    with zero scored pairs.
+    """
+    for key in ("correction", "replacement", "suggestion"):
+        value = correction.get(key)
+        if isinstance(value, str) and value:
+            return _normalize(value)
+    suggestions = correction.get("suggestions")
+    if isinstance(suggestions, (list, tuple)):
+        for value in suggestions:
+            if isinstance(value, str) and value:
+                return _normalize(value)
+    return ""
+
+
 def true_positives(result) -> int:
-    """Count corrections that overlap with expected corrections."""
+    """Count corrections that address a labeled error.
+
+    A period-to-question-mark edit is not a hit unless the gold list asks
+    for that question mark. It is also not a false positive.
+    """
     count = 0
     for correction in result.corrections:
-        c_start = correction["start"]
-        c_end = correction["end"]
-        for expected in result.expected:
-            e_start = expected["start"]
-            e_end = expected["end"]
-            if _overlaps(c_start, c_end, e_start, e_end):
-                count += 1
-                break
-    return count
-
-
-def false_positives(result) -> int:
-    """Count corrections that don't overlap with any expected correction."""
-    count = 0
-    for correction in result.corrections:
-        c_start = correction["start"]
-        c_end = correction["end"]
-        has_overlap = any(
-            _overlaps(c_start, c_end, e["start"], e["end"])
-            for e in result.expected
-        )
-        if not has_overlap:
+        if _unlabeled_question(correction, result.expected):
+            continue
+        if any(_same_error(correction, expected) for expected in result.expected):
             count += 1
     return count
 
 
-def false_negatives(result) -> int:
-    """Count expected corrections not overlapped by any returned correction."""
+def false_positives(result) -> int:
+    """Count corrections that are neither a labeled error nor an unlabeled question mark."""
     count = 0
+    for correction in result.corrections:
+        if _unlabeled_question(correction, result.expected):
+            continue
+        if any(_same_error(correction, expected) for expected in result.expected):
+            continue
+        count += 1
+    return count
+
+
+def false_negatives(result) -> int:
+    """Count labeled errors no scored correction addressed."""
+    count = 0
+    scored = [
+        correction
+        for correction in result.corrections
+        if not _unlabeled_question(correction, result.expected)
+    ]
     for expected in result.expected:
-        e_start = expected["start"]
-        e_end = expected["end"]
-        has_overlap = any(
-            _overlaps(c["start"], c["end"], e_start, e_end)
-            for c in result.corrections
-        )
-        if not has_overlap:
+        if not any(_same_error(correction, expected) for correction in scored):
             count += 1
     return count
 
@@ -98,15 +214,17 @@ def string_match_rate(results: list) -> float:
     total_tp = 0
     for result in results:
         for correction in result.corrections:
-            c_start, c_end = correction["start"], correction["end"]
-            pred_text = _normalize(correction.get("correction", correction.get("replacement", "")))
+            if _unlabeled_question(correction, result.expected):
+                continue
             for expected in result.expected:
-                if _overlaps(c_start, c_end, expected["start"], expected["end"]):
-                    total_tp += 1
-                    gold_text = _normalize(expected.get("correction", ""))
-                    if pred_text == gold_text:
-                        matched += 1
+                if not _same_error(correction, expected):
+                    continue
+                if not _emitable_gold(expected):
                     break
+                total_tp += 1
+                if _replacement_matches(correction, expected):
+                    matched += 1
+                break
     return matched / total_tp if total_tp else 0.0
 
 
@@ -252,9 +370,7 @@ def semantic_match_score(results: list) -> dict:
     for result in results:
         for correction in result.corrections:
             c_start, c_end = correction["start"], correction["end"]
-            pred_text = _normalize(
-                correction.get("correction", correction.get("replacement", ""))
-            )
+            pred_text = _predicted_text(correction)
             for expected in result.expected:
                 if _overlaps(c_start, c_end, expected["start"], expected["end"]):
                     gold_text = _normalize(expected.get("correction", ""))

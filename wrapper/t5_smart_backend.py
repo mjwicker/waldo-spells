@@ -74,6 +74,18 @@ def _ct2_model_path() -> Optional[str]:
     return None
 
 
+def resolved_model_path() -> Optional[str]:
+    """Public view of the model directory this backend would load, or None.
+
+    Used by tier_router.resolved_model() so harness reports can print which
+    checkpoint the Smart tier resolved to (T-SPELLS-TIER-MODEL-SPLIT-1). With
+    CT2_SMART_MODEL_PATH unset this is the repo default models/gec-t5-base-ct2,
+    which is intentionally a different checkpoint from the Better tier's
+    models/gec-t5_small-ct2.
+    """
+    return _ct2_model_path()
+
+
 def is_available() -> bool:
     """True only when ctranslate2, transformers, and CT2_SMART_MODEL_PATH are all present."""
     try:
